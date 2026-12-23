@@ -122,6 +122,16 @@ kbd{display:inline-block;min-width:24px;text-align:center;background:rgba(255,25
 .kv{display:flex;justify-content:space-between;gap:8px}
 .kv b{color:var(--sand)}
 .gold{color:#ffd36b!important}
+#find{position:fixed;top:4px;right:calc(min(180px,28vw) + 34px);display:grid;gap:6px;z-index:4}#find[hidden]{display:none}
+#find button{display:flex;align-items:center;gap:7px;min-height:40px;padding:4px 10px;border-radius:8px;border:1.5px solid rgba(201,151,75,.6);background:linear-gradient(#5b3d21,#2a1909);color:var(--ink);font-weight:700;font-size:14px;box-shadow:inset 0 1px 0 rgba(255,226,170,.18),0 2px 6px rgba(0,0,0,.45)}
+#find button:hover{border-color:#f0cd86}#find svg{width:20px;height:20px;fill:#e8c27a;stroke:#e8c27a;stroke-width:1.2;stroke-linejoin:round}#find span{flex:1;text-align:left}
+#find .gone{opacity:.6}#find .hit{border-color:#ff8a6a;background:linear-gradient(#a8402a,#5a1a10)}
+#shop .tabs{display:flex;gap:4px;margin:12px 0 0;border-bottom:2px solid rgba(201,151,75,.5)}#shop .tabs button{flex:1;min-height:42px;padding:4px 6px;border:1.5px solid rgba(201,151,75,.4);border-bottom:0;border-radius:8px 8px 0 0;background:rgba(0,0,0,.25);font-weight:700;font-size:14px;color:#cdb892}#shop .tabs button.on{background:linear-gradient(#dd7350,#a03c25);color:#fff}
+#shop .tabs i{font-style:normal;font-size:12px;background:var(--bronze);color:#1c0f05;border-radius:9px;padding:0 6px;margin-left:5px}#shop .lead{font-size:14px;color:#d8c7a2;margin:10px 0 4px}#shop .lead b{color:#ffe3a0}
+#shop .fxs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}.fxs.one{display:block!important}#shop .fxs.one{background:rgba(0,0,0,.22);border-radius:7px;padding:5px 9px}
+.fxg{background:rgba(0,0,0,.22);border-radius:7px;padding:5px 9px}.who{font-size:12.5px;font-weight:800;color:#a9d7f0;margin-bottom:2px}.who.flag{color:#ffd36b}
+.fx{display:flex;flex-wrap:wrap;gap:0 7px;font-size:13px;line-height:1.45}.fx span{color:#cdb892}.fx b{color:var(--ink);font-variant-numeric:tabular-nums}.fx em{font-style:normal;font-weight:700;color:#8fe39a}.fx.none{color:#a8946e}
+#bottom .selinfo.fxs .fx{display:inline-flex;margin-right:16px;background:none;border:0;padding:0}
 #hint{margin-top:8px;color:#ffd36b;font-weight:700}
 #msgs{position:fixed;top:12px;left:50%;transform:translateX(-50%);display:grid;gap:6px;justify-items:center;pointer-events:none;width:min(560px,60vw)}
 #msgs div{background:rgba(6,30,46,.85);padding:6px 14px;border-radius:8px;font-size:15px;text-align:center}
@@ -181,7 +191,7 @@ kbd{display:inline-block;min-width:24px;text-align:center;background:rgba(255,25
 .stats{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin:20px 0}
 .stats div b{display:block;font-family:Cinzel,serif;font-size:30px;color:var(--sand)}
 .note{font-size:13px;color:#b7a07a;margin-top:14px}
-@media(max-width:700px){#hud{width:200px;font-size:13px}#shop{top:auto;height:60vh}}
+@media(max-width:700px){#hud{width:200px;font-size:13px}#shop{top:auto;height:60vh}#find{top:calc(28vw + 36px);right:4px}#shop .fxs{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#warn{animation:none}}
 /* ---- style 4: dark carved wood, bronze and parchment ---- */
 :root{--key:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 10.5H20V2H7V7.2H14' fill='none' stroke='%23d9a957' stroke-width='1.7'/%3E%3Cpath d='M20 10.5H24' stroke='%23d9a957' stroke-width='1.7'/%3E%3C/svg%3E");--wood:none;--edge:#b98a45}
@@ -305,6 +315,7 @@ kbd{background:linear-gradient(#f4e6c4,#cdb684);color:#2c1a0a;border-color:#7a5a
 <div id="msgs"></div>
 <div id="warn" hidden>Your base is under attack!</div>
 <div id="dead" hidden></div>
+<div id="find" hidden><button id="findFlag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-3 5H6zM12 3v11M12 4l7 8h-7z"/></svg><span>Flagship</span><kbd></kbd></button><button id="findBase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8h3v3h3V8h4v3h3V8h3v13h-6v-5h-4v5z"/></svg><span>Base</span><kbd></kbd></button></div>
 <div id="bottom"></div>
 <div id="shop" hidden></div>
 <div id="diplo" hidden></div>
@@ -372,7 +383,7 @@ const KEYDEF=[
  {id:'camU',n:'Camera up',k:'w'},{id:'camL',n:'Camera left',k:'a'},{id:'camD',n:'Camera down',k:'s'},{id:'camR',n:'Camera right',k:'d'},
  {id:'sp0',n:'Flagship special 1',k:'q'},{id:'sp1',n:'Flagship special 2',k:'e'},{id:'sp2',n:'Flagship special 3',k:'r'},
  {id:'board',n:'Board (the enemy at the mouse)',k:' '},{id:'harbour',n:'Harbor',k:'f'},
- {id:'flag',n:'Select the flagship (twice: find it)',k:'c'},{id:'all',n:'Select all ships',k:'v'},
+ {id:'flag',n:'Select the flagship (twice: find it)',k:'c'},{id:'home',n:'Find your base',k:'n'},{id:'all',n:'Select all ships',k:'v'},
  {id:'sprint',n:'Full speed (the rowers give everything)',k:'b'},{id:'stop',n:'Stop',k:'x'},{id:'plunder',n:'Plunder merchant ships',k:'z'},{id:'defend',n:'Defend the base',k:'g'},{id:'trade',n:'Trade with the nearest port',k:'t'},{id:'diplo',n:'Diplomacy (alliances)',k:'h'}];
 const KB={};for(const d of KEYDEF)KB[d.id]=d.k;
 try{const s=JSON.parse(localStorage.getItem('armada.keys')||'{}');for(const id in s)if(id in KB&&typeof s[id]==='string'&&!/^[1-9]$/.test(s[id]))KB[id]=s[id]}catch(e){}
@@ -561,7 +572,7 @@ function placePorts(map,n){G.ports=[];const ring=WORLD*.365,bases=G.players.map(
 function portDock(q,from){const a=Math.atan2(from.y-q.y,from.x-q.x);return {x:q.x+Math.cos(a)*(q.r+70),y:q.y+Math.sin(a)*(q.r+70)}}
 function nearestPort(pos){let b=null,bd=1e9;for(const q of G.ports||[]){const d=dist(q,pos);if(d<bd){bd=d;b=q}}return b}
 // gold per trip: longer routes pay more; Phoenician ships and teams with Phoenicians earn extra
-function tradeValue(p,q,ship){const d=dist(p.base,q);return Math.round((25+d*.03)*(ship&&ship.ht.k==='gaulos'?1.5:1)*(teamHas(p,3)?1.1:1))}
+function tradeValue(p,q,ship){const d=dist(p.base,q);return Math.round((25+d*.03)*1.5*(ship&&ship.ht.k==='gaulos'?1.5:1)*(teamHas(p,3)?1.1:1))}
 function isTrader(s){return s.kind==='helper'&&s.ht.ai==='trade'}
 // out to the port, load, home, unload (unloading happens in updateBases), repeat; run from warships
 function tradeThink(s,dt,port){const p=s.p,b=p.base,q=port||s.trPort||nearestPort(b);if(!q){s.wantT=0;return}s.trPort=q;
@@ -640,7 +651,7 @@ function tickBuildings(p,dt){const b=p.base,trng=teamHas(p,4)?1.15:1;
   if(B.def){t.cd-=dt;if(t.cd>0)continue;const lv=1+.35*(t.lvl-1),rng=B.rng*(1+.1*(t.lvl-1))*trng;
    const tg=nearestShip(t,x=>!ally(x.team,p.idx)&&x.kind!=='trader',rng);
    if(!tg){t.cd=.3;continue}
-   t.cd=B.rate/(1+.15*(t.lvl-1));const sp=B.shot==='arrow'?600:430,lt=dist(t,tg)/sp,ax=tg.x+Math.cos(tg.a)*tg.v*lt,ay=tg.y+Math.sin(tg.a)*tg.v*lt,a=Math.atan2(ay-t.y,ax-t.x);
+   t.cd=B.rate*GUN/(1+.15*(t.lvl-1));const sp=B.shot==='arrow'?600:430,lt=dist(t,tg)/sp,ax=tg.x+Math.cos(tg.a)*tg.v*lt,ay=tg.y+Math.sin(tg.a)*tg.v*lt,a=Math.atan2(ay-t.y,ax-t.x);
    if(B.shot==='arrow'){G.projs.push({x:t.x,y:t.y,vx:Math.cos(a)*600,vy:Math.sin(a)*600,life:(rng+40)/600,life0:(rng+40)/600,team:p.idx,dmg:B.dmg*lv,kind:'arrow'})}
    else{const d=Math.min(rng,Math.hypot(ax-t.x,ay-t.y));G.projs.push({x:t.x,y:t.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:d/sp,life0:d/sp,team:p.idx,dmg:B.dmg*lv,kind:B.shot,R:B.shot==='stone'?55:70})}
    t.aim=a;t.shotT=G.time}
@@ -696,13 +707,15 @@ function spawnHelper(p,h){
 }
 
 /* ---------- helpers ---------- */
+// the ship tables hold relative speeds; this turns them into calm sailing speeds, and evens out the gap between small and big ships
+const seaSpd=v=>v<=60?v*.85:51+(v-60)*.5,seaTurn=t=>.35+t*.42,GUN=1.3;// GUN: everyone shoots a bit slower too, so archers and towers do not outclass slower ships
 function maxSpd(s){
- let v=s.kind==='captain'?stats(s.p).spd:s.kind==='helper'?(s.spd||s.ht.spd):s.big?60:(s.flee>0?95:72);
+ let v=s.kind==='captain'?stats(s.p).spd:s.kind==='helper'?(s.spd||s.ht.spd):s.big?60:(s.flee>0?95:72);v=seaSpd(v);
  if(s.rowed)v*=1.1;// rowed ships are a bit quicker flat out, since they cruise below it
- if(s.fx.spurt>0)v*=1.7;if(s.fx.dash>0)v*=1.55;if(s.fx.crush>0)v*=2;if(s.fx.invuln>0)v*=1.4;if(s.boarding)v*=.25;if(s.fx.slow>0)v*=.5;
+ if(s.fx.spurt>0)v*=1.5;if(s.fx.dash>0)v*=1.3;if(s.fx.crush>0)v*=1.8;if(s.fx.invuln>0)v*=1.4;if(s.boarding)v*=.25;if(s.fx.slow>0)v*=.5;
  return v;
 }
-function turnRate(s){return s.kind==='captain'?stats(s.p).turn*(teamHas(s.p,0)?1.1:1):s.kind==='helper'?(s.turn||s.ht.turn):s.big?.7:1.1}
+function turnRate(s){return seaTurn(s.kind==='captain'?stats(s.p).turn*(teamHas(s.p,0)?1.1:1):s.kind==='helper'?(s.turn||s.ht.turn):s.big?.7:1.1)}
 // same team index, or two players on the same side
 function ally(t1,t2){if(t1===t2)return true;const a=G.players[t1],b=G.players[t2];return !!(a&&b&&t1>=0&&t2>=0&&(a.side===b.side||allied(t1,t2)))}
 function hostile(a,b){return !ally(a.team,b.team)}
@@ -860,9 +873,9 @@ function proj(s,tx,ty,kind,dmg,spd,range,spread){
 function primary(s,tx,ty){
  if(s.cd.atk>0||s.boarding)return;
  const p=s.p,w=SHIPS[p.shipType].w,st=stats(p);
- if(w==='ram'){s.fx.dash=.7;s.cd.atk=3;burst(s.x+Math.cos(s.a)*s.len*.5,s.y+Math.sin(s.a)*s.len*.5,8,'#fff',80,3)}
- else if(w==='arrow'){for(let i=-2;i<=2;i++)proj(s,tx,ty,'arrow',4+st.atk*1.6,640,st.range,i*.07);s.cd.atk=1.4}
- else{proj(s,tx,ty,'stone',st.atk*5.5,430,st.range);s.cd.atk=2.2;burst(s.x,s.y,6,'#ccc',50,3)}
+ if(w==='ram'){s.fx.dash=.9;s.cd.atk=5;burst(s.x+Math.cos(s.a)*s.len*.5,s.y+Math.sin(s.a)*s.len*.5,8,'#fff',80,3)}
+ else if(w==='arrow'){for(let i=-2;i<=2;i++)proj(s,tx,ty,'arrow',4+st.atk*1.6,640,st.range,i*.07);s.cd.atk=1.4*GUN}
+ else{proj(s,tx,ty,'stone',st.atk*5.5,430,st.range);s.cd.atk=2.2*GUN;burst(s.x,s.y,6,'#ccc',50,3)}
  if(isBot(p))s.cd.atk*=D().cd;
 }
 // special attacks: i is 0..2 (Q, E, R). Returns false if it could not be used, so no cooldown is spent.
@@ -974,7 +987,7 @@ const shopEl=$('shop');
 // the harbour panel is rebuilt only when something in it changes; progress moves every frame
 let shopSig='';
 function shopState(){const p=human(),b=p.base,Q=p.queue||[],R=p.research,bank=b.bank;
- const costs=[...HELP.map(h=>shipCost(p,h)),...UPC,...DOCKC,...TIERS.map(x=>x.cost||0),...Object.values(BLD).map(x=>x.cost),30,flagCost(p)];
+ const costs=[...HELP.map(h=>shipCost(p,h)),...UPC,...DOCKC,...TIERS.map(x=>x.cost||0),...Object.values(BLD).map(x=>x.cost),...bAll(b).filter(x=>x.lvl<3).map(upCost),30,flagCost(p)];
  return JSON.stringify([Q.map(q=>q.kind+(q.i??'')),R&&R.k,p.tier,!!p.tierUp,p.up,p.dock,p.rally,!!p.ship,p.ship?.crew,p.ship?.maxCrew,bAll(b).map(t=>t.type+t.lvl+(t.hp<t.max?'d':'')+(t.prog<1?'b':'')).join(),repairAllCost(p)>0&&b.bank>=repairAllCost(p),p.helpers.length,costs.map(c=>bank>=c)])}
 function tickShop(){if(shopEl.hidden||!G||G.attract)return;const p=human();
  const sig=shopState();if(sig!==shopSig){shopSig=sig;renderShop();return}
@@ -986,6 +999,36 @@ function repairAllCost(p){return bAll(p.base).filter(t=>t.prog>=1).reduce((a,t)=
 function bldRow(p,k){const B=BLD[k],n=bCount(p.base,k),why=placeOk(p,k);
  const label=B.tier>p.tier?`Requires ${TIERS[B.tier-1].n}`:n>=B.max?'Max':B.cost+' g';
  return `<div class="it ${B.tier>p.tier?'locked':''}"><div>${B.n}${B.max>1?` <span class="muted">(${n}/${B.max})</span>`:n?' <span class="muted">(built)</span>':''}<small>${B.d} · ${B.bt} s</small></div><button class="buy" data-b="place" data-a="${k}" ${why?'disabled':''}>${label}</button></div>`}
+/* ---------- what an upgrade does, in numbers taken from the same formulas the match uses ---------- */
+const upAt=(p,k,l)=>({...p,up:{...p.up,[k]:l}}),pct=(a,b)=>{const v=Math.round((b/a-1)*100);return (v>=0?'+':'')+v+'%'},plus=v=>'+'+Math.round(v*100)+'%';
+function flagFx(p,k,l){const q=upAt(p,k,l),st=stats(q),w=SHIPS[p.shipType].w;
+ if(k==='hull')return [['Health',st.hp]];
+ if(k==='oars')return [['Speed',seaSpd(st.spd)*(p.ship&&p.ship.rowed===false?1:1.1)],['Turning',seaTurn(st.turn*(teamHas(p,0)?1.1:1)),1],['Rowing time',1+.2*l,1]];
+ if(k==='weapon')return w==='ram'?[['Ram damage',st.atk*(folkOf(p)===0?1.2:1),2]]:[['Damage',w==='arrow'?4+st.atk*1.6:st.atk*5.5],['Range',st.range]];
+ if(k==='crew')return [['Soldiers',st.crew],['Boarding strength',st.crew*(1+.06*l),1]];
+ return [['Cargo space',st.cargo]]}
+// the other ships are all different, so they show the gain compared with no upgrade
+function shipsFx(p,k,l){const own=HELP.filter(h=>h.folk<0||h.folk===p.shipType),avg=f=>own.reduce((a,h)=>a+f(helperStats(upAt(p,k,l),h))/f(helperStats(upAt(p,k,0),h)),0)/own.length-1;
+ if(k==='hull')return [['Health',plus(.2*l)]];
+ if(k==='oars')return [['Speed',plus(avg(s=>seaSpd(s.spd)))],['Turning',plus(avg(s=>seaTurn(s.turn)))],['Rowing time',plus(.2*l)]];
+ if(k==='weapon')return [['Damage',plus(.2*l)]];
+ if(k==='crew')return [['Soldiers on each ship','+'+Math.round(2*l*(p.shipType===1?1.25:1))]];
+ return null}
+function upRows(p,k){const l=p.up[k],n=Math.min(3,l+1),max=l>=3,A=flagFx(p,k,l),B=flagFx(p,k,n),Z=flagFx(p,k,0),a=shipsFx(p,k,l),b=shipsFx(p,k,n);
+ const F=A.map((x,i)=>{const now=Math.round(x[1]),nx=Math.round(B[i][1]);return `<div class="fx"><span>${x[0]}</span>${max?`<b>${x[2]===1?'':now+' '}</b><em>${pct(Z[i][1],x[1])} in total</em>`:x[2]===1?`<em>${pct(x[1],B[i][1])}</em>`:x[2]===2?`<b>${x[1].toFixed(1)} → ${B[i][1].toFixed(1)}</b><em>${pct(x[1],B[i][1])}</em>`:`<b>${now} → ${nx}</b><em>${pct(x[1],B[i][1])}</em>`}</div>`}).join('');
+ const O=a?a.map((x,i)=>`<div class="fx"><span>${x[0]}</span><b>${max?x[1]+' in total':x[1]+' → '+b[i][1]}</b></div>`).join(''):'<div class="fx none">No change</div>';
+ return `<div class="fxg"><div class="who flag">Your flagship</div>${F}</div><div class="fxg"><div class="who">All your other ships</div>${O}</div>`}
+// a building at level l: list of [name, value, text]
+function bldFx(t,l){const B=BLD[t.type]||t,h=['Health',Math.round(B.hp*(1+.4*(l-1)))];
+ if(B.def)return [['Damage',+(B.dmg*(1+.35*(l-1))).toFixed(1)],['Shots per minute',Math.round(60*(1+.15*(l-1))/(B.rate*GUN))],['Range',Math.round(B.rng*(1+.1*(l-1)))],h];
+ const o={light:['Sight',Math.round(B.sight*(1+.15*(l-1)))],smithy:['Research speed',100+50*l,'%'],barracks:['Plunder delay',4*l,' s'],yard:['Building speed',Math.round(100*(1+.25*(l-1))),'%'],treasury:['Gold per second',2*l],temple:['Storm damage per second',12*l],stakes:['Damage',16+8*l]}[t.type];
+ return o?[o,h]:[h]}
+function bldRows(t){const a=bldFx(t,t.lvl),b=t.lvl<3?bldFx(t,t.lvl+1):null;return a.map((x,i)=>`<div class="fx"><span>${x[0]}</span>${b?`<b>${x[1]}${x[2]||''} → ${b[i][1]}${x[2]||''}</b><em>${pct(x[1],b[i][1])}</em>`:`<b>${x[1]}${x[2]||''}</b><em>max level</em>`}</div>`).join('')}
+// your buildings, grouped by type and level, each group with its upgrade
+function ownBuildings(p){const b=p.base,g=new Map();for(const t of bAll(b)){if(t.prog<1)continue;const k=t.type+t.lvl;if(!g.has(k))g.set(k,[]);g.get(k).push(t)}
+ return [...g.values()].sort((x,y)=>x[0].type<y[0].type?-1:x[0].type>y[0].type?1:x[0].lvl-y[0].lvl).map(l=>{const t=l[0],c=upCost(t),need=t.lvl<3&&t.lvl+1>p.tier;
+  return `<div class="it upg"><div>${BLD[t.type].n}${l.length>1?` ×${l.length}`:''} <span class="pips">${'●'.repeat(t.lvl)}${'○'.repeat(3-t.lvl)}</span></div><button class="buy" data-b="bup" data-a="${t.id}" ${t.lvl>=3||need||b.bank<c?'disabled':''}>${t.lvl>=3?'Max':need?`Requires ${TIERS[t.lvl].n}`:c+' g'}</button><div class="fxs one">${bldRows(t)}</div></div>`}).join('')||'<div class="it"><small>Nothing built yet. Pick something below.</small></div>'}
+let shopTab='ships';
 function renderShop(){shopSig=shopState();
  const p=human(),b=p.base,s=p.ship,Q=p.queue||[],pip=l=>'●'.repeat(l)+'○'.repeat(3-l),used=popUsed(p),cap=popCap(p),full=used>=cap||Q.length>=QMAX;
  const bar=(t,T,id)=>`<span class="pbar"><i data-prog="${id}" style="width:${Math.min(100,t/T*100)}%"></i></span>`;
@@ -994,36 +1037,44 @@ function renderShop(){shopSig=shopState();
  shopEl.innerHTML=`<button class="x" data-b="close" aria-label="Close the harbor">✕</button><h2>Harbor <small class="muted">· ${TIERS[p.tier-1].n}</small></h2>
  <div class="kv" style="margin-top:6px"><span>Gold in the base</span><b class="gold" data-gold>${Math.floor(b.bank)}</b></div>
  <div class="kv"><span>Ships</span><b>${used} / ${cap}</b></div>
+ <div class="tabs" role="tablist">${[['ships','Build ships',Q.length],['up','Upgrade ships',R?1:0],['isl','Island',U?1:0]].map(([k,n,c])=>`<button role="tab" aria-selected="${shopTab===k}" class="${shopTab===k?'on':''}" data-b="tab" data-a="${k}">${n}${c?`<i>${c}</i>`:''}</button>`).join('')}</div>
+ ${shopTab==='ships'?`<p class="lead">New ships for your fleet.</p>
  <h3>Build queue (${Q.length} / ${QMAX})</h3>
  ${Q.length?Q.map((q,i)=>`<div class="it q"><div>${qName(q)}${i<lanes?`${bar(q.t,q.T,'q'+i)}<small data-left="q${i}">${Math.ceil(q.T-q.t)} s</small>`:'<small>waiting</small>'}</div><button class="buy ghosty" data-b="cancel" data-a="${i}" title="Cancel and get ${q.cost} gold back">✕</button></div>`).join(''):'<div class="it"><small>Empty. Pick a ship below.</small></div>'}
  ${s?'':`<h3>The flagship is sunk</h3><div class="it ship"><img class="spic" src="${shipPic('flag'+p.shipType)}" alt=""><div>Rebuild ${SHIPS[p.shipType].n}<small>${flagTime(p)} s · sunk ${p.flagDeaths||0} time${(p.flagDeaths||0)===1?'':'s'}</small></div><button class="buy" data-b="flag" ${Q.some(q=>q.kind==='flag')||b.bank<flagCost(p)?'disabled':''}>${Q.some(q=>q.kind==='flag')?'Queued':flagCost(p)+' g'}</button></div>`}
- <h3>Harbor tier</h3>
- ${U?`<div class="it q"><div>Building ${nt.n}${bar(U.t,U.T,'t')}<small data-left="t">${Math.ceil(U.T-U.t)} s</small></div><button class="buy ghosty" data-b="cancelT" title="Cancel and get the gold back">✕</button></div>`
-  :nt?`<div class="it"><div>Upgrade to ${nt.n}<small>${p.tier===1?'Unlocks the fire ship, more ships, research level 2 and stronger towers':'Unlocks the biggest ships and level 3'} · ${nt.T} s</small></div><button class="buy" data-b="tier" ${b.bank<nt.cost?'disabled':''}>${nt.cost} g</button></div>`
-  :'<div class="it"><small>The harbor is fully built.</small></div>'}
  <h3>Build ships <small class="muted">· ${FOLK[p.shipType].n}</small></h3>
  ${HELP.map((h,i)=>({h,i})).filter(o=>o.h.folk<0||o.h.folk===p.shipType).sort((a,c)=>a.h.tier-c.h.tier).map(({h,i})=>{const c=shipCost(p,h),ok=h.tier<=p.tier;
   return `<div class="it ship ${ok?'':'locked'}"><img class="spic" src="${shipPic(h.k)}" alt=""><div>${h.folk>=0?'★ ':''}${h.n}${(h.pop||1)>1?` <span class="muted">(${h.pop} slots)</span>`:''}<small>${h.d} · ${h.bt} s</small></div><button class="buy" data-b="help" data-a="${i}" ${!ok||full||popUsed(p)+(h.pop||1)>cap||b.bank<c?'disabled':''}>${ok?c+' g':lock(h.tier)}</button></div>`}).join('')}
  ${used>=cap?`<div class="it"><small style="color:#ffb3a3">The fleet is full. Expand the harbor to build more.</small></div>`:''}
- <div class="it"><div>Expand the harbor <span class="pips">${pip(p.dock||0)}</span><small>+4 fleet slots</small></div><button class="buy" data-b="dock" ${(p.dock||0)>=3||(p.dock||0)>=p.tier||b.bank<DOCKC[p.dock||0]?'disabled':''}>${(p.dock||0)>=3?'Max':(p.dock||0)>=p.tier?lock((p.dock||0)+1):DOCKC[p.dock||0]+' g'}</button></div>
  <h3>New ships</h3>
  <div class="row2"><button class="pill2 ${p.rally!=='defend'?'sel':''}" data-b="rally" data-a="dock">Stay at the harbor</button><button class="pill2 ${p.rally==='defend'?'sel':''}" data-b="rally" data-a="defend">Defend the base</button></div>
- <h3>Research <small class="muted">· applies to the whole fleet</small></h3>
+`:shopTab==='up'?`<p class="lead"><b>This upgrades your ships</b>, not the island. It counts for every ship you have and every ship you build later. One upgrade at a time.</p>
  ${R?`<div class="it q"><div>${UPG.find(u=>u.k===R.k).n} ${p.up[R.k]+1}${bar(R.t,R.T,'r')}<small data-left="r">${Math.ceil(R.T-R.t)} s</small></div><button class="buy ghosty" data-b="cancelR" title="Cancel and get the gold back">✕</button></div>`:''}
- ${UPG.map(u=>{const l=p.up[u.k],c=UPC[l];return `<div class="it"><div>${u.n} <span class="pips">${pip(l)}</span><small>${u.d}</small></div>
- <button class="buy" data-b="up" data-a="${u.k}" ${l>=3||l>=p.tier||R||b.bank<c?'disabled':''}>${l>=3?'Max':R&&R.k===u.k?'Researching':l>=p.tier?lock(l+1):c+' g'}</button></div>`}).join('')}
+ ${UPG.map(u=>{const l=p.up[u.k],c=UPC[l];return `<div class="it upg"><div>${u.n} <span class="pips">${pip(l)}</span> <span class="muted">level ${l} of 3</span></div>
+ <button class="buy" data-b="up" data-a="${u.k}" ${l>=3||l>=p.tier||R||b.bank<c?'disabled':''}>${l>=3?'Max':R&&R.k===u.k?'Researching':l>=p.tier?lock(l+1):c+' g'}</button><div class="fxs">${upRows(p,u.k)}</div></div>`}).join('')}
  <h3>Flagship crew</h3>
  <div class="it"><div>Hire 5 soldiers<small>${s?s.crew+' / '+s.maxCrew:'No flagship'} on board</small></div><button class="buy" data-b="crew" ${!s||s.crew>=s.maxCrew||b.bank<30?'disabled':''}>30 g</button></div>
+`:`<p class="lead"><b>This upgrades your island</b>: the harbor, towers and buildings. It does not make your ships stronger.</p>
+ <h3>Harbor tier</h3>
+ ${U?`<div class="it q"><div>Building ${nt.n}${bar(U.t,U.T,'t')}<small data-left="t">${Math.ceil(U.T-U.t)} s</small></div><button class="buy ghosty" data-b="cancelT" title="Cancel and get the gold back">✕</button></div>`
+  :nt?`<div class="it"><div>Upgrade to ${nt.n}<small>${p.tier===1?'Unlocks the fire ship, more ships, research level 2 and stronger towers':'Unlocks the biggest ships and level 3'} · ${nt.T} s</small></div><button class="buy" data-b="tier" ${b.bank<nt.cost?'disabled':''}>${nt.cost} g</button></div>`
+  :'<div class="it"><small>The harbor is fully built.</small></div>'}
+ <div class="it"><div>Expand the harbor <span class="pips">${pip(p.dock||0)}</span><small>+4 fleet slots</small></div><button class="buy" data-b="dock" ${(p.dock||0)>=3||(p.dock||0)>=p.tier||b.bank<DOCKC[p.dock||0]?'disabled':''}>${(p.dock||0)>=3?'Max':(p.dock||0)>=p.tier?lock((p.dock||0)+1):DOCKC[p.dock||0]+' g'}</button></div>
+ <h3>Your buildings <small class="muted">· upgrade them here or click them on the island</small></h3>
+ ${ownBuildings(p)}
+ <div class="it"><div>Repair all buildings<small>${bAll(b).filter(t=>t.prog>=1&&t.hp<t.max).length} damaged</small></div><button class="buy" data-b="repairAll" ${repairAllCost(p)<=0||b.bank<repairAllCost(p)?'disabled':''}>${repairAllCost(p)>0?repairAllCost(p)+' g':'All intact'}</button></div>
  <h3>Build on the island <small class="muted">· pick one and click the island</small></h3>
  ${BLD_LAND.map(k=>bldRow(p,k)).join('')}
  <h3>Build in the water</h3>
  ${BLD_WATER.map(k=>bldRow(p,k)).join('')}
- <div class="it"><div>Repair all buildings<small>${bAll(b).filter(t=>t.prog>=1&&t.hp<t.max).length} damaged</small></div><button class="buy" data-b="repairAll" ${repairAllCost(p)<=0||b.bank<repairAllCost(p)?'disabled':''}>${repairAllCost(p)>0?repairAllCost(p)+' g':'All intact'}</button></div>`;
+`}`;
 }
 shopEl.addEventListener('click',e=>{
  const btn=e.target.closest('button');if(!btn||btn.disabled)return;
  if(btn.dataset.b==='close'){shopEl.hidden=true;return}
- const a=btn.dataset.a,w=btn.dataset.b;if(w==='place'){startPlace(a);return}const arg=w==='help'||w==='cancel'?+a:a;
+ const a=btn.dataset.a,w=btn.dataset.b;if(w==='tab'){shopTab=a;renderShop();shopEl.scrollTop=0;return}
+ if(w==='bup'){if(G.client)netCmd('bld',{id:+a,c:'bup'});else{const x=bAll(human().base).find(o=>o.id===+a);if(x&&upgradeBuilding(human(),x))msg(`${BLD[x.type].n} is now level ${x.lvl}`);renderShop()}return}
+ if(w==='place'){startPlace(a);return}const arg=w==='help'||w==='cancel'?+a:a;
  if(G.client){netCmd('buy',{w,a:arg});return}buy(human(),w,arg);renderShop();
 });
 shopEl.addEventListener('mousedown',e=>e.stopPropagation());
@@ -1080,8 +1131,8 @@ function combat(s,T,dt){if(dist(s,T)<900)s.engT=G.time;
  const p=s.p,st=stats(p),w=SHIPS[p.shipType].w,d=dist(s,T),ang=Math.atan2(T.y-s.y,T.x-s.x),H=isPlayer(p);
  const lead=H?1:D().lead,slop=H?0:D().aim;
  if(w==='ram'){
-  const L=lead*.5;steerTo(s,T.x+Math.cos(T.a)*T.v*L,T.y+Math.sin(T.a)*T.v*L);s.wantT=1;
-  if(d<250&&Math.abs(angDiff(s.a,ang))<.35+slop)primary(s,T.x,T.y);
+  ramRun(s,T);if(!H&&lead<1)s.wantA+=Math.sin(G.time*.7+s.id)*(1-lead)*.25;
+  if(d<200&&!(s.backT>0)&&s.v>40&&Math.abs(angDiff(s.a,ang))<.35+slop)primary(s,T.x,T.y);
  }else{
   const want=st.range*.7;
   if(d>want)steerTo(s,T.x,T.y),s.wantT=1;else{steerTo(s,s.x+Math.cos(ang+1.5)*200,s.y+Math.sin(ang+1.5)*200);s.wantT=.6}
@@ -1170,7 +1221,7 @@ function botThink(p,dt){
 function hShoot(h,x,y){const t=h.ht,rng=t.rng*(folkOf(h.p)===4?1.15:1),dm=(t.adm||10)*(h.dmg||1);
  if(t.ai==='siege'){proj(h,x,y,'stone',dm,430,rng);Object.assign(G.projs[G.projs.length-1],{R:55});burst(h.x,h.y,6,'#ccc',50,3)}
  else for(let v=0;v<(t.vol||1);v++)proj(h,x,y,'arrow',dm,640,rng+20,rnd(-.05,.05)+(v-((t.vol||1)-1)/2)*.12);
- h.cd.atk=t.rate||1.5}
+ h.cd.atk=(t.rate||1.5)*GUN}
 function mirrorBeam(h,T){const dm=(h.ht.adm||30)*(h.dmg||1);hurtShip(T,dm,h.team);G.fires.push({x:T.x,y:T.y,r:42,t:3,team:h.team,dps:12});
  G.beams=G.beams||[];G.beams.push({x0:h.x,y0:h.y,x1:T.x,y1:T.y,t:.5});h.cd.atk=h.ht.rate||6}
 function nonCombatType(t){return t.ai==='supply'||t.ai==='hauler'||t.ai==='trade'}
@@ -1183,7 +1234,7 @@ function engageShip(h,T){if(dist(h,T)<900)h.engT=G.time;
  }else if(ai==='supply'||ai==='hauler'){const m=h.p.helpers.find(o=>o!==h&&!nonCombat(o))||h.p.ship;if(m){steerTo(h,m.x,m.y);h.wantT=dist(h,m)>120?1:0}}
  else if(ai==='board'){steerTo(h,T.x,T.y);h.wantT=1;if(!h.boarding&&d<(h.ht.brange||82)+T.len*.3+20)tryBoard(h)}
  else{
-  steerTo(h,T.x+Math.cos(T.a)*T.v*.4,T.y+Math.sin(T.a)*T.v*.4);h.wantT=1;
+  ramRun(h,T);if(ai==='fire')h.backT=0;
   if(ai==='fire'&&d<h.len*.5+T.len*.45){hurtShip(T,140*(h.dmg||1),h.team);G.fires.push({x:T.x,y:T.y,r:80,t:4,team:h.team});h.spent=true;sink(h,-1,true)}
  }
 }
@@ -1201,7 +1252,7 @@ function engageBase(h,B){if(dist(h,B)<B.r+750)h.engT=G.time;
  if(dist(h,tgt)<range&&h.cd.atk<=0){
   if(ai==='mirror'){G.fires.push({x:tgt.x,y:tgt.y,r:50,t:3,team:h.team,dps:14});G.beams=G.beams||[];G.beams.push({x0:h.x,y0:h.y,x1:tgt.x,y1:tgt.y,t:.5});h.cd.atk=h.ht.rate}
   else if(shooter)hShoot(h,tgt.x,tgt.y);
-  else{proj(h,tgt.x,tgt.y,'arrow',6*(h.dmg||1),640,range+20,rnd(-.05,.05));h.cd.atk=1.6}}
+  else{proj(h,tgt.x,tgt.y,'arrow',6*(h.dmg||1),640,range+20,rnd(-.05,.05));h.cd.atk=1.6*GUN}}
 }
 function plunderThink(h,dt){
  const p=h.p,k=h.ht.k,cap=h.cargoCap||0;
@@ -1249,7 +1300,7 @@ function traderThink(s,dt){
   // big merchants hold their course and shoot back at anyone who attacked them in the last 12 seconds
   const now=G.time,foes=Object.keys(s.aggro||{}).filter(t=>now-s.aggro[t]<12).map(Number);
   if(foes.length&&s.cd.atk<=0){const t=nearestShip(s,x=>foes.includes(x.team),320);
-   if(t){for(let i=-1;i<=1;i++)proj(s,t.x+Math.cos(t.a)*t.v*.4,t.y+Math.sin(t.a)*t.v*.4,'arrow',11,640,330,i*.08);s.cd.atk=1.2}}
+   if(t){for(let i=-1;i<=1;i++)proj(s,t.x+Math.cos(t.a)*t.v*.4,t.y+Math.sin(t.a)*t.v*.4,'arrow',11,640,330,i*.08);s.cd.atk=1.2*GUN}}
   if(dist(s,s.wp)<150)s.wp=freeSpot(0);steerTo(s,s.wp.x,s.wp.y);s.wantT=foes.length?1:.8;return;
  }
  if(s.flee>0){s.flee-=dt;const t=nearestShip(s,x=>x.kind!=='trader',600);if(t){const a=Math.atan2(s.y-t.y,s.x-t.x);steerTo(s,s.x+Math.cos(a)*300,s.y+Math.sin(a)*300);s.wantT=1;return}}
@@ -1280,10 +1331,12 @@ function rowers(s,dt){let w=clamp(s.wantT,0,1);
 function staTxt(s){return s.rowed!==false?Math.round((s.sta??1)*100)+'%'+(s.tired?' · exhausted':s.sprintT>G.time?' · full speed':''):'sails only'}
 function moveShip(s,dt){
  const ms=maxSpd(s),tr=turnRate(s)*(s.boarding?.3:1);
- const da=angDiff(s.a,s.wantA);s.a+=clamp(da,-tr*dt,tr*dt);
+ // a hull has weight: the turn builds up and eases out, a ship lying still turns slowly, and sharp turns cost speed
+ const back=s.backT>0&&G.time-(s.ramT??-9)<.3,da=angDiff(s.a,s.wantA),way=.45+.55*clamp(Math.abs(s.v)/(ms*.4),0,1),tw=tr*way*(back?.6:1),av=s.av||0;
+ s.av=av+clamp(clamp(da*3,-tw,tw)-av,-tr*3*dt,tr*3*dt);s.a+=s.av*dt;if(s.backT>0)s.backT-=dt;
  // shallow water: big ships drag, small boats barely notice
  s.shallow=inShallow(s.x,s.y);const sh=s.shallow?(s.len<42?.85:s.len>70?.45:.6):1;
- const target=ms*sh*rowers(s,dt),acc=(s.fx.dash>0||s.fx.spurt>0||s.fx.crush>0)?400:85;
+ const boost=s.fx.dash>0||s.fx.spurt>0||s.fx.crush>0,row=rowers(s,dt),target=back?-Math.min(48,ms*.45):ms*sh*row*(boost?1:clamp(1.3-Math.abs(da)*.6,.35,1)),acc=boost?200:60;
  s.v+=clamp(target-s.v,-acc*1.3*dt,acc*dt);
  s.x+=Math.cos(s.a)*s.v*dt;s.y+=Math.sin(s.a)*s.v*dt;
  for(const o of G.islands){const dx=s.x-o.x,dy=s.y-o.y,d=Math.hypot(dx,dy)||1,m=o.r*.93+s.len*.3;
@@ -1299,6 +1352,14 @@ function moveShip(s,dt){
  for(const k in s.cd)if(s.cd[k]>0)s.cd[k]-=dt;
  for(const k in s.ramCd)if(s.ramCd[k]>0)s.ramCd[k]-=dt;
 }
+// a ram attack: aim where the target will be, hit, row backwards and take a new run-up
+function ramRun(s,T){const d=dist(s,T),t=Math.min(3,Math.max(0,d-s.len*.5)/(Math.max(45,s.v)+15));
+ steerTo(s,T.x+Math.cos(T.a||0)*(T.v||0)*t,T.y+Math.sin(T.a||0)*(T.v||0)*t);s.wantT=1;s.ramT=G.time;
+ if(!(s.backT>0)&&s.v<35&&s.v>-1&&T.v<30&&d<(s.len+T.len)*.5+25)s.backT=backFor(s,T)}// too close to hit hard: back off first
+const backFor=(s,T)=>(1.3+s.len/60)*(T.v>30?.25:1);// a target under way sails clear by itself: keep after it
+function isRammer(s){return s.kind==='captain'?SHIPS[s.p.shipType].w==='ram':s.kind==='helper'&&s.ht.ai==='ram'}
+// does the bow of r touch the hull of t?
+function bowHits(r,t){const x=r.x+Math.cos(r.a)*r.len*.5-t.x,y=r.y+Math.sin(r.a)*r.len*.5-t.y,c=Math.cos(t.a),n=Math.sin(t.a);return Math.abs(x*c+y*n)<t.len*.48&&Math.abs(y*c-x*n)<t.len*.13+8}
 function ramAtk(s){
  const gk=s.p&&folkOf(s.p)===0?1.2:1;
  if(s.kind==='captain'){const w=SHIPS[s.p.shipType].w;return gk*stats(s.p).atk*(w==='ram'?1:.45)*(s.fx.crush>0?3:s.fx.spurt>0?2:1)}
@@ -1310,20 +1371,22 @@ function collisions(){
  for(let i=0;i<L.length;i++){const a=L[i];if(!a.alive)continue;
   for(let j=i+1;j<L.length;j++){const b=L[j];if(!b.alive)continue;
    const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=(a.len+b.len)*.3;
-   if(d>=m)continue;
-   const push=(m-d)/2,nx=dx/d,ny=dy/d;a.x-=nx*push;a.y-=ny*push;b.x+=nx*push;b.y+=ny*push;
-   if(!hostile(a,b))continue;
-   for(const [r,t,sx] of [[a,b,1],[b,a,-1]]){
-    const ang=Math.atan2(ny*sx,nx*sx);
-    if(r.v>40&&Math.abs(angDiff(r.a,ang))<.65&&!(r.ramCd[t.id]>0)){
-     const atk=ramAtk(r);if(atk<=0)continue;
-     const dmg=atk*r.v*.065;hurtShip(t,dmg,r.team);hurtShip(r,dmg*.08,t.team);r.ramCd[t.id]=.9;r.v*=.5;
-     const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;splash(cx,cy,true);planksP(cx,cy,6,hullCol(t));burst(cx,cy,8,'#fff3c4',140,2.5);
-     if(!G.attract&&(r.team===(G.me|0)||t.team===(G.me|0)))G.shake=Math.min(10,(G.shake||0)+4);
-    }
+   if(d>(a.len+b.len)*.62)continue;
+   const foes=hostile(a,b);
+   if(foes)for(const [r,t] of [[a,b],[b,a]]){
+    if(!(r.v>35)||r.ramCd[t.id]>0||!bowHits(r,t))continue;
+    const atk=ramAtk(r);if(atk<=0)continue;
+    // what counts is how fast the two hulls meet
+    const vi=clamp(r.v-t.v*Math.cos(r.a-t.a),r.v*.55,r.v*1.15),dmg=atk*vi*.07,cx=r.x+Math.cos(r.a)*r.len*.5,cy=r.y+Math.sin(r.a)*r.len*.5;
+    hurtShip(t,dmg,r.team);hurtShip(r,dmg*.08,t.team);r.ramCd[t.id]=2.2;r.v*=t.v>30?.4:.12;t.v*=.5;r.fx.dash=0;
+    if(isRammer(r)&&G.time-(r.ramT??-9)<.3)r.backT=backFor(r,t);
+    splash(cx,cy,true);planksP(cx,cy,6,hullCol(t));burst(cx,cy,8,'#fff3c4',140,2.5);
+    if(!G.attract&&(r.team===(G.me|0)||t.team===(G.me|0)))G.shake=Math.min(10,(G.shake||0)+4);
    }
-  }
- }
+   if(d>=m)continue;
+   // the lighter ship gives way the most
+   const push=m-d,nx=dx/d,ny=dy/d,wa=b.len*b.len/(a.len*a.len+b.len*b.len);a.x-=nx*push*wa;a.y-=ny*push*wa;b.x+=nx*push*(1-wa);b.y+=ny*push*(1-wa);
+  } }
 }
 function updateProjs(dt){
  for(const q of G.projs){
@@ -2013,7 +2076,7 @@ function sail4(lk,mx,sw,dep,col,sx,sy,dmg,id){const sc=hexRgb(lk.sc||'#efe4cc'),
  if(col){const f=Math.sin(G.time*6+id)*1.6;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(mx-1.6,-1.5);ctx.quadraticCurveTo(mx-8,-2+f,mx-15,f);ctx.quadraticCurveTo(mx-8,2+f,mx-1.6,1.5);ctx.closePath();ctx.fill();if(FINE){ctx.strokeStyle='rgba(16,10,6,.55)';ctx.lineWidth=.5;ctx.stroke()}}}
 function drawShip(s){
  const lk=lookOf(s),L=s.len,trader=s.kind==='trader',shape=lk.shape,Wd=L*lk.w,p=s.p,col=p?p.color:null,cap=s.kind==='captain',up=cap?p.up:Z0,sd=cap?SHIPS[p.shipType]:null,ai=s.ht?.ai,wk=cap?sd.w:ai==='archer'?'arrow':ai==='siege'?'stone':ai==='mirror'?'mirror':null;
- const vf=clamp(s.v/140,0,1),roll=Math.sin(G.time*1.8+s.id)*.9,ca=Math.cos(s.a),sa=Math.sin(s.a),sx=ca*SDX+sa*SDY,sy=-sa*SDX+ca*SDY,hr=s.hp/s.maxHp,dmg=hr<.35?2:hr<.7?1:0,near=vis0(s);
+ const vf=clamp(s.v/100,0,1),roll=Math.sin(G.time*1.8+s.id)*.9,ca=Math.cos(s.a),sa=Math.sin(s.a),sx=ca*SDX+sa*SDY,sy=-sa*SDX+ca*SDY,hr=s.hp/s.maxHp,dmg=hr<.35?2:hr<.7?1:0,near=vis0(s);
  ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.a);ctx.lineCap='round';
  // the shadow on the water, away from the sun
  ctx.save();ctx.translate(sx*6.5,sy*6.5);ctx.fillStyle='rgba(4,18,34,.36)';hullShape(L*1.02,Wd*1.04,shape);ctx.fill();ctx.restore();
@@ -2026,7 +2089,7 @@ function drawShip(s){
  // the stroke phase is added up frame by frame, so a change of speed only changes the pace, never makes the oars jump
  if(!trader&&nO>0){const now=G.time,fdt=clamp(now-(s.oarT??now),0,.1);s.oarT=now;
   const rate=(2.2+vf*3.5)*(s.tired?.6:1)*(s.sprintT>now||s.fx.dash>0||s.fx.spurt>0||s.fx.crush>0?1.35:1);s.oarPh=(s.oarPh??s.id*1.3)+fdt*rate;
-  s.oarA=(s.oarA??0)+(clamp(s.v/40,0,1)-(s.oarA??0))*Math.min(1,fdt*3);// oars ease out and come to rest when the ship stops
+  s.oarA=(s.oarA??0)+(clamp(Math.abs(s.v)/30,0,1)-(s.oarA??0))*Math.min(1,fdt*3);// oars ease out and come to rest when the ship stops
   const moving=s.oarA>.15,ph=s.oarPh,lift=Math.cos(ph),wet=moving&&lift<0,A=[],n0=Math.round(nO*(lk.paddles?1:1.7));
   for(let bk=banks-1;bk>=0;bk--){const len=(clamp(Wd*.72,6.5,14)+bk*2.6)*(lk.paddles?.6:1),n=Math.max(2,n0-bk);for(const v of[-1,1])for(let i=0;i<n;i++){const u=-L*.29+i*(L*.55/Math.max(1,n-1))+bk*L*.012,q=ph-i*.05-bk*.12,sw=(Math.sin(q)+.25*Math.sin(2*q))*s.oarA+.1*(1-s.oarA);A.push(u,v*Wd*.43,u-sw*Wd*.5-1.5,v*(Wd*.43+len+(wet?1:0)))}}
   const lines=(ox,oy)=>{ctx.beginPath();for(let i=0;i<A.length;i+=4){ctx.moveTo(A[i]+ox,A[i+1]+oy);ctx.lineTo(A[i+2]+ox,A[i+3]+oy)}ctx.stroke()},big=lk.paddles?1.5:1;
@@ -2266,7 +2329,8 @@ function ring(x,y,r,col){ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.setLineDash([
 function drawOrders(h){
  const sel=mySel(),tg=new Map();
  for(const s of sel){const o=s.order;if(!o)continue;let tx,ty,col;
-  if(o.t==='move'){tx=o.sq?o.sq.dx:o.x;ty=o.sq?o.sq.dy:o.y;col='rgba(140,255,170,.35)'}
+  if(G.client&&!o.sq&&((o.t==='move'&&o.x===undefined)||(o.t==='base'&&!o.base)||((o.t==='attack'||o.t==='board'||o.t==='follow')&&!o.target)))continue;
+  if(o.t==='move'&&!(G.client&&o.sq)){tx=o.sq?o.sq.dx:o.x;ty=o.sq?o.sq.dy:o.y;col='rgba(140,255,170,.35)'}
   else if(o.sq&&o.sq.fight&&o.sq.fight.alive){tx=o.sq.fight.x;ty=o.sq.fight.y;col='rgba(255,110,80,.4)';tg.set(o.sq.fight,'#ff7a5a')}
   else if(o.t==='plunder'&&o.sq&&o.sq.prey&&o.sq.prey.alive){tx=o.sq.prey.x;ty=o.sq.prey.y;col='rgba(255,211,107,.35)';tg.set(o.sq.prey,'#ffd36b')}
   else if(o.t==='attack'||o.t==='board'){if(!o.target.alive)continue;tx=o.target.x;ty=o.target.y;col='rgba(255,110,80,.4)';tg.set(o.target,'#ff7a5a')}
@@ -2512,7 +2576,7 @@ function updateHud(dt){
  hudT-=dt;if(hudT>0)return;hudT=.1;
  const p=human(),s=p.ship,b=p.base,sd=SHIPS[p.shipType];
  msgsEl.innerHTML=G.msgs.map(m=>`<div style="opacity:${Math.min(1,m.life)}">${m.t.replace(/</g,'&lt;')}</div>`).join('');
- renderVote();
+ renderVote();findUi();
  if(!p.alive){hud.hidden=true;warn.hidden=true;deadEl.hidden=true;
   const t=specTarget();bottom.innerHTML=G.spectate&&t?`<div>Watching: <b>${t.name}</b> · ${G.players.filter(o=>o.alive).length} left</div><div><kbd>Tab</kbd>Switch player</div><div><kbd>Esc</kbd>Menu</div>`:'';return}
  if(G.paused){bottom.innerHTML='';return}
@@ -2693,7 +2757,7 @@ function captainBase(s,R){if(dist(s,R)<R.r+750)s.engT=G.time;const p=s.p,w=SHIPS
  if(w!=='ram'&&d<stt.range*.95)primary(s,tgt.x,tgt.y)}
 // defenders sail in a ring around the base, spread out evenly and moving all the time
 function patrol(s,b){
- const ring=b.r+150,w=62/ring;// about 62 px/s along the ring
+ const ring=b.r+150,w=42/ring;// about 42 px/s along the ring
  const mates=G.ships.filter(x=>x.alive&&x.team===s.team&&(x.order?.t==='defend'||(x.kind==='helper'&&isBot(x.p)&&x.mode==='defend'))).sort((a,c)=>a.id-c.id);
  const n=Math.max(1,mates.length),i=Math.max(0,mates.indexOf(s));
  const want=(b.seed??=rnd(0,TAU))+G.time*w+i/n*TAU;// this ship's slot on the moving ring
@@ -2743,8 +2807,12 @@ function selectBox(x0,y0,x1,y1,add){if(!add)G.sel=new Set();G.selB=null;const l=
  for(const s of G.ships)if(own(s)&&s.x>l-s.len*.3&&s.x<r+s.len*.3&&s.y>t-s.len*.3&&s.y<b+s.len*.3)G.sel.add(s)}
 function setOrder(list,o,msgTxt){for(const s of list)s.order=Object.assign({},o);if(msgTxt)msg(msgTxt)}
 // right click: attack what is there, or sail there in formation
-function commandAt(x,y){const sel=mySel();if(!sel.length)return;if(G.client){G.mark={x,y,t:G.time};netCmd('move',{x:r1(x),y:r1(y)});return}const h=human();G.mark={x,y,t:G.time};
- const foe=shipAt(x,y,s=>!ally(s.team,h.idx)&&visibleFor(h,s));
+// a friend's screen finds the clicked ship itself and sends its id (0 = open water): by the time the host hears of it, the ship has moved on
+function commandAt(x,y,tid){const sel=mySel();if(!sel.length)return;const h=human();
+ if(G.client){const T=shipAt(x,y,s=>!sel.includes(s)&&visibleFor(h,s)),foe=T&&!ally(T.team,h.idx),eb=!T&&G.players.some(o=>!ally(o.idx,h.idx)&&o.base.alive&&dist(o.base,{x,y})<o.base.r+40);
+  G.mark={x:T?T.x:x,y:T?T.y:y,t:G.time,c:foe||eb?'#ff7a5a':'#9ff0b0'};netCmd('move',{x:r1(x),y:r1(y),t:T?T.id:0});return}
+ G.mark={x,y,t:G.time};const named=tid>0?G.ships.find(s=>s.alive&&s.id===tid):null;if(named){x=named.x;y=named.y}
+ const foe=named?(!ally(named.team,h.idx)&&visibleFor(h,named)?named:null):tid===0?null:shipAt(x,y,s=>!ally(s.team,h.idx)&&visibleFor(h,s));
  if(foe){setOrder(sel,{t:'attack',target:foe});G.mark.c='#ff7a5a';return}
  const port=(G.ports||[]).find(q=>dist(q,{x,y})<q.r+50);
  if(port){const trs=sel.filter(isTrader),rest=sel.filter(s=>!isTrader(s));for(const s of trs){s.order={t:'trade',port};s.trPort=port;s.tr=null}
@@ -2787,6 +2855,12 @@ function fireAim(x,y){const p=human(),s=p.ship,i=G.spAim;G.spAim=null;if(!s||i==
 function fireSpecial(s,x,y,i){if(G.client){G.spFlash=[i,G.time];netCmd('sp',{i,x:r1(x),y:r1(y)});return}ability(s,x,y,i)}
 function selectFlagship(){const s=human().ship;if(!s){msg('Your flagship is sunk');return}
  const again=G.sel&&G.sel.size===1&&G.sel.has(s)&&G.time-(G.lastFlag||0)<.5;G.sel=new Set([s]);G.lastFlag=G.time;if(again){G.cam.x=s.x;G.cam.y=s.y}}
+function findBase(){const p=human(),b=p.base;if(!b.alive){msg('Your base has fallen');return}G.cam.x=b.x;G.cam.y=b.y}
+function findFlag(){const s=human().ship;if(!s){msg('Your flagship is sunk. Build a new one in the harbor');return}G.sel=new Set([s]);G.selB=null;G.cam.x=s.x;G.cam.y=s.y}
+$('findFlag').onclick=e=>{e.currentTarget.blur();findFlag()};$('findBase').onclick=e=>{e.currentTarget.blur();findBase()};
+$('find').addEventListener('mousedown',e=>e.stopPropagation());
+function findUi(){const e=$('find'),p=human(),on=p.alive&&!G.attract;if(e.hidden===on)e.hidden=!on;if(!on)return;const F=$('findFlag'),B=$('findBase');F.classList.toggle('gone',!p.ship);F.classList.toggle('hit',!!p.ship&&p.ship.hp<p.ship.maxHp*.35);B.classList.toggle('hit',p.base.attackedT>0);
+ F.children[1].textContent=p.ship?'Flagship':'Sunk';F.children[2].textContent=kn('flag');B.children[2].textContent=kn('home')}
 function selectAll(){G.sel=new Set(G.ships.filter(own))}
 // control groups
 function groupKey(n,ctrl){G.groups=G.groups||{};
@@ -2840,7 +2914,7 @@ function buildingCard(p,t){const B=BLD[t.type],up=t.lvl<3?upCost(t):0,lock=t.lvl
   ${t.lvl<3?btn('bup',lock?`Upgrade · requires ${TIERS[t.lvl].n}`:`Upgrade · ${up} g`,lock||p.base.bank<up):''}
   ${t.hp<t.max?btn('brep',`Repair · ${repairCost(t)} g`,p.base.bank<repairCost(t)):''}
   ${t.type==='temple'?btn('storm',p.base.stormCd>0?`Storm in ${Math.ceil(p.base.stormCd)} s`:'Storm!',p.base.stormCd>0):''}
-  ${btn('bdel','Demolish')}</div>`}
+  ${btn('bdel','Demolish')}</div><div class="selinfo fxs one">${bldRows(t)}</div>`}
 // drawing
 function drawStructure(p,t){const B=BLD[t.type],x=t.x,y=t.y,s=B.size,lv=t.lvl,col=p.color,done=t.prog>=1,hr=t.hp/t.max,aim=t.aim||0;
  ctx.save();
@@ -2941,11 +3015,11 @@ function hpBar(f){return `<span class="shp"><i style="width:${Math.max(0,Math.mi
 function shipStats(s){const p=s.p,cap=s.kind==='captain';
  const rows=[];
  if(cap){const st=stats(p),sd=SHIPS[p.shipType];
-  rows.push(['Type',`${sd.w==='ram'?'Ram':sd.w==='arrow'?'Archers':'Catapult'} · ${FOLK[p.shipType].n}`],['Attack',st.atk.toFixed(1)+(sd.w!=='ram'?` · range ${Math.round(st.range)}`:'')]);}
+  rows.push(['Type',`${sd.w==='ram'?'Ram':sd.w==='arrow'?'Archers':'Catapult'} · ${FOLK[p.shipType].n}`],[sd.w==='ram'?'Ram damage':'Attack',(st.atk*(sd.w==='ram'&&folkOf(p)===0?1.2:1)).toFixed(1)+(sd.w!=='ram'?` · range ${Math.round(st.range)}`:'')]);}
  else{const t=s.ht,ai=t.ai,rng=t.rng?Math.round(t.rng*(folkOf(p)===4?1.15:1)):0,dm=s.dmg||1;
   rows.push(['Type',AI_TXT[ai]+(t.folk>=0?` · ★ ${FOLK[t.folk].n}`:'')]);
   if(ai==='ram')rows.push(['Ram',(t.ram*dm*(folkOf(p)===0?1.2:1)).toFixed(1)]);
-  else if(ai==='archer'||ai==='siege')rows.push(['Damage',`${Math.round(t.adm*dm)}${t.vol>1?' ×'+t.vol:''} per ${t.rate} s · range ${rng}`]);
+  else if(ai==='archer'||ai==='siege')rows.push(['Damage',`${Math.round(t.adm*dm)}${t.vol>1?' ×'+t.vol:''} per ${(t.rate*GUN).toFixed(1)} s · range ${rng}`]);
   else if(ai==='mirror')rows.push(['Damage',`${Math.round(t.adm*dm)} + fire per ${t.rate} s · range ${rng}`]);
   else if(ai==='board')rows.push(['Boarding',t.brange?'Long range':'Close']);
   else if(ai==='fire')rows.push(['Damage',`${Math.round(140*dm)} and fire, sinks itself`]);}
@@ -2953,6 +3027,8 @@ function shipStats(s){const p=s.p,cap=s.kind==='captain';
  rows.push(['Speed',Math.round(maxSpd(s))],['Soldiers',`${s.crew} / ${s.maxCrew}`]);
  if(s.cargoCap>0)rows.push(['Cargo',`${Math.floor(s.cargo)} / ${s.cargoCap}`]);
  if(!cap&&s.ht.ai==='trade'){const q=s.trPort||nearestPort(p.base);if(q)rows.push(['Route',`${q.name} · ${tradeValue(p,q,s)} gold per trip · ${{out:'sailing out',load:'loading',home:'sailing home'}[s.tr?.ph||'out']}`])}
+ {const u=p.up,x=[];if(!cap){for(const k of ['hull','oars','weapon','crew'])if(u[k])x.push(shipsFx(p,k,u[k]).slice(0,1).map(q=>`${q[0].replace(' on each ship','').toLowerCase()} ${q[1]}`)[0])}else for(const k of ['hull','oars','weapon','crew','cargo'])if(u[k]){const A=flagFx(p,k,0)[0],B=flagFx(p,k,u[k])[0];x.push(`${A[0].toLowerCase()} ${pct(A[1],B[1])}`)}
+  rows.push(['Upgrades',x.length?x.join(' · '):`none yet (${kn('harbour')} → Upgrade ships)`])}
  rows.push(['Order',orderTxt(s)]);
  return `<div class="selinfo"><img class="spic sel" src="${shipPic(cap?'flag'+p.shipType:s.ht.k)}" alt=""><div class="sh"><b>${cap?SHIPS[p.shipType].n:s.ht.n}</b>${cap?' <small>flagship</small>':''}</div>
   <div class="kv2"><span>Health</span><b>${Math.ceil(s.hp)} / ${s.maxHp}</b></div>${hpBar(s.hp/s.maxHp)}
@@ -3008,6 +3084,7 @@ addEventListener('keydown',e=>{
  else if(act==='board')cmdBoard();
  else if(act==='harbour'){if(shopEl.hidden)openShop();else shopEl.hidden=true}
  else if(act==='flag')selectFlagship();
+ else if(act==='home')findBase();
  else if(act==='all')selectAll();
  else if(act==='stop')cmdStop();
  else if(act==='plunder')cmdPlunder();
@@ -3036,6 +3113,7 @@ function keysListHTML(){const k=id=>`<kbd>${kn(id)}</kbd>`;
  <div>${k('sp0')}${k('sp1')}${k('sp2')}Flagship specials (some are aimed with left click)</div>
  <div>${k('board')}The flagship boards the enemy at the mouse</div>
  <div>${k('harbour')}Harbor</div>
+ <div>${k('home')}Find your base (${k('flag')}twice finds your flagship)</div>
  <div>${k('flag')}Select the flagship · ${k('all')}Select all</div>
  <div>${k('stop')}Stop · ${k('plunder')}Plunder · ${k('defend')}Defend the base · ${k('trade')}Trade</div>
  <div>${k('diplo')}Diplomacy: offer, accept or break alliances (free for all)</div>
@@ -3368,6 +3446,11 @@ function worldMsg(){return {W:WORLD,map:G.map,fog:G.fog,cfg:{diff:cfg.diff,mode:
  ports:(G.ports||[]).map(q=>({x:q.x,y:q.y,r:q.r,name:q.name,a:q.a,isl:G.islands.indexOf(q.isl)})),
  pl:G.players.map(p=>({idx:p.idx,name:p.name,color:p.color,side:p.side,shipType:p.shipType,remote:!!p.remote,isl:G.islands.indexOf(p.base.isl),bx:p.base.x,by:p.base.y,r:p.base.r}))}}
 const bldOut=t=>[t.type,r1(t.x),r1(t.y),t.lvl,r1(t.hp),r1(t.max),r2(t.prog),r2(t.a),t.id,r2(t.aim||0),r2(t.shotT||0),r2(t.upFx||0)];
+// what an order points at, so a friend's screen can draw the line and the ring: ship id, base, or a place
+function ordOut(s){const o=s.order;if(!o)return 0;const q=o.sq,F=q&&q.fight&&q.fight.alive?q.fight:s.fightBack&&s.fightBack.alive?s.fightBack:null;if(F)return ['f',F.id];
+ if(o.t==='move')return q?['m',r1(q.dx),r1(q.dy)]:['m',r1(o.x),r1(o.y)];if(o.t==='base')return ['b',o.base.owner.idx];
+ if((o.t==='attack'||o.t==='board'||o.t==='follow')&&o.target)return ['t',o.target.id];if(o.t==='plunder'){const y=q?q.prey:s.prey;if(y&&y.alive)return ['p',y.id]}return 0}
+function ordIn(o,d){if(!o||!d)return;const T=d[0]==='m'||d[0]==='b'?null:G.byId[d[1]];if(d[0]==='m'){o.x=d[1];o.y=d[2]}else if(d[0]==='b')o.base=G.players[d[1]]?.base;else if(T&&T.alive){if(d[0]==='f')o.sq={fight:T,dx:T.x,dy:T.y};else if(d[0]==='p')o.sq={prey:T};else o.target=T}}
 function snapMsg(){const over=G.over?{side:G.winSide??null,w:G.winIdx??-1,win:G.winIdxs||null}:null;
  return {t:r2(G.time),paused:!!G.paused,over,alli:G.alli?[...G.alli]:[],offers:(G.offers||[]).map(f=>[f.from,f.to,r1(f.t)]),breaking:(G.breaking||[]).map(b=>[b.key,b.a,b.b,r1(b.t)]),finalBreak:!!G.finalBreak,gone:MP.lobby?MP.lobby.players.map((p,i)=>p.left?i:-1).filter(i=>i>=0):[],
   pl:G.players.map(p=>{const b=p.base;return {alive:p.alive,ship:p.ship?p.ship.id:0,tier:p.tier,tierUp:p.tierUp&&{t:r1(p.tierUp.t),T:p.tierUp.T},dock:p.dock||0,up:p.up,rally:p.rally,
@@ -3375,7 +3458,7 @@ function snapMsg(){const over=G.over?{side:G.winSide??null,w:G.winIdx??-1,win:G.
    b:{hp:r1(b.hp),maxHp:b.maxHp,bank:r1(b.bank),alive:b.alive,at:b.attackedT>0?1:0,tierFx:r2(b.tierFx||0),shield:r1(b.shield),plunder:Object.fromEntries(Object.entries(b.plunder).filter(([,v])=>v>0).map(([k,v])=>[k,r2(v)])),
     storm:b.storm?{t:r2(b.storm.t),r:r1(b.storm.r)}:0,stormCd:r1(b.stormCd||0),towers:b.towers.map(bldOut),water:(b.water||[]).map(bldOut)}}}),
   ships:G.ships.filter(s=>s.alive).map(s=>{const f=(s.tired?1:0)|(s.boarding?2:0)|(s.fx.invuln>0?4:0)|(s.fx.dash>0?8:0)|(s.fx.spurt>0?16:0)|(s.fx.crush>0?32:0)|(s.fx.corvus>0?64:0)|(s.sprintT>G.time?128:0)|(s.rowed?256:0);
-   return [s.id,s.kind==='captain'?0:s.kind==='helper'?1:2,s.team,r1(s.x),r1(s.y),r2(s.a),r1(s.v),r1(s.hp),r1(s.maxHp),r1(s.len),s.ht?HELP.indexOf(s.ht):-1,s.big?1:0,r1(s.cargo),r1(s.cargoCap),s.crew,s.maxCrew,r2(s.sta??1),f,s.order?.t||'',isPlayer(s.p)?orderTxt(s):'',r2(s.cd.atk||0),s.kind==='captain'?[r1(s.cd.sp0||0),r1(s.cd.sp1||0),r1(s.cd.sp2||0)]:0]}),
+   return [s.id,s.kind==='captain'?0:s.kind==='helper'?1:2,s.team,r1(s.x),r1(s.y),r2(s.a),r1(s.v),r1(s.hp),r1(s.maxHp),r1(s.len),s.ht?HELP.indexOf(s.ht):-1,s.big?1:0,r1(s.cargo),r1(s.cargoCap),s.crew,s.maxCrew,r2(s.sta??1),f,s.order?.t||'',isPlayer(s.p)?orderTxt(s):'',r2(s.cd.atk||0),s.kind==='captain'?[r1(s.cd.sp0||0),r1(s.cd.sp1||0),r1(s.cd.sp2||0)]:0,isPlayer(s.p)?ordOut(s):0]}),
   vote:G.vote?{side:G.vote.side,t:r1(G.vote.t),team:G.vote.team.map(o=>o.idx),votes:[...G.vote.votes.entries()]}:null,
   projs:G.projs.map(q=>[r1(q.x),r1(q.y),r1(q.vx),r1(q.vy),PK.indexOf(q.kind),r2(q.life),r2(q.life0),q.big?1:0,q.burn?1:0]),
   fires:G.fires.map(f=>[r1(f.x),r1(f.y),r1(f.r),r2(f.t)]),chests:G.chests.map(c=>[r1(c.x),r1(c.y),c.gold]),
@@ -3419,11 +3502,11 @@ function applySnap(m){if(!G||!G.client)return;const now=performance.now();snapAt
    tired:!!(a[17]&1),boarding:a[17]&2?{}:null,rowed:!!(a[17]&256),sprintT:a[17]&128?G.time+1:0,ot:a[19]});
   if(a[21]){s.cd.sp0=a[21][0];s.cd.sp1=a[21][1];s.cd.sp2=a[21][2]}
   s.fx.invuln=a[17]&4?.2:0;s.fx.dash=a[17]&8?.2:0;s.fx.spurt=a[17]&16?.2:0;s.fx.crush=a[17]&32?.2:0;s.fx.corvus=a[17]&64?.2:0;s.cd.atk=a[20];
-  s.order=a[18]?{t:a[18]}:null;s.p=a[2]>=0?G.players[a[2]]:null;s.ht=a[10]>=0?HELP[a[10]]:null;
+  s.order=a[18]?{t:a[18]}:null;s.od=a[22]||0;s.p=a[2]>=0?G.players[a[2]]:null;s.ht=a[10]>=0?HELP[a[10]]:null;
   if(!fresh&&hp0-s.hp>=2){s.hitT=G.time;if(vis0(s)){burst(s.x,s.y,3,'#d9b98a',60,3);if(s.team===me)ftext(s.x+rnd(-10,10),s.y-s.len*.45,Math.round(hp0-s.hp),'#ff8a7a')}}}
  for(const s of G.ships)if(!seen.has(s.id)){s.alive=false;delete G.byId[s.id];if(G.sel)G.sel.delete(s);
   if(vis0(s)&&m.wrecks.some(w=>w[7]<.6&&Math.hypot(w[0]-s.x,w[1]-s.y)<120))sinkFx(s)}
- G.ships=G.ships.filter(s=>s.alive);
+ G.ships=G.ships.filter(s=>s.alive);for(const s of G.ships)if(s.od)ordIn(s.order,s.od);
  for(const p of G.players){p.ship=G.byId[p.shipId]||null;p.helpers=G.ships.filter(s=>s.kind==='helper'&&s.team===p.idx)}
  {const left=new Set(m.projs.map(q=>q[2]+'|'+q[3]+'|'+q[4]));for(const q of G.projs)if(!left.has(q.vx+'|'+q.vy+'|'+PK.indexOf(q.kind))&&vis0(q))impactFx(q)}
  G.projs=m.projs.map(q=>({x:q[0],y:q[1],vx:q[2],vy:q[3],kind:PK[q[4]],life:q[5],life0:q[6],big:q[7],burn:q[8]}));
@@ -3471,7 +3554,7 @@ function mpRunCmd(p,m){const op=m.op,a=m.a||{};if(!CMD_OPS.has(op)||G.over)retur
  asPlayer(p,Array.isArray(m.sel)?m.sel.slice(0,200):[],()=>{
   const num=v=>Number.isFinite(+v)?+v:0;
   switch(op){
-   case 'move':commandAt(clamp(num(a.x),0,WORLD),clamp(num(a.y),0,WORLD));break;
+   case 'move':commandAt(clamp(num(a.x),0,WORLD),clamp(num(a.y),0,WORLD),a.t===undefined?undefined:num(a.t)|0);break;
    case 'stop':cmdStop();break;case 'plunder':cmdPlunder();break;case 'trade':cmdTrade();break;case 'defend':cmdDefend();break;case 'sprint':cmdSprint();break;
    case 'board':p.aim={x:num(a.x),y:num(a.y)};cmdBoard();break;
    case 'sp':{const i=num(a.i)|0,s=p.ship;if(!s||i<0||i>2)break;const sp=SHIPS[p.shipType].sp[i];
@@ -3543,7 +3626,7 @@ function showOut(left){const h=human();
  outEl.hidden=false;shopEl.hidden=true;hud.hidden=true;warn.hidden=true;deadEl.hidden=true;voteEl.hidden=true}
 $('watch').onclick=()=>{G.spectate=true;outEl.hidden=true};
 $('outMenu').onclick=()=>toMenu();
-function hideGameUI(){for(const el of[$('endScr'),outEl,pauseEl,voteEl,hud,shopEl,warn,deadEl,dipEl])el.hidden=true;bottom.innerHTML='';msgsEl.innerHTML=''}
+function hideGameUI(){for(const el of[$('endScr'),$('find'),outEl,pauseEl,voteEl,hud,shopEl,warn,deadEl,dipEl])el.hidden=true;bottom.innerHTML='';msgsEl.innerHTML=''}
 function restartMatch(){hideGameUI();newGame(false);hud.hidden=false;throttleLvl=.5;
  if(MP.conn&&MP.lobby&&MP.lobby.started){G.mp=true;MP.lobby.players.forEach((s,i)=>{if(i&&s.left&&G.players[i])G.players[i].remote=false});MP.conn.all({t:'world',w:worldMsg()});for(const o of G.players)msgP(o,'The host restarted the match',true)}
  else msg('The match has restarted',true)}
