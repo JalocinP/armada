@@ -114,9 +114,11 @@ kbd{display:inline-block;min-width:24px;text-align:center;background:rgba(255,25
 .kv b{color:var(--sand)}
 .gold{color:#ffd36b!important}
 #find{position:fixed;top:4px;right:calc(min(180px,28vw) + 34px);display:grid;gap:6px}#find[hidden]{display:none}
+#net{width:0;min-width:100%;padding:6px 10px;border-radius:8px;border:1px solid rgba(201,151,75,.4);background:rgba(24,14,6,.82);color:var(--ink);font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums}#net[hidden]{display:none}
+#net div{display:flex;align-items:baseline;gap:6px}#net i{flex:none;width:8px;height:8px;border-radius:50%;background:#7fd06a}#net i.m{background:#ffc74d}#net i.b{background:#ff6b4a}#net span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#net p{margin:4px 0 0;padding-top:4px;border-top:1px solid rgba(201,151,75,.3);color:#ffd9a0;line-height:1.3}
 #find button{display:flex;align-items:center;gap:7px;min-height:40px;padding:4px 10px;border-radius:8px;border:1.5px solid rgba(201,151,75,.6);background:linear-gradient(#5b3d21,#2a1909);color:var(--ink);font-weight:700;font-size:14px;box-shadow:inset 0 1px 0 rgba(255,226,170,.18),0 2px 6px rgba(0,0,0,.45)}
 #find button:hover{border-color:#f0cd86}#find svg{width:20px;height:20px;fill:#e8c27a;stroke:#e8c27a;stroke-width:1.2;stroke-linejoin:round}#find span{flex:1;text-align:left}
-#find .gone{opacity:.6}#find .hit{border-color:#ff8a6a;background:linear-gradient(#a8402a,#5a1a10)}
+#find .w{fill:none;stroke-width:1.9}#find .off .w{display:none}#find .gone{opacity:.6}#find .hit{border-color:#ff8a6a;background:linear-gradient(#a8402a,#5a1a10)}
 #shop .tabs{display:flex;gap:4px;margin:12px 0 0;border-bottom:2px solid rgba(201,151,75,.5)}#shop .tabs button{flex:1;min-height:42px;padding:4px 6px;border:1.5px solid rgba(201,151,75,.4);border-bottom:0;border-radius:8px 8px 0 0;background:rgba(0,0,0,.25);font-weight:700;font-size:14px;color:#cdb892}#shop .tabs button.on{background:linear-gradient(#dd7350,#a03c25);color:#fff}
 #shop .tabs i{font-style:normal;font-size:12px;background:var(--bronze);color:#1c0f05;border-radius:9px;padding:0 6px;margin-left:5px}#shop .lead{font-size:14px;color:#d8c7a2;margin:10px 0 4px}#shop .lead b{color:#ffe3a0}
 #shop .fxs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}.fxs.one{display:block!important}#shop .fxs.one{background:rgba(0,0,0,.22);border-radius:7px;padding:5px 9px}
@@ -159,7 +161,7 @@ kbd{display:inline-block;min-width:24px;text-align:center;background:rgba(255,25
 #shop .it.locked{opacity:.55}
 #shop .it.q{background:rgba(201,151,75,.08);border-radius:8px;padding-left:8px}
 #shop .buy.ghosty{background:rgba(255,255,255,.1);min-width:40px}
-#shop .row2{display:flex;gap:8px;margin:6px 0}#shop .pill2{flex:1;min-height:40px;border-radius:9px;border:1.5px solid rgba(255,255,255,.25);background:none;font-weight:700}#shop .pill2.sel{border-color:var(--bronze);background:rgba(201,151,75,.2)}
+#shop .row2{flex-wrap:wrap}#shop .pill2.wide{flex:1 1 100%}#shop .row2{display:flex;gap:8px;margin:6px 0}#shop .pill2{flex:1;min-height:40px;border-radius:9px;border:1.5px solid rgba(255,255,255,.25);background:none;font-weight:700}#shop .pill2.sel{border-color:var(--bronze);background:rgba(201,151,75,.2)}
 #shop h3{font-size:15px;color:var(--bronze);margin:16px 0 6px}
 .it{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
 .it small{color:#cdb892;display:block}
@@ -215,6 +217,7 @@ kbd{background:linear-gradient(#f4e6c4,#cdb684);color:#2c1a0a;border-color:#7a5a
 #lobby:has(#st-menu:not([hidden])){justify-content:flex-start;padding-left:max(16px,6vw)}
 #lobby:has(#st-menu:not([hidden])) .card{max-width:540px;margin:auto 0}
 @media(max-width:700px){#lobby:has(#st-menu:not([hidden])){justify-content:center;padding-left:16px}}
+.upd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;padding:10px 14px;border:1px solid #ffd36b;border-radius:8px;background:rgba(255,211,107,.14);text-align:left}.upd span{flex:1 1 210px}.upd[hidden]{display:none}.inv label{display:flex;align-items:center;gap:8px;flex:1 1 200px}.inv input{flex:1;min-width:0;width:100%;min-height:36px;padding:6px 10px;font:inherit;color:#f7ecd2;background:rgba(12,7,3,.6);border:1px solid #8a6a3a;border-radius:6px}.upd .go{min-height:40px;padding:6px 18px;font-size:16px}
 /* ---------- settings window: the same one in the menu, the lobby and a match ---------- */
 .card.menu{max-width:460px}
 .gear{position:absolute;right:20px;top:34px;z-index:1;display:flex;align-items:center;gap:7px;border:1px solid rgba(201,151,75,.6);border-radius:8px;padding:6px 14px;min-height:40px;font-weight:700;font-size:15px}
@@ -267,13 +270,15 @@ body:has(#setScr:not([hidden])) #pause .card,body:has(#setScr:not([hidden])) #lo
   <button class="ghost gear" id="gear" aria-label="Settings">⚙ <span>Settings</span></button>
   <div class="logo">ARMADA</div>
   <div class="sub">Fleet command through the ages</div>
+  <div class="upd" id="updBar" hidden><span><b>A new version of Armada is ready.</b> Update before you play, so everyone has the same.</span><button class="go" data-upd>Update</button></div>
 
   <div class="step" id="st-menu">
+   <div id="invBar" class="upd inv" hidden></div>
    <div class="mainmenu">
-    <button class="mm soon" disabled><b>Campaign</b><small>The story through the ages</small><span class="badge">Coming soon</span></button>
+    <button class="mm soon" disabled><b>Campaign</b><small>The story through the ages, alone or online with friends</small><span class="badge">Coming soon</span></button>
     <button class="mm" id="toSkirmish"><b>Sea Battle vs Bots</b><small>Choose an era, civilization, map and opponents and fight bots</small></button>
     <button class="mm soon" id="toMp" disabled><b>Multiplayer</b><small>Sea battles with friends: 2–6 players, bots fill the empty places</small><span class="badge">Coming soon</span></button>
-    <button class="mm small" id="menuKeys"><b>⚙ Settings</b><small>Sound, keys and how to play</small></button>
+    <button class="mm small" id="menuKeys"><b>⚙ Settings</b><small>Sound, display, keys and how to play</small></button>
    </div>
   </div>
 
@@ -339,7 +344,7 @@ body:has(#setScr:not([hidden])) #pause .card,body:has(#setScr:not([hidden])) #lo
 <div id="msgs"></div>
 <div id="warn" hidden>Your base is under attack!</div>
 <div id="dead" hidden></div>
-<div id="find" hidden><button id="findFlag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-3 5H6zM12 3v11M12 4l7 8h-7z"/></svg><span>Flagship</span><kbd></kbd></button><button id="findBase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8h3v3h3V8h4v3h3V8h3v13h-6v-5h-4v5z"/></svg><span>Base</span><kbd></kbd></button></div>
+<div id="find" hidden><button id="findFlag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-3 5H6zM12 3v11M12 4l7 8h-7z"/></svg><span>Flagship</span><kbd></kbd></button><button id="findBase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8h3v3h3V8h4v3h3V8h3v13h-6v-5h-4v5z"/></svg><span>Base</span><kbd></kbd></button><button id="findSnd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg><span></span><kbd></kbd></button><div id="net" hidden></div></div>
 <div id="bottom"></div>
 <div id="shop" hidden></div>
 <div id="diplo" hidden></div>
@@ -354,6 +359,7 @@ body:has(#setScr:not([hidden])) #pause .card,body:has(#setScr:not([hidden])) #lo
   <div class="seth"><h2 id="setT">Settings</h2><button class="x" id="setX" aria-label="Close settings">×</button></div>
   <div class="sett" role="tablist" id="setTabs">
    <button role="tab" data-tab="sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>Sound</button>
+   <button role="tab" data-tab="display"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.500v3.500"/></svg>Display</button>
    <button role="tab" data-tab="keys"><svg viewBox="0 0 24 24"><rect x="2.500" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.500 14h9"/></svg>Keys</button>
    <button role="tab" data-tab="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.300a2.600 2.600 0 1 1 3.700 2.500c-.8.4-1.200.9-1.200 1.900M12 16.800h.01"/></svg>How to play</button>
   </div>
@@ -369,6 +375,7 @@ body:has(#setScr:not([hidden])) #pause .card,body:has(#setScr:not([hidden])) #lo
 
 <script>
 {
+const BUILD=(t=>{let h=7;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return (h>>>0).toString(36)})(document.currentScript.textContent);// a fingerprint of this version of the game
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const $=id=>document.getElementById(id);
 let W=0,H=0,DPR=1;
@@ -421,11 +428,11 @@ const KEYDEF=[
  {id:'sp0',n:'Flagship special 1',k:'q'},{id:'sp1',n:'Flagship special 2',k:'e'},{id:'sp2',n:'Flagship special 3',k:'r'},
  {id:'board',n:'Board (the enemy at the mouse)',k:' '},{id:'harbour',n:'Harbor',k:'f'},
  {id:'flag',n:'Select the flagship (twice: find it)',k:'c'},{id:'home',n:'Find your base',k:'n'},{id:'all',n:'Select all ships',k:'v'},
- {id:'sprint',n:'Full speed (the rowers give everything)',k:'b'},{id:'stop',n:'Stop',k:'x'},{id:'plunder',n:'Plunder merchant ships',k:'z'},{id:'defend',n:'Defend the base',k:'g'},{id:'trade',n:'Trade with the nearest port',k:'t'},{id:'diplo',n:'Diplomacy (alliances)',k:'h'},{id:'mute',n:'Sound on or off',k:'m'}];
+ {id:'sprint',n:'Full speed (the rowers give everything)',k:'b'},{id:'stop',n:'Stop',k:'x'},{id:'plunder',n:'Plunder merchant ships',k:'z'},{id:'defend',n:'Defend the base',k:'g'},{id:'trade',n:'Trade with the nearest port',k:'t'},{id:'rally',n:'Gather point for new ships',k:'p'},{id:'diplo',n:'Diplomacy (alliances)',k:'h'},{id:'mute',n:'Sound on or off',k:'m'}];
 const KB={};for(const d of KEYDEF)KB[d.id]=d.k;
 try{const s=JSON.parse(localStorage.getItem('armada.keys')||'{}');for(const id in s)if(id in KB&&typeof s[id]==='string'&&!/^[1-9]$/.test(s[id]))KB[id]=s[id]}catch(e){}
 // saved keys from an older layout may now clash: anything taken twice goes back to its default
-{const seen={};for(const d of KEYDEF){const k=KB[d.id];if(seen[k]){KB[d.id]=d.k}seen[KB[d.id]]=1}}
+{const seen={};for(const d of KEYDEF){const k=KB[d.id];if(seen[k]){KB[d.id]=seen[d.k]?[...'pjkuyilo'].find(c=>!seen[c]&&!Object.values(KB).includes(c))||d.k:d.k}seen[KB[d.id]]=1}}
 function saveKeys(){try{localStorage.setItem('armada.keys',JSON.stringify(KB))}catch(e){}}
 const KEYNAMES={' ':'Space',arrowup:'↑',arrowdown:'↓',arrowleft:'←',arrowright:'→',shift:'Shift',control:'Ctrl',alt:'Alt',enter:'Enter',backspace:'Backspace',capslock:'Caps Lock'};
 function kn(id){const k=KB[id];return KEYNAMES[k]||(k.length===1?k.toUpperCase():k[0].toUpperCase()+k.slice(1))}
@@ -433,7 +440,7 @@ function actionFor(k){for(const id in KB)if(KB[id]===k)return id;return null}
 const SPKEYS={get 0(){return kn('sp0')},get 1(){return kn('sp1')},get 2(){return kn('sp2')}};
 const COLORS=['#e0452f','#3479e0','#e8b923','#a35bd1','#19a99c','#eeeeee'];
 const BOTN=['Kleon','Hanno','Nikias','Mago','Lysander'];
-const UPG=[{k:'hull',n:'Hull',d:'Flagship +60 health, all others +20%'},{k:'oars',n:'Oars',d:'The whole fleet sails and turns faster'},{k:'weapon',n:'Weapons',d:'The whole fleet deals 20% more damage'},{k:'crew',n:'Crew',d:'More soldiers on every ship, stronger boarding'},{k:'cargo',n:'Cargo hold',d:'The flagship carries 120 more gold'}];
+const UPG=[{k:'hull',n:'Hull',d:'Flagship +60 health, all others +20%'},{k:'oars',n:'Oars',d:'The whole fleet sails and turns faster'},{k:'weapon',n:'Weapons',d:'The whole fleet deals 20% more damage'},{k:'crew',n:'Crew',d:'More soldiers on every ship, stronger boarding'},{k:'cargo',n:'Cargo hold',d:'Every ship carries more gold, and trade ships earn 15% more per trip'}];
 const UPC=[120,250,450],DEFC=[200,400,700];
 // shipyard: research takes time, the fleet has a ship limit that the harbour can raise
 const RT=[25,40,60],DOCKC=[300,500,800],POP0=8,QMAX=5;
@@ -442,7 +449,7 @@ function popUsed(p){return (p.ship?1:0)+p.helpers.reduce((a,h)=>a+(h.ht.pop||1),
 function flagCost(p){return 150+100*Math.max(0,(p.flagDeaths||1)-1)}
 function flagTime(p){return 20+10*Math.max(0,(p.flagDeaths||1)-1)}
 // research also makes the rest of the fleet stronger
-function helperStats(p,h){const u=p.up;return {hp:Math.round(h.hp*(1+.2*u.hull)),spd:h.spd*(1+.07*u.oars),turn:h.turn*(1+.06*u.oars)*(teamHas(p,0)?1.1:1),crew:Math.round((h.crew+2*u.crew)*(p.shipType===1?1.25:1)),dmg:1+.2*u.weapon}}
+function helperStats(p,h){const u=p.up;return {hp:Math.round(h.hp*(1+.2*u.hull)),spd:h.spd*(1+.07*u.oars),turn:h.turn*(1+.06*u.oars)*(teamHas(p,0)?1.1:1),crew:Math.round((h.crew+2*u.crew)*(p.shipType===1?1.25:1)),dmg:1+.2*u.weapon,cargo:Math.round(h.cargo*(1+.25*u.cargo))}}
 // ships the harbour can build. ai: how it fights. tier: harbour tier needed. folk: -1 = everyone, else only that folk
 const HELP=[
  {k:'galley',n:'Small galley',d:'Fast, rams enemies. Carries 60 gold',ai:'ram',ram:5.5,tier:1,folk:-1,bt:15,cost:120,hp:130,spd:175,turn:2.4,len:32,crew:6,cargo:60},
@@ -609,7 +616,7 @@ function placePorts(map,n){G.ports=[];const ring=WORLD*.365,bases=G.players.map(
 function portDock(q,from){const a=Math.atan2(from.y-q.y,from.x-q.x);return {x:q.x+Math.cos(a)*(q.r+70),y:q.y+Math.sin(a)*(q.r+70)}}
 function nearestPort(pos){let b=null,bd=1e9;for(const q of G.ports||[]){const d=dist(q,pos);if(d<bd){bd=d;b=q}}return b}
 // gold per trip: longer routes pay more; Phoenician ships and teams with Phoenicians earn extra
-function tradeValue(p,q,ship){const d=dist(p.base,q);return Math.round((25+d*.03)*1.5*(ship&&ship.ht.k==='gaulos'?1.5:1)*(teamHas(p,3)?1.1:1))}
+function tradeValue(p,q,ship){const d=dist(p.base,q);return Math.round((25+d*.03)*1.5*(ship&&ship.ht.k==='gaulos'?1.5:1)*(teamHas(p,3)?1.1:1)*(1+.15*p.up.cargo))}
 function isTrader(s){return s.kind==='helper'&&s.ht.ai==='trade'}
 // out to the port, load, home, unload (unloading happens in updateBases), repeat; run from warships
 function tradeThink(s,dt,port){const p=s.p,b=p.base,q=port||s.trPort||nearestPort(b);if(!q){s.wantT=0;return}s.trPort=q;
@@ -617,9 +624,9 @@ function tradeThink(s,dt,port){const p=s.p,b=p.base,q=port||s.trPort||nearestPor
  const foe=nearestShip(s,x=>!ally(x.team,p.idx)&&x.kind!=='trader'&&!(x.kind==='helper'&&nonCombat(x)),320);
  if(foe){s.engT=G.time;const a=Math.atan2(s.y-foe.y,s.x-foe.x),tgt=tr.ph==='home'?dockSpot(b):portDock(q,s),ta=Math.atan2(tgt.y-s.y,tgt.x-s.x),m=a+clamp(angDiff(a,ta),-1,1);
   steerTo(s,s.x+Math.cos(m)*300,s.y+Math.sin(m)*300);s.wantT=1;return}
- if(tr.ph==='out'){if(s.cargo>0){tr.ph='home';return}const d=portDock(q,b),dd=dist(s,d);steerTo(s,d.x,d.y);s.wantT=dd>150?1:.5;if(dd<60){tr.ph='load';tr.t=2.5}return}
+ if(tr.ph==='out'){if(s.cargo>0){tr.ph='home';return}const d=portDock(q,b),dd=dist(s,d);steerTo(s,d.x,d.y);s.wantT=closeIn(s,dd,150,.5);if(dd<60||(dd<190&&G.ships.some(o=>o!==s&&o.alive&&dist(o,d)<75))){tr.ph='load';tr.t=2.5}return}
  if(tr.ph==='load'){s.wantT=0;s.v*=.9;tr.t-=dt;if(tr.t<=0){s.cargo=Math.min(s.cargoCap,tradeValue(p,q,s));tr.ph='home';if(vis0(s))burst(s.x,s.y,6,'#ffd36b',40,2.5)}return}
- if(tr.ph==='home'){if(s.cargo<=0){tr.ph='out';if(!G.quiet&&Math.random()<.15)msgP(p,`Trade ship home from ${q.name}`);return}const d=dockSpot(b),dd=dist(s,d);steerTo(s,d.x,d.y);s.wantT=dd>150?1:.5}}
+ if(tr.ph==='home'){if(s.cargo<=0){tr.ph='out';if(!G.quiet&&Math.random()<.15)msgP(p,`Trade ship home from ${q.name}`);return}const d=dockSpot(b),dd=dist(s,d);steerTo(s,d.x,d.y);s.wantT=closeIn(s,dd,150,.5)}}
 function drawPort(q){const x=q.x,y=q.y;
  // a market town with stalls, a pier and a neutral flag
  pier4(x,y,q.a,q.r*.78,96,17);stampPic(townPic('p'+q.name,q.name.charCodeAt(1)+q.name.length,1,true,q.a,true),x,y);
@@ -689,8 +696,8 @@ function tickBuildings(p,dt){const b=p.base,trng=teamHas(p,4)?1.15:1;
    const tg=nearestShip(t,x=>!ally(x.team,p.idx)&&x.kind!=='trader',rng);
    if(!tg){t.cd=.3;continue}
    t.cd=B.rate*GUN/(1+.15*(t.lvl-1));const sp=B.shot==='arrow'?600:430,lt=dist(t,tg)/sp,ax=tg.x+Math.cos(tg.a)*tg.v*lt,ay=tg.y+Math.sin(tg.a)*tg.v*lt,a=Math.atan2(ay-t.y,ax-t.x);
-   if(B.shot==='arrow'){G.projs.push({x:t.x,y:t.y,vx:Math.cos(a)*600,vy:Math.sin(a)*600,life:(rng+40)/600,life0:(rng+40)/600,team:p.idx,dmg:B.dmg*lv,kind:'arrow'})}
-   else{const d=Math.min(rng,Math.hypot(ax-t.x,ay-t.y));G.projs.push({x:t.x,y:t.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:d/sp,life0:d/sp,team:p.idx,dmg:B.dmg*lv,kind:B.shot,R:B.shot==='stone'?55:70})}
+   if(B.shot==='arrow'){G.projs.push({x:t.x,y:t.y,vx:Math.cos(a)*600,vy:Math.sin(a)*600,life:(rng+40)/600,life0:(rng+40)/600,team:p.idx,dmg:B.dmg*lv,kind:'arrow',src:t})}
+   else{const d=Math.min(rng,Math.hypot(ax-t.x,ay-t.y));G.projs.push({x:t.x,y:t.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:d/sp,life0:d/sp,team:p.idx,dmg:B.dmg*lv,src:t,kind:B.shot,R:B.shot==='stone'?55:70})}
    t.aim=a;t.shotT=G.time}
   else if(t.type==='stakes'){for(const s of G.ships){if(!s.alive||ally(s.team,p.idx)||s.kind==='trader')continue;
     if(Math.hypot(s.x-t.x,s.y-t.y)<B.size*.5+s.len*.28&&s.v>25&&!(s.stakeT>G.time)){s.stakeT=G.time+1;hurtShip(s,16+8*t.lvl,p.idx);s.v*=.6;t.hp-=30;splash(t.x,t.y,false);planksP(s.x,s.y,4,hullCol(s))}}
@@ -739,7 +746,7 @@ function spawnTrader(anywhere,big){
 }
 function spawnHelper(p,h){
  const b=p.base,a=rnd(0,TAU);
- const hs=helperStats(p,h),s=newShip({kind:'helper',team:p.idx,p,ht:h,x:b.x+Math.cos(a)*(b.r+80),y:b.y+Math.sin(a)*(b.r+80),a,hp:hs.hp,maxHp:hs.hp,crew:hs.crew,maxCrew:hs.crew,len:h.len,spd:hs.spd,turn:hs.turn,dmg:hs.dmg,cargoCap:h.cargo,mode:p.helpers[0]?.mode==='plunder'?'plunder':'follow',target:null,slot:p.helpers.length});
+ const hs=helperStats(p,h),s=newShip({kind:'helper',team:p.idx,p,ht:h,x:b.x+Math.cos(a)*(b.r+80),y:b.y+Math.sin(a)*(b.r+80),a,hp:hs.hp,maxHp:hs.hp,crew:hs.crew,maxCrew:hs.crew,len:h.len,spd:hs.spd,turn:hs.turn,dmg:hs.dmg,cargoCap:hs.cargo,mode:p.helpers[0]?.mode==='plunder'?'plunder':'follow',target:null,slot:p.helpers.length});
  p.helpers.push(s);G.ships.push(s);
 }
 
@@ -771,20 +778,62 @@ function netMsg(p,t,imp){const o=G.netOut||(G.netOut=[]);o.push({to:p.idx,t,imp:
 // carry out an order for player p with their own selection (ship ids), as if they sat here. The mark where they clicked stays theirs: nobody else sees or hears it
 function asPlayer(p,ids,fn){const pa=G.actor,ps=G.sel,pb=G.selB,pm=G.mark;G.actor=p;G.sel=new Set(G.ships.filter(s=>s.alive&&s.p===p&&(ids||[]).includes(s.id)));G.selB=null;
  try{return fn()}finally{G.actor=pa;G.sel=ps;G.selB=pb;G.mark=pm}}
-function steerTo(s,tx,ty){
+/* ---------- finding the way: a ship that gets nowhere looks up a real route around land, reefs and enemy chains ---------- */
+function blockedAt(s,x,y){if(x<70||y<70||x>WORLD-70||y>WORLD-70)return true;
+ for(const o of G.islands)if(Math.hypot(o.x-x,o.y-y)<o.r+s.len*.4+15)return true;
+ for(const o of G.reefs)if(Math.hypot(o.x-x,o.y-y)<o.r+s.len*.3+22)return true;
+ if(s.kind!=='trader')for(const p of G.players){const b=p.base;if(!b.alive||!b.water||(s.team>=0&&ally(s.team,p.idx)))continue;
+  for(const t of b.water)if(t.type==='chain'&&t.prog>=1){const c=Math.cos(t.a),n=Math.sin(t.a),u=(x-t.x)*c+(y-t.y)*n,w=-(x-t.x)*n+(y-t.y)*c;if(Math.abs(u)<BLD.chain.size/2+20&&Math.abs(w)<s.len*.3+32)return true}}
+ return false}
+function clearWay(s,x0,y0,x1,y1){const d=Math.hypot(x1-x0,y1-y0),n=Math.ceil(d/20);for(let k=1;k<n;k++)if(blockedAt(s,x0+(x1-x0)*k/n,y0+(y1-y0)*k/n))return false;return true}
+function solidAt(s,x,y){return G.islands.some(o=>Math.hypot(o.x-x,o.y-y)<o.r*.93+s.len*.3+6)||G.reefs.some(o=>Math.hypot(o.x-x,o.y-y)<o.r+s.len*.28+6)}
+function findRoute(s,tx,ty){const C=50,N=Math.ceil(WORLD/C),at=v=>clamp(Math.floor(v/C),0,N-1),a=at(s.y)*N+at(s.x),z=at(ty)*N+at(tx);if(a===z)return null;
+ const g=new Float32Array(N*N).fill(1e9),from=new Int32Array(N*N).fill(-1),bl=new Int8Array(N*N),done=new Uint8Array(N*N),mid=i=>[(i%N+.5)*C,(Math.floor(i/N)+.5)*C];
+ // blocked water is not forbidden but very dear, so a ship that lies in it can always get out
+ const dear=i=>{if(!bl[i]){const [x,y]=mid(i);bl[i]=solidAt(s,x,y)?3:blockedAt(s,x,y)?2:1}return bl[i]===3?500:bl[i]===2?12:1};
+ const H=[],push=(f,i)=>{let k=H.length;H.push([f,i]);while(k){const p=(k-1)>>1;if(H[p][0]<=H[k][0])break;[H[p],H[k]]=[H[k],H[p]];k=p}},
+  pop=()=>{const r=H[0],l=H.pop();if(H.length){H[0]=l;let k=0;for(;;){let m=k;for(const c of [2*k+1,2*k+2])if(c<H.length&&H[c][0]<H[m][0])m=c;if(m===k)break;[H[m],H[k]]=[H[k],H[m]];k=m}}return r[1]},
+  h=i=>Math.hypot(i%N-z%N,Math.floor(i/N)-Math.floor(z/N));
+ g[a]=0;push(h(a),a);
+ while(H.length){const i=pop();if(done[i])continue;done[i]=1;if(i===z)break;const X=i%N,Y=Math.floor(i/N);
+  for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){if(!dx&&!dy)continue;const x=X+dx,y=Y+dy;if(x<0||y<0||x>=N||y>=N)continue;const j=y*N+x;if(done[j])continue;
+   let q=g[i]+(dx&&dy?1.414:1)*dear(j);
+   if(bl[i]>1||bl[j]>1){const [u,v]=mid(i);if(solidAt(s,u+dx*C*.5,v+dy*C*.5)||solidAt(s,u+dx*C*.25,v+dy*C*.25)||solidAt(s,u+dx*C*.75,v+dy*C*.75))q+=500}if(q<g[j]){g[j]=q;from[j]=i;push(q+h(j),j)}}}
+ const P=[];for(let i=from[z];i>=0&&i!==a;i=from[i])P.unshift(mid(i));P.push([tx,ty]);
+ // only the corners are needed
+ const clear=(x0,y0,x1,y1)=>clearWay(s,x0,y0,x1,y1);
+ const R=[];let x=s.x,y=s.y,k=0;while(k<P.length){let m=k;for(let j=Math.min(P.length-1,k+40);j>k;j--)if(clear(x,y,P[j][0],P[j][1])){m=j;break}R.push(P[m]);[x,y]=P[m];k=m+1}
+ return R}
+// the next point on the route, or null when the ship has no need of one
+function wayOut(s,tx,ty){if(s.id===undefined||!s.alive)return null;const T=G.time,n=s.nav||(s.nav={t:T,x:s.x,y:s.y,seen:T});
+ if(T-n.seen>.5||s.boarding||!(s.wantT>.2)||s.backT>0){n.t=T;n.x=s.x;n.y=s.y}n.seen=T;
+ if(s.route){const r=s.route;for(let q;(q=r.p[0])&&(q=Math.hypot(q[0]-s.x,q[1]-s.y),q<22||(q<55&&r.p[1]&&clearWay(s,s.x,s.y,r.p[1][0],r.p[1][1])));)r.p.shift();
+  if(r.p.length===1&&r.p[0][0]===r.x&&Math.hypot(r.x-s.x,r.y-s.y)<110)r.p.length=0;
+  if(!r.p.length||T>r.till||Math.hypot(r.x-tx,r.y-ty)>220)s.route=null}
+ // sailing in circles counts as stuck too: no nearer to the goal for 10 s
+ const D=Math.hypot(tx-s.x,ty-s.y);if(n.t===T||n.gx===undefined||Math.hypot(n.gx-tx,n.gy-ty)>220||D<n.best-30){if(n.gx===undefined||Math.hypot(n.gx-tx,n.gy-ty)>220||D<n.best-30){n.gx=tx;n.gy=ty;n.best=D}n.bt=T}
+ if(!s.route&&T-n.bt>10&&D>110&&G.routeAt!==T){G.routeAt=n.bt=T;const p=findRoute(s,tx,ty);if(p)s.route={p,x:tx,y:ty,till:T+45}}
+ if(T-n.t>4){const got=Math.hypot(s.x-n.x,s.y-n.y);n.t=T;n.x=s.x;n.y=s.y;
+  if(got<30&&Math.hypot(tx-s.x,ty-s.y)>110&&G.routeAt!==T){G.routeAt=T;const p=findRoute(s,tx,ty);if(p)s.route={p,x:tx,y:ty,till:T+45}}}
+ return s.route?s.route.p[0]:null}
+// speed for coming in to a spot: slow when the bow points past it, so the ship turns in instead of circling
+function closeIn(s,d,near,slow){return d>near+s.len?1:Math.abs(angDiff(s.a,s.wantA))>.7?.22:d>near?1:slow}
+function steerTo(s,tx,ty){const GX=tx,GY=ty,way=wayOut(s,tx,ty);if(way){tx=way[0];ty=way[1]}
  // in the strait, cross the land wall through one of the three passages
- if(G.map==='strait'&&(s.x-MID)*(tx-MID)<0&&Math.abs(s.x-MID)>90){
+ if(!way&&G.map==='strait'&&(s.x-MID)*(tx-MID)<0&&Math.abs(s.x-MID)>90){
   const P=[[MID,MID],[MID,WORLD*.055],[MID,WORLD*.945]];let best=P[0],bd=1e9;
   for(const p of P){const c=Math.hypot(p[0]-s.x,p[1]-s.y)+Math.hypot(tx-p[0],ty-p[1]);if(c<bd){bd=c;best=p}}
   tx=best[0];ty=best[1]}
- let dx=tx-s.x,dy=ty-s.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;
- for(const o of G.islands){const ox=s.x-o.x,oy=s.y-o.y,od=Math.hypot(ox,oy),lim=o.r+s.len*.5+110;
-  if(od<lim&&d>od-o.r){const w=(lim-od)/110*1.6;dx+=ox/od*w;dy+=oy/od*w}}
+ let dx=tx-s.x,dy=ty-s.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;const ux=dx,uy=dy,mi=way?25:110,mr=way?15:70;
+ // land straight ahead: slide round it on the nearest side. Pushing straight back would only stop the ship
+ const shove=(ox,oy,od,w)=>{if(way)w=Math.min(w,.9);ox/=od;oy/=od;dx+=ox*w;dy+=oy*w;const into=-(ux*ox+uy*oy);if(into>.3){let q=ux*-oy+uy*ox;q=Math.abs(q)<.08?((s.id||0)%2?1:-1):Math.sign(q);const k=w*into*.8*q;dx+=-oy*k;dy+=ox*k}};
+ for(const o of G.islands){const ox=s.x-o.x,oy=s.y-o.y,od=Math.hypot(ox,oy)||1,lim=o.r+s.len*.5+mi;
+  if(od<lim&&d>od-o.r)shove(ox,oy,od,(lim-od)/mi*1.6)}
  // AI ships give reefs a wide berth
- for(const r of G.reefs){const ox=s.x-r.x,oy=s.y-r.y,od=Math.hypot(ox,oy)||1,lim=r.r+s.len*.5+70;
-  if(od<lim){const w=(lim-od)/70*1.4;dx+=ox/od*w;dy+=oy/od*w}}
+ for(const r of G.reefs){const ox=s.x-r.x,oy=s.y-r.y,od=Math.hypot(ox,oy)||1,lim=r.r+s.len*.5+mr;
+  if(od<lim)shove(ox,oy,od,(lim-od)/mr*1.4)}
  const m=180;if(s.x<m)dx+=1;if(s.y<m)dy+=1;if(s.x>WORLD-m)dx-=1;if(s.y>WORLD-m)dy-=1;
- s.wantA=Math.atan2(dy,dx);
+ s.wantA=Math.atan2(dy,dx);s.gx=way?GX:tx;s.gy=way?GY:ty;
 }
 function ftext(x,y,s,col,size){if(G.texts.length<60)G.texts.push({x,y,s,col,size:size||15,t:0,max:1.3})}
 /* ---------- style 4 combat effects ---------- */
@@ -834,7 +883,7 @@ function partTick(dt){for(const q of G.parts){q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;
 /* ---------- combat ---------- */
 // damage dealt by bots scales with difficulty
 function botMul(team){const p=G.players[team];return isBot(p)&&!G.attract?D().dmg:1}
-function hurtShip(s,dmg,team){dmg*=botMul(team);if(s.alive)noteAttack(s,team);
+function hurtShip(s,dmg,team,src){dmg*=botMul(team);if(s.alive)noteAttack(s,team,src);
  if(!s.alive||s.fx.invuln>0)return;
  s.hp-=dmg;s.lastTeam=team;s.lastHitT=G.time;if(dmg>=2)s.hitT=G.time;if(s.p)noteHit(s.p,team);
  if(s.kind==='trader'){s.flee=6;if(s.big&&team>=0)(s.aggro||(s.aggro={}))[team]=G.time}
@@ -906,7 +955,7 @@ function checkWin(){
 function proj(s,tx,ty,kind,dmg,spd,range,spread){
  const a=Math.atan2(ty-s.y,tx-s.x)+(spread||0);
  const d=kind==='arrow'?range:Math.min(range,Math.hypot(tx-s.x,ty-s.y));
- G.projs.push({x:s.x+Math.cos(a)*s.len*.3,y:s.y+Math.sin(a)*s.len*.3,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,life:d/spd,life0:d/spd,team:s.team,dmg,kind});
+ G.projs.push({x:s.x+Math.cos(a)*s.len*.3,y:s.y+Math.sin(a)*s.len*.3,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,life:d/spd,life0:d/spd,team:s.team,dmg,kind,src:s});
 }
 function primary(s,tx,ty){
  if(s.cd.atk>0||s.boarding)return;
@@ -925,7 +974,7 @@ function ability(s,tx,ty,i){
   case 'spurt':s.fx.spurt=2.5;break;
   case 'broadside':side(s.a-Math.PI/2,6,aD*.8,240);side(s.a+Math.PI/2,6,aD*.8,240);break;
   case 'oarbreak':{let hit=0;for(const o of G.ships){if(!o.alive||!hostile(s,o))continue;const d=dist(s,o);if(d>s.len*.5+o.len*.5+50)continue;
-    hurtShip(o,st.atk*3,s.team);o.fx.slow=4;hit++;planksP(o.x,o.y,8,hullCol(o));splash(o.x,o.y,true)}
+    hurtShip(o,st.atk*3,s.team,s);o.fx.slow=4;hit++;planksP(o.x,o.y,8,hullCol(o));splash(o.x,o.y,true)}
    burst(s.x,s.y,14,'#fff',120,3);if(!hit){msgP(p,'No enemy alongside you');return false}break}
   case 'corvus':s.fx.corvus=8;break;
   case 'javelin':for(let j=-4;j<4;j++)proj(s,tx,ty,'arrow',aD*1.1,560,280,j*.05+.025);break;
@@ -999,7 +1048,7 @@ function buy(p,what,arg){
  if(what==='cancelR'){if(!p.research)return false;b.bank+=p.research.cost;p.research=null;return true}
  if(what==='tier'){const n=TIERS[p.tier];if(!n||p.tierUp||b.bank<n.cost)return false;b.bank-=n.cost;p.tierUp={t:0,T:n.T,cost:n.cost};return true}
  if(what==='cancelT'){if(!p.tierUp)return false;b.bank+=p.tierUp.cost;p.tierUp=null;return true}
- if(what==='rally'){p.rally=arg;return true}
+ if(what==='rally'){if(arg!=='dock'&&arg!=='defend')return false;p.rally=arg;p.rp=null;return true}
  if(what==='repairAll'){const c=repairAllCost(p);if(c<=0||b.bank<c)return false;b.bank-=c;for(const t of bAll(b))if(t.prog>=1)t.hp=t.max;return true}
  return false;
 }
@@ -1007,17 +1056,45 @@ function buy(p,what,arg){
 function yardTick(p,dt){if(!p.base.alive)return;const Q=p.queue||(p.queue=[]);
  const yd=bHas(p.base,'yard'),lanes=yd?2:1,spd=yd?1+.25*(yd.lvl-1):1;
  for(let li=Math.min(lanes,Q.length)-1;li>=0;li--){const q=Q[li];q.t+=dt*spd;if(q.t>=q.T){Q.splice(li,1);
-  if(q.kind==='flag'){spawnCaptain(p);msgP(p,'New flagship is ready',true)}
+  if(q.kind==='flag'){spawnCaptain(p);if(isPlayer(p)&&p.ship&&p.rally==='point'&&p.rp&&!p.rp.flag)toRally(p,p.ship);msgP(p,'New flagship is ready',true)}
   else{const h=HELP[q.i];spawnHelper(p,h);const s=p.helpers[p.helpers.length-1];
-   if(isPlayer(p)&&isTrader(s)){s.order={t:'trade',port:null};msgP(p,`Trade ship built and sailing to ${(nearestPort(p.base)||{name:'the port'}).name}`)}
+   if(isPlayer(p)&&isTrader(s)){const q=p.rally==='point'&&p.rp&&G.ports[p.rp.port]||null;s.order={t:'trade',port:q};if(q)s.trPort=q;msgP(p,`Trade ship built and sailing to ${(q||nearestPort(p.base)||{name:'the port'}).name}`)}
    else if(isPlayer(p)){if(p.rally==='defend')s.order={t:'defend'};else{const d=dockSpot(p.base),n=p.helpers.length;s.x=d.x+rnd(-30,30);s.y=d.y+rnd(-30,30);
      const a=Math.atan2(d.y-p.base.y,d.x-p.base.x),o=(n%5-2)*60;s.order={t:'move',x:d.x+Math.cos(a)*120-Math.sin(a)*o,y:d.y+Math.sin(a)*120+Math.cos(a)*o}}
-    msgP(p,`${h.n} is built`)}}}}
+    msgP(p,`${h.n} is built${p.rally==='point'&&toRally(p,s)?p.rp.flag?' and joins the flagship':' and sails to the gather point':''}`)}}}}
  const U=p.tierUp;if(U){U.t+=dt;if(U.t>=U.T){p.tierUp=null;p.tier++;p.base.tierFx=G.time;msgP(p,`Your harbor is now a ${TIERS[p.tier-1].n}! New ships and research unlocked`,true)}}
  const R=p.research;if(R){R.t+=dt*(1+.5*bLvl(p.base,'smithy'));if(R.t>=R.T){p.research=null;p.up[R.k]++;applyResearch(p,R.k);msgP(p,`Research done: ${UPG.find(u=>u.k===R.k).n} ${p.up[R.k]}`)}}}
 function applyResearch(p,k){const s=p.ship;
  if(s){const st=stats(p);if(k==='hull'){s.maxHp=st.hp;s.hp=Math.min(st.hp,s.hp+60)}if(k==='crew'){s.maxCrew=st.crew;s.crew+=6}s.cargoCap=st.cargo;s.len=st.len}
- for(const h of p.helpers){const hs=helperStats(p,h.ht),r=hs.hp/h.maxHp;h.maxHp=hs.hp;h.hp=Math.min(hs.hp,h.hp*r);h.spd=hs.spd;h.turn=hs.turn;h.dmg=hs.dmg;h.maxCrew=hs.crew}}
+ for(const h of p.helpers){const hs=helperStats(p,h.ht),r=hs.hp/h.maxHp;h.maxHp=hs.hp;h.hp=Math.min(hs.hp,h.hp*r);h.spd=hs.spd;h.turn=hs.turn;h.dmg=hs.dmg;h.maxCrew=hs.crew;h.cargoCap=hs.cargo}}
+/* ---------- the gather point: new ships sail there by themselves. On a neutral port trade ships use that port, on the flagship they follow it ---------- */
+function setRally(p,x,y){const b=p.base,f=p.ship;
+ if(b.alive&&dist(b,{x,y})<b.r+40){p.rally='dock';p.rp=null;msg('New ships stay at the harbor');return}
+ const pi=(G.ports||[]).findIndex(q=>dist(q,{x,y})<q.r+50);p.rally='point';
+ if(f&&shipAt(x,y,s=>s===f)){p.rp={x:f.x,y:f.y,port:-1,flag:1};msg('New ships will follow the flagship');return}
+ if(pi>=0){const d=portDock(G.ports[pi],b);p.rp={x:d.x,y:d.y,port:pi,flag:0};msg(`New ships gather at ${G.ports[pi].name}. Trade ships trade there`);return}
+ let w={x,y};for(let i=0;i<6;i++)w=wetSpot(w,70);p.rp={x:w.x,y:w.y,port:-1,flag:0};msg('Gather point set. New ships sail there')}
+// each ship gets its own place around the flag, so they do not push each other
+function toRally(p,s){const r=p.rp;if(!r)return false;if(r.flag){if(!p.ship||p.ship===s)return false;s.order={t:'follow',target:p.ship};return true}
+ const mine=[p.ship,...p.helpers].filter(o=>o&&o!==s&&o.alive),taken=(x,y)=>mine.some(o=>{const g=o.order&&o.order.t==='move'&&!o.order.sq&&o.order.x!==undefined?o.order:o;return Math.hypot(g.x-x,g.y-y)<(o.len+s.len)*.5+36});
+ let X=r.x,Y=r.y;for(let k=0;k<90;k++){const a=k*2.4,d=52*Math.sqrt(k),x=r.x+Math.cos(a)*d,y=r.y+Math.sin(a)*d;if(!taken(x,y)&&!blockedAt(s,x,y)){X=x;Y=y;break}}
+ s.order={t:'move',x:X,y:Y};return true}
+// the player's side: pick the place with the mouse, on the sea or on the small map
+function rallyStart(){const p=human();if(!p.alive)return;if(G.rallyAim){rallyEnd();return}G.place=null;G.spAim=null;G.selB=null;G.rallyAim={shop:!shopEl.hidden};shopEl.hidden=true}
+function rallyEnd(){const back=G.rallyAim&&G.rallyAim.shop;G.rallyAim=null;if(back)openShop()}
+function rallyAt(x,y){G.mark={x,y,t:G.time,c:'#ffd36b'};if(G.client)netCmd('rally',{x:r1(x),y:r1(y)});else setRally(human(),x,y);rallyEnd();if(!shopEl.hidden&&!G.client)renderShop()}
+function rallyFlag(x,y,col,z,al){const t=performance.now()/1000,w=i=>Math.sin(t*3.2-i*1.5)*2.2*(i/2);ctx.save();ctx.translate(x,y);ctx.scale(z,z);ctx.globalAlpha=al;
+ ctx.strokeStyle='rgba(255,240,200,.55)';ctx.lineWidth=1.6;for(const o of [0,.5]){const u=(t*.35+o)%1;ctx.globalAlpha=al*(1-u);ctx.beginPath();ctx.ellipse(0,0,8+u*20,4+u*10,0,0,TAU);ctx.stroke()}ctx.globalAlpha=al;
+ ctx.fillStyle='rgba(4,20,34,.35)';ctx.beginPath();ctx.ellipse(3,2,13,5.5,0,0,TAU);ctx.fill();
+ ctx.fillStyle='#8a5a2c';ctx.strokeStyle='#2c1706';ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(0,0,10,5,0,0,TAU);ctx.fill();ctx.stroke();ctx.fillStyle='#b98148';ctx.beginPath();ctx.ellipse(0,-2.5,8.5,4,0,0,TAU);ctx.fill();ctx.stroke();
+ ctx.strokeStyle='#2c1706';ctx.lineWidth=4.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,-3);ctx.lineTo(0,-47);ctx.stroke();ctx.strokeStyle='#c99a5c';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-3);ctx.lineTo(0,-47);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(1,-46);for(let i=1;i<=4;i++)ctx.lineTo(1+i*7,-46+i*1.2+w(i));ctx.lineTo(23,-36+w(3));ctx.lineTo(29,-28+w(4));for(let i=3;i>=0;i--)ctx.lineTo(1+i*7,-26-i*.4+w(i));ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='#2c1706';ctx.lineWidth=1.4;ctx.stroke();
+ ctx.fillStyle='#ffd98a';ctx.beginPath();ctx.arc(0,-49,3,0,TAU);ctx.fill();ctx.stroke();ctx.restore()}
+function drawRally(){const p=human();if(!p.alive||G.attract)return;const z=clamp(1/Z,.75,1.7),r=p.rally==='point'?p.rp:null,aim=G.rallyAim;
+ if(r){const f=r.flag?p.ship:null,x=f?f.x:r.x,y=f?f.y-f.len*.75:r.y;
+  if(!r.flag&&(aim||!shopEl.hidden)){const d=dockSpot(p.base);ctx.save();ctx.strokeStyle='rgba(255,224,150,.6)';ctx.lineWidth=2.5/Z;ctx.setLineDash([10/Z,9/Z]);ctx.lineDashOffset=-performance.now()/50/Z;ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(x,y);ctx.stroke();ctx.restore()}
+  if(!r.flag||f)rallyFlag(x,y,p.color,f?z*.6:z,aim?.55:1)}
+ if(aim&&mouseOnCanvas&&!onMinimap(mouse.x,mouse.y)){const m=screenToWorld(mouse.x,mouse.y);rallyFlag(m.x,m.y,p.color,z,.85)}}
 function atHome(p){return p.ship&&dist(p.ship,p.base)<p.base.r+175}
 function dockSpot(b){const a=Math.atan2(MID-b.y,MID-b.x),c=Math.cos(a),s=Math.sin(a),along=b.r*1.22,side=36;
  return {x:b.x+c*along-s*side,y:b.y+s*along+c*side,a}}
@@ -1026,7 +1103,7 @@ const shopEl=$('shop');
 let shopSig='';
 function shopState(){const p=human(),b=p.base,Q=p.queue||[],R=p.research,bank=b.bank;
  const costs=[...HELP.map(h=>shipCost(p,h)),...UPC,...DOCKC,...TIERS.map(x=>x.cost||0),...Object.values(BLD).map(x=>x.cost),...bAll(b).filter(x=>x.lvl<3).map(upCost),30,flagCost(p)];
- return JSON.stringify([Q.map(q=>q.kind+(q.i??'')),R&&R.k,p.tier,!!p.tierUp,p.up,p.dock,p.rally,!!p.ship,p.ship?.crew,p.ship?.maxCrew,bAll(b).map(t=>t.type+t.lvl+(t.hp<t.max?'d':'')+(t.prog<1?'b':'')).join(),repairAllCost(p)>0&&b.bank>=repairAllCost(p),p.helpers.length,costs.map(c=>bank>=c)])}
+ return JSON.stringify([Q.map(q=>q.kind+(q.i??'')),R&&R.k,p.tier,!!p.tierUp,p.up,p.dock,p.rally,p.rp&&[p.rp.port,p.rp.flag],!!p.ship,p.ship?.crew,p.ship?.maxCrew,bAll(b).map(t=>t.type+t.lvl+(t.hp<t.max?'d':'')+(t.prog<1?'b':'')).join(),repairAllCost(p)>0&&b.bank>=repairAllCost(p),p.helpers.length,costs.map(c=>bank>=c)])}
 function tickShop(){if(shopEl.hidden||!G||G.attract)return;const p=human();
  const sig=shopState();if(sig!==shopSig){shopSig=sig;renderShop();return}
  const Qs=p.queue||[],R=p.research;
@@ -1051,7 +1128,7 @@ function shipsFx(p,k,l){const own=HELP.filter(h=>h.folk<0||h.folk===p.shipType),
  if(k==='oars')return [['Speed',plus(avg(s=>seaSpd(s.spd)))],['Turning',plus(avg(s=>seaTurn(s.turn)))],['Rowing time',plus(.2*l)]];
  if(k==='weapon')return [['Damage',plus(.2*l)]];
  if(k==='crew')return [['Soldiers on each ship','+'+Math.round(2*l*(p.shipType===1?1.25:1))]];
- return null}
+ return [['Cargo space',plus(.25*l)],['Trade gold per trip',plus(.15*l)]]}
 function upRows(p,k){const l=p.up[k],n=Math.min(3,l+1),max=l>=3,A=flagFx(p,k,l),B=flagFx(p,k,n),Z=flagFx(p,k,0),a=shipsFx(p,k,l),b=shipsFx(p,k,n);
  const F=A.map((x,i)=>{const now=Math.round(x[1]),nx=Math.round(B[i][1]);return `<div class="fx"><span>${x[0]}</span>${max?`<b>${x[2]===1?'':now+' '}</b><em>${pct(Z[i][1],x[1])} in total</em>`:x[2]===1?`<em>${pct(x[1],B[i][1])}</em>`:x[2]===2?`<b>${x[1].toFixed(1)} → ${B[i][1].toFixed(1)}</b><em>${pct(x[1],B[i][1])}</em>`:`<b>${now} → ${nx}</b><em>${pct(x[1],B[i][1])}</em>`}</div>`}).join('');
  const O=a?a.map((x,i)=>`<div class="fx"><span>${x[0]}</span><b>${max?x[1]+' in total':x[1]+' → '+b[i][1]}</b></div>`).join(''):'<div class="fx none">No change</div>';
@@ -1080,12 +1157,13 @@ function renderShop(){shopSig=shopState();
  <h3>Build queue (${Q.length} / ${QMAX})</h3>
  ${Q.length?Q.map((q,i)=>`<div class="it q"><div>${qName(q)}${i<lanes?`${bar(q.t,q.T,'q'+i)}<small data-left="q${i}">${Math.ceil(q.T-q.t)} s</small>`:'<small>waiting</small>'}</div><button class="buy ghosty" data-b="cancel" data-a="${i}" title="Cancel and get ${q.cost} gold back">✕</button></div>`).join(''):'<div class="it"><small>Empty. Pick a ship below.</small></div>'}
  ${s?'':`<h3>The flagship is sunk</h3><div class="it ship"><img class="spic" src="${shipPic('flag'+p.shipType)}" alt=""><div>Rebuild ${SHIPS[p.shipType].n}<small>${flagTime(p)} s · sunk ${p.flagDeaths||0} time${(p.flagDeaths||0)===1?'':'s'}</small></div><button class="buy" data-b="flag" ${Q.some(q=>q.kind==='flag')||b.bank<flagCost(p)?'disabled':''}>${Q.some(q=>q.kind==='flag')?'Queued':flagCost(p)+' g'}</button></div>`}
+ <h3>Where new ships go</h3>
+ <div class="row2"><button class="pill2 ${p.rally==='dock'?'sel':''}" data-b="rally" data-a="dock">Stay at the harbor</button><button class="pill2 ${p.rally==='defend'?'sel':''}" data-b="rally" data-a="defend">Defend the base</button><button class="pill2 wide ${p.rally==='point'?'sel':''}" data-b="rallyAim">⚑ ${p.rally!=='point'?'Set a gather point':p.rp&&p.rp.flag?'Follow the flagship · change':p.rp&&p.rp.port>=0?`Gather at ${G.ports[p.rp.port].name} · move`:'Gather at the flag · move'}</button></div>
+ <p class="lead">New ships sail to the gather point by themselves. Click the sea, a neutral port or your flagship. Trade ships go straight to trade.</p>
  <h3>Build ships <small class="muted">· ${FOLK[p.shipType].n}</small></h3>
  ${HELP.map((h,i)=>({h,i})).filter(o=>o.h.folk<0||o.h.folk===p.shipType).sort((a,c)=>a.h.tier-c.h.tier).map(({h,i})=>{const c=shipCost(p,h),ok=h.tier<=p.tier;
-  return `<div class="it ship ${ok?'':'locked'}"><img class="spic" src="${shipPic(h.k)}" alt=""><div>${h.folk>=0?'★ ':''}${h.n}${(h.pop||1)>1?` <span class="muted">(${h.pop} slots)</span>`:''}<small>${h.d} · ${h.bt} s</small></div><button class="buy" data-b="help" data-a="${i}" ${!ok||full||popUsed(p)+(h.pop||1)>cap||b.bank<c?'disabled':''}>${ok?c+' g':lock(h.tier)}</button></div>`}).join('')}
+  return `<div class="it ship ${ok?'':'locked'}"><img class="spic" src="${shipPic(h.k)}" alt=""><div>${h.folk>=0?'★ ':''}${h.n}${(h.pop||1)>1?` <span class="muted">(${h.pop} slots)</span>`:''}<small>${h.d.replace(/Carries \d+ gold/,`Carries ${helperStats(p,h).cargo} gold`)} · ${h.bt} s</small></div><button class="buy" data-b="help" data-a="${i}" ${!ok||full||popUsed(p)+(h.pop||1)>cap||b.bank<c?'disabled':''}>${ok?c+' g':lock(h.tier)}</button></div>`}).join('')}
  ${used>=cap?`<div class="it"><small style="color:#ffb3a3">The fleet is full. Expand the harbor to build more.</small></div>`:''}
- <h3>New ships</h3>
- <div class="row2"><button class="pill2 ${p.rally!=='defend'?'sel':''}" data-b="rally" data-a="dock">Stay at the harbor</button><button class="pill2 ${p.rally==='defend'?'sel':''}" data-b="rally" data-a="defend">Defend the base</button></div>
 `:shopTab==='up'?`<p class="lead"><b>This upgrades your ships</b>, not the island. It counts for every ship you have and every ship you build later. One upgrade at a time.</p>
  ${R?`<div class="it q"><div>${UPG.find(u=>u.k===R.k).n} ${p.up[R.k]+1}${bar(R.t,R.T,'r')}<small data-left="r">${Math.ceil(R.T-R.t)} s</small></div><button class="buy ghosty" data-b="cancelR" title="Cancel and get the gold back">✕</button></div>`:''}
  ${UPG.map(u=>{const l=p.up[u.k],c=UPC[l];return `<div class="it upg"><div>${u.n} <span class="pips">${pip(l)}</span> <span class="muted">level ${l} of 3</span></div>
@@ -1112,6 +1190,7 @@ shopEl.addEventListener('click',e=>{
  if(btn.dataset.b==='close'){shopEl.hidden=true;return}
  const a=btn.dataset.a,w=btn.dataset.b;if(w==='tab'){shopTab=a;renderShop();shopEl.scrollTop=0;return}
  if(w==='bup'){if(G.client)netCmd('bld',{id:+a,c:'bup'});else{const x=bAll(human().base).find(o=>o.id===+a);if(x&&upgradeBuilding(human(),x))msg(`${BLD[x.type].n} is now level ${x.lvl}`);renderShop()}return}
+ if(w==='rallyAim'){rallyStart();return}
  if(w==='place'){startPlace(a);return}const arg=w==='help'||w==='cancel'?+a:a;
  if(G.client){netCmd('buy',{w,a:arg});return}buy(human(),w,arg);renderShop();
 });
@@ -1165,7 +1244,7 @@ function botShop(p){
  // go up a harbour tier when the time is right for this difficulty
  for(const f of opts)if(Math.random()<.6&&f())return;
 }
-function combat(s,T,dt){if(dist(s,T)<900)s.engT=G.time;
+function combat(s,T,dt){s.engS=T;s.engAt=G.time;if(dist(s,T)<900)s.engT=G.time;
  const p=s.p,st=stats(p),w=SHIPS[p.shipType].w,d=dist(s,T),ang=Math.atan2(T.y-s.y,T.x-s.x),H=isPlayer(p);
  const lead=H?1:D().lead,slop=H?0:D().aim;
  if(w==='ram'){
@@ -1260,11 +1339,11 @@ function hShoot(h,x,y){const t=h.ht,rng=t.rng*(folkOf(h.p)===4?1.15:1),dm=(t.adm
  if(t.ai==='siege'){proj(h,x,y,'stone',dm,430,rng);Object.assign(G.projs[G.projs.length-1],{R:55});burst(h.x,h.y,6,'#ccc',50,3)}
  else for(let v=0;v<(t.vol||1);v++)proj(h,x,y,'arrow',dm,640,rng+20,rnd(-.05,.05)+(v-((t.vol||1)-1)/2)*.12);
  h.cd.atk=(t.rate||1.5)*GUN}
-function mirrorBeam(h,T){const dm=(h.ht.adm||30)*(h.dmg||1);hurtShip(T,dm,h.team);G.fires.push({x:T.x,y:T.y,r:42,t:3,team:h.team,dps:12});
+function mirrorBeam(h,T){const dm=(h.ht.adm||30)*(h.dmg||1);hurtShip(T,dm,h.team,h);G.fires.push({x:T.x,y:T.y,r:42,t:3,team:h.team,dps:12});
  G.beams=G.beams||[];G.beams.push({x0:h.x,y0:h.y,x1:T.x,y1:T.y,t:.5});h.cd.atk=h.ht.rate||6}
 function nonCombatType(t){return t.ai==='supply'||t.ai==='hauler'||t.ai==='trade'}
 function nonCombat(h){const a=h.ht?.ai;return a==='supply'||a==='hauler'||a==='trade'}
-function engageShip(h,T){if(dist(h,T)<900)h.engT=G.time;
+function engageShip(h,T){h.engS=T;h.engAt=G.time;if(dist(h,T)<900)h.engT=G.time;
  const d=dist(h,T),ang=Math.atan2(T.y-h.y,T.x-h.x),ai=h.ht.ai,rng=(h.ht.rng||300)*(folkOf(h.p)===4?1.15:1);
  if(ai==='archer'||ai==='siege'||ai==='mirror'){
   const keep=rng*.75;if(d>keep)steerTo(h,T.x,T.y),h.wantT=1;else{steerTo(h,h.x+Math.cos(ang+1.5)*150,h.y+Math.sin(ang+1.5)*150);h.wantT=.6}
@@ -1332,6 +1411,37 @@ function helperThink(h,dt){
   patrol(h,b);
  }
 }
+/* ---------- lookout: every ship sees others in good time and steers around them. In a fight it still closes with its target, but keeps clear of friends and neutral ships ---------- */
+// tries the wanted course and courses to both sides, and takes the one that passes clear with the smallest detour
+const LOOKS=[0,.22,-.22,.45,-.45,.75,-.75,1.1,-1.1,1.5,-1.5,2,-2];
+function lookout(s,dt){
+ if(s.orb||s.boarding||!(s.wantT>0)||s.backT>0||s.fx.dash>0||s.fx.spurt>0||s.fx.crush>0){s.avO=0;s.avS=1;s.avT=0;return}
+ const war=!(s.kind==='trader'||nonCombat(s)),T=G.time-(s.engAt??-9)<.3?s.engS:s.order?.t==='board'?s.order.target:null,fight=war&&G.time-(s.engT??-9)<.3,TD=T?dist(s,T):1e9;
+ if((s.avT=(s.avT??Math.random()*.2)-dt)<=0){s.avT=.2;
+  const near=[],R=260+s.len*2,home=s.gx!==undefined&&Math.hypot(s.gx-s.x,s.gy-s.y)<170&&(!(s.order&&s.order.sq)||s.order.sq.left<60),form=!fight&&s.order?.t==='move'&&s.order.sq&&!s.order.sq.fight?s.order.sq:null,mine=form?.slots.get(s);
+  for(const o of G.ships){if(o===s||!o.alive||o===T||(fight&&hostile(s,o)&&o.kind!=='trader'))continue;const x=o.x-s.x,y=o.y-s.y,d=Math.hypot(x,y);if(d>TD&&fight)continue;
+   // ships of one fleet sail closer together than strangers do
+   const mate=war&&o.team===s.team,al=form&&o.order?.sq===form?form.slots.get(o):null,first=al&&mine&&mine[0]>al[0]+5,m=al?(s.len+o.len)*(first?.42:.5)+4:mate&&home?(s.len+o.len)*.36+5:mate||fight?(s.len+o.len)*.45+8:(s.len+o.len)*.5+14;
+   // someone already lies where this ship is going: stop beside them
+   if(war&&!fight&&!al&&(!form||form.left<60)&&o.v<10&&s.gx!==undefined&&Math.hypot(s.gx-o.x,s.gy-o.y)<m&&d<m+45){s.avO=0;s.avS=0;return void(s.wantT=0)}
+   if(d<R+o.len)near.push({x,y,d,vx:Math.cos(o.a)*o.v,vy:Math.sin(o.a)*o.v,m,q:first?.6:1,h:fight?2.5:al?3.5:mate?5.5:7})}
+  s.avO=0;s.avS=1;
+  if(near.length){const sp=form?Math.max(15,s.v*.5+s.wantT*maxSpd(s)*.5):Math.max(s.v,maxSpd(s)*.45),was=s.avL||0;let best=0,bc=1e9,bk=0;
+   for(const off of LOOKS){if(fight&&Math.abs(off)>1.2)break;const a=s.wantA+off;if(form&&off&&Math.abs(angDiff(form.head,a))>1.3)continue;const vx=Math.cos(a)*sp,vy=Math.sin(a)*sp;
+    // a detour costs a little. Both turn to starboard when they meet head on, and nobody changes their mind all the time
+    let c=Math.abs(off)*.5+(off<0?.12:0)+(was&&off&&was*off<0?.35:0)+Math.abs(angDiff(s.a,a))*.08,k=0;
+    for(const o of near){const rx=o.vx-vx,ry=o.vy-vy,rr=rx*rx+ry*ry,t=rr<1?0:clamp(-(o.x*rx+o.y*ry)/rr,0,o.h),D=Math.hypot(o.x+rx*t,o.y+ry*t);
+     if(D>=o.m)continue;
+     if(o.d<o.m){if(o.x*rx+o.y*ry<0)k=Math.max(k,2.5)}// too close already: only courses that lead apart are good
+     else k=Math.max(k,(1-D/o.m*.6)*(3.2-t*.33)*o.q)}
+    for(const u of [70,150]){const X=s.x+Math.cos(a)*(u+s.len*.5),Y=s.y+Math.sin(a)*(u+s.len*.5);
+     if(X<70||Y<70||X>WORLD-70||Y>WORLD-70)c+=3;
+     for(const o of G.islands)if(Math.hypot(o.x-X,o.y-Y)<o.r+s.len*.35)c+=3;
+     for(const o of G.reefs)if(Math.hypot(o.x-X,o.y-Y)<o.r+s.len*.45)c+=3}
+    if(c+k<bc){bc=c+k;best=off;bk=k}}
+   s.avO=best;if(best)s.avL=best;
+   if(bk>1.6&&!fight)s.avS=.4}else s.avL=0}// no clear course: slow down and let the others pass
+ s.wantA+=s.avO||0;s.wantT*=s.avS??1}
 function traderThink(s,dt){
  if(s.orb){const o=s.orb,a=Math.atan2(s.y-o.q.y,s.x-o.q.x)+o.dir*.5;steerTo(s,o.q.x+Math.cos(a)*o.R,o.q.y+Math.sin(a)*o.R);s.wantT=.55;return}
  if(s.big){
@@ -1416,7 +1526,7 @@ function collisions(){
     const atk=ramAtk(r);if(atk<=0)continue;
     // what counts is how fast the two hulls meet
     const vi=clamp(r.v-t.v*Math.cos(r.a-t.a),r.v*.55,r.v*1.15),dmg=atk*vi*.07,cx=r.x+Math.cos(r.a)*r.len*.5,cy=r.y+Math.sin(r.a)*r.len*.5;
-    hurtShip(t,dmg,r.team);hurtShip(r,dmg*.08,t.team);r.ramCd[t.id]=2.2;r.v*=t.v>30?.4:.12;t.v*=.5;r.fx.dash=0;
+    hurtShip(t,dmg,r.team,r);hurtShip(r,dmg*.08,t.team,t);r.ramCd[t.id]=2.2;r.v*=t.v>30?.4:.12;t.v*=.5;r.fx.dash=0;
     if(isRammer(r)&&G.time-(r.ramT??-9)<.3)r.backT=backFor(r,t);
     splash(cx,cy,true);planksP(cx,cy,6,hullCol(t));burst(cx,cy,8,'#fff3c4',140,2.5);
     if(!G.attract&&(r.team===(G.me|0)||t.team===(G.me|0)))G.shake=Math.min(10,(G.shake||0)+4);
@@ -1430,17 +1540,17 @@ function updateProjs(dt){
  for(const q of G.projs){
   q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt;
   if(q.kind==='arrow'){
-   for(const s of G.ships){if(!s.alive||ally(s.team,q.team))continue;if(Math.hypot(s.x-q.x,s.y-q.y)<s.len*.38+(q.big?8:4)){hurtShip(s,q.dmg,q.team);q.life=-1;break}}
+   for(const s of G.ships){if(!s.alive||ally(s.team,q.team))continue;if(Math.hypot(s.x-q.x,s.y-q.y)<s.len*.38+(q.big?8:4)){hurtShip(s,q.dmg,q.team,q.src);q.life=-1;break}}
    if(q.life>0)for(const p of G.players){const b=p.base;if(!b.alive||ally(p.idx,q.team))continue;
     for(const t of b.towers)if(t.hp>0&&Math.hypot(t.x-q.x,t.y-q.y)<BLD[t.type].size*.5+4){hurtTower(b,t,q.dmg,q.team);q.life=-1;break}
     if(q.life>0&&!liveDef(b)&&Math.hypot(b.x-q.x,b.y-q.y)<b.r*.5){hurtBase(b,q.dmg,q.team);q.life=-1}}
-   if(q.burn&&q.life<=0&&!q.burnt){q.burnt=1;G.fires.push({x:q.x,y:q.y,r:38,t:2.5,team:q.team,dps:9})}
+   if(q.burn&&q.life<=0&&!q.burnt){q.burnt=1;G.fires.push({x:q.x,y:q.y,r:38,t:2.5,team:q.team,dps:9,src:q.src})}
    if(q.life<=0)impactFx(q);
   }else if(q.life<=0){
    const R=q.R||(q.kind==='fire'?90:46);
-   if(q.kind==='fire')G.fires.push({x:q.x,y:q.y,r:R,t:5,team:q.team});
+   if(q.kind==='fire')G.fires.push({x:q.x,y:q.y,r:R,t:5,team:q.team,src:q.src});
    impactFx(q);if(q.big&&!G.attract&&vis0(q))G.shake=Math.min(10,(G.shake||0)+3);
-   for(const s of G.ships)if(s.alive&&!ally(s.team,q.team)&&Math.hypot(s.x-q.x,s.y-q.y)<R+s.len*.3)hurtShip(s,q.dmg,q.team);
+   for(const s of G.ships)if(s.alive&&!ally(s.team,q.team)&&Math.hypot(s.x-q.x,s.y-q.y)<R+s.len*.3)hurtShip(s,q.dmg,q.team,q.src);
    for(const p of G.players){const b=p.base;if(!b.alive||ally(p.idx,q.team))continue;
     for(const t of b.towers)if(t.hp>0&&Math.hypot(t.x-q.x,t.y-q.y)<R+12)hurtTower(b,t,q.dmg,q.team);
     if(Math.hypot(b.x-q.x,b.y-q.y)<b.r*.5+R)hurtBase(b,q.dmg,q.team);}
@@ -1451,7 +1561,7 @@ function updateProjs(dt){
 function updateFires(dt){
  for(const f of G.fires){const fp=G.players[f.team];f.t-=dt/(fp&&teamHas(fp,5)?1.3:1);
   fireFx(f,dt);
-  for(const s of G.ships)if(s.alive&&!ally(s.team,f.team)&&Math.hypot(s.x-f.x,s.y-f.y)<f.r+s.len*.3)hurtShip(s,(f.dps||25)*dt,f.team);
+  for(const s of G.ships)if(s.alive&&!ally(s.team,f.team)&&Math.hypot(s.x-f.x,s.y-f.y)<f.r+s.len*.3)hurtShip(s,(f.dps||25)*dt,f.team,f.src);
   for(const p of G.players){const b=p.base;if(!b.alive||ally(p.idx,f.team))continue;
    for(const t of b.towers)if(t.hp>0&&Math.hypot(t.x-f.x,t.y-f.y)<f.r+12)hurtTower(b,t,25*dt,f.team);
    if(Math.hypot(b.x-f.x,b.y-f.y)<b.r*.5+f.r)hurtBase(b,25*dt,f.team)}
@@ -1516,6 +1626,7 @@ function update(dt){
  if(!G.attract)squadTick(dt);
  for(const s of G.ships){if(!s.alive)continue;
   if(s.kind==='trader')traderThink(s,dt);else if(s.p&&!G.attract&&(isPlayer(s.p)||s.order))cmdThink(s,dt);else if(s.kind==='helper')helperThink(s,dt);
+  lookout(s,dt);
   moveShip(s,dt);deckArchers(s);
   const T=s.trail||(s.trail=[]);
   if(s.v>10){const l=T[T.length-1];if(l&&Math.hypot(l.x-s.x,l.y-s.y)>s.len*1.6)T.length=0;if(!T.length||G.time-T[T.length-1].t>.06)T.push({x:s.x-Math.cos(s.a)*s.len*.45,y:s.y-Math.sin(s.a)*s.len*.45,a:s.a,t:G.time})}
@@ -2368,11 +2479,13 @@ function drawOrders(h){
  const sel=mySel(),tg=new Map();
  for(const s of sel){const o=s.order;if(!o)continue;let tx,ty,col;
   if(G.client&&!o.sq&&((o.t==='move'&&o.x===undefined)||(o.t==='base'&&!o.base)||((o.t==='attack'||o.t==='board'||o.t==='follow')&&!o.target)))continue;
-  if(o.t==='move'&&!(G.client&&o.sq)){tx=o.sq?o.sq.dx:o.x;ty=o.sq?o.sq.dy:o.y;col='rgba(140,255,170,.35)'}
+  if(s.fightBack&&s.fightBack.alive){tx=s.fightBack.x;ty=s.fightBack.y;col='rgba(255,110,80,.4)';tg.set(s.fightBack,'#ff7a5a')}
+  else if(o.t==='move'&&!(G.client&&o.sq)&&!(o.sq&&o.sq.fight&&o.sq.fight.alive)){tx=o.sq?o.sq.dx:o.x;ty=o.sq?o.sq.dy:o.y;col='rgba(140,255,170,.35)'}
   else if(o.sq&&o.sq.fight&&o.sq.fight.alive){tx=o.sq.fight.x;ty=o.sq.fight.y;col='rgba(255,110,80,.4)';tg.set(o.sq.fight,'#ff7a5a')}
   else if(o.t==='plunder'&&o.sq&&o.sq.prey&&o.sq.prey.alive){tx=o.sq.prey.x;ty=o.sq.prey.y;col='rgba(255,211,107,.35)';tg.set(o.sq.prey,'#ffd36b')}
   else if(o.t==='attack'||o.t==='board'){if(!o.target.alive)continue;tx=o.target.x;ty=o.target.y;col='rgba(255,110,80,.4)';tg.set(o.target,'#ff7a5a')}
   else if(o.t==='base'){tx=o.base.x;ty=o.base.y;col='rgba(255,110,80,.4)';tg.set(o.base,'#ff7a5a')}
+  else if(o.t==='sell'){tx=h.base.x;ty=h.base.y;col='rgba(255,211,107,.35)'}
   else if(o.t==='follow'){if(!o.target.alive)continue;tx=o.target.x;ty=o.target.y;col='rgba(140,255,170,.3)'}
   else if(o.t==='trade'){const q=s.trPort||nearestPort(h.base);if(!q)continue;const tgt=s.tr?.ph==='home'?dockSpot(h.base):q;tx=tgt.x;ty=tgt.y;col='rgba(255,211,107,.35)'}
   else if(o.t==='plunder'&&s.prey&&s.prey.alive){tx=s.prey.x;ty=s.prey.y;col='rgba(255,211,107,.35)';tg.set(s.prey,'#ffd36b')}
@@ -2412,7 +2525,8 @@ function drawMinimap(){
  for(const c of G.chests){if(!seen(c,20))continue;ctx.fillStyle='#ffd36b';ctx.fillRect(x0+c.x*k-1.5,y0+c.y*k-1.5,3,3)}
  // ships are small hulls that point where they sail
  for(const s of G.ships){if(!visibleTo(s))continue;const cp=s.kind==='captain',r=cp||s.big?5.2:3.1,c=Math.cos(s.a),n=Math.sin(s.a),X=x0+s.x*k,Y=y0+s.y*k,P=(u,v)=>[X+(c*u-n*v)*r,Y+(n*u+c*v)*r];ctx.fillStyle=s.big?'#ffd36b':s.kind==='trader'?'#efe2c2':s.p.color;ctx.strokeStyle=cp&&s.p.human?'#fff':'rgba(8,12,18,.85)';ctx.lineWidth=cp&&s.p.human?1.4:.8;ctx.beginPath();ctx.moveTo(...P(1.05,0));ctx.lineTo(...P(.1,.55));ctx.lineTo(...P(-.85,.38));ctx.lineTo(...P(-.85,-.38));ctx.lineTo(...P(.1,-.55));ctx.closePath();ctx.stroke();ctx.fill()}
- const a=x0+(G.cam.x-W/2/Z)*k,b=y0+(G.cam.y-H/2/Z)*k;ctx.strokeStyle='rgba(20,10,4,.6)';ctx.lineWidth=2.6;ctx.strokeRect(a,b,W/Z*k,H/Z*k);ctx.strokeStyle='#ffe9b0';ctx.lineWidth=1.1;ctx.strokeRect(a,b,W/Z*k,H/Z*k);drawPings(x0,y0,k);ctx.restore();
+ const a=x0+(G.cam.x-W/2/Z)*k,b=y0+(G.cam.y-H/2/Z)*k;ctx.strokeStyle='rgba(20,10,4,.6)';ctx.lineWidth=2.6;ctx.strokeRect(a,b,W/Z*k,H/Z*k);ctx.strokeStyle='#ffe9b0';ctx.lineWidth=1.1;ctx.strokeRect(a,b,W/Z*k,H/Z*k);{const p=human(),r=p.alive&&p.rally==='point'&&p.rp&&!p.rp.flag?p.rp:null;if(r){const X=x0+r.x*k,Y=y0+r.y*k;ctx.lineWidth=1.4;ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X,Y-11);ctx.stroke();ctx.fillStyle=p.color;ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(X,Y-11);ctx.lineTo(X+8,Y-8);ctx.lineTo(X,Y-5);ctx.closePath();ctx.fill();ctx.stroke()}}
+ drawPings(x0,y0,k);ctx.restore();
 }
 
 /* ---------- ship pictures: every ship is built as a small 3D model and lit by the sun, for the harbor, the lobby and the selection panel ---------- */
@@ -2635,11 +2749,12 @@ function updateHud(dt){
  const parts=[flag?'Flagship':'',...Object.entries(cnt).map(([n,c])=>`${c}× ${n}`)].filter(Boolean),what=parts.slice(0,3).join(', ')+(parts.length>3?' …':'');
  const btn=(c,key,txt,on)=>`<button data-c="${c}" class="${on?'on':''}"><kbd>${kn(key)}</kbd>${txt}</button>`;
  if(G.selB&&!bAll(b).includes(G.selB))G.selB=null;
- bottom.innerHTML=G.place?`<div class="orders"><span>Placing: ${BLD[G.place.type].n} · left click builds, and you can keep going. Right click or Esc stops</span></div>`:G.selB?buildingCard(p,G.selB):sel.length?`${sel.length===1?shipStats(sel[0]):groupInfo(sel)}<div class="orders">
-  ${btn('stop','stop','Stop')}${btn('sprint','sprint','Full speed',sel.some(x=>x.sprintT>G.time))}${helpers.length?btn('plunder','plunder','Plunder',helpers.every(x=>x.order?.t==='plunder')):''}${btn('defend','defend','Defend',sel.every(x=>x.order?.t==='defend'))}${sel.some(isTrader)?btn('trade','trade','Trade',sel.filter(isTrader).every(x=>x.order?.t==='trade')):''}${flag?btn('board','board','Board',s.order?.t==='board'):''}</div>
+ if(G.rallyAim&&!p.alive)G.rallyAim=null;
+ bottom.innerHTML=G.rallyAim?`<div class="orders"><span><b>Gather point:</b> left click where new ships should go: the sea, a neutral port or your flagship. Click your base to turn it off. Right click or Esc cancels</span></div>`:G.place?`<div class="orders"><span>Placing: ${BLD[G.place.type].n} · left click builds, and you can keep going. Right click or Esc stops</span></div>`:G.selB?buildingCard(p,G.selB):sel.length?`${sel.length===1?shipStats(sel[0]):groupInfo(sel)}<div class="orders">
+  ${btn('stop','stop','Stop')}${btn('sprint','sprint','Full speed',sel.some(x=>x.sprintT>G.time))}${helpers.length?btn('plunder','plunder','Plunder',helpers.every(x=>x.order?.t==='plunder')):''}${btn('defend','defend','Defend',sel.every(x=>x.order?.t==='defend'))}${sel.some(isTrader)?btn('trade','trade','Trade',sel.filter(isTrader).every(x=>x.order?.t==='trade')):''}${flag?btn('board','board','Board',s.order?.t==='board'):''}${sellBtn(sel)}</div>
   ${flag?`<div class="sps">${sd.sp.map((sp,i)=>{const c=Math.max(0,s.cd['sp'+i]);
    return `<button data-sp="${i}" class="${c>0?'cd':''}${fl===i||G.spAim===i?' fl':''}" title="${sp.d}"><i style="width:${c/sp.cd*100}%"></i><kbd>${SPKEYS[i]}</kbd>${sp.n}<b>${c>0?Math.ceil(c)+'s':''}</b></button>`}).join('')}</div>`:''}`
-  :`<div class="orders"><span>Drag a box around your ships to select them. Click a building to upgrade it</span>${btn('flag','flag','Flagship')}${btn('all','all','All')}${btn('harbour','harbour','Harbor')}${alliesOn()?btn('diplo','diplo','Diplomacy'):''}</div>`;
+  :`<div class="orders"><span>Drag a box around your ships to select them. Click a building to upgrade it</span>${btn('flag','flag','Flagship')}${btn('all','all','All')}${btn('harbour','harbour','Harbor')}${btn('rally','rally','Gather point',p.rally==='point')}${alliesOn()?btn('diplo','diplo','Diplomacy'):''}</div>`;
  msgsEl.innerHTML=G.msgs.map(m=>`<div style="opacity:${Math.min(1,m.life)}">${m.t.replace(/</g,'&lt;')}</div>`).join('');
  warn.hidden=!(b.alive&&b.attackedT>0);
  deadEl.hidden=true;
@@ -2653,16 +2768,22 @@ const AKEY=(a,b)=>a<b?a+'-'+b:b+'-'+a;
 function alliesOn(){return !cfg.teams&&(cfg.ally||'win')!=='off'&&!G.attract}
 function allied(a,b){return !!(G.alli&&G.alli.has(AKEY(a,b)))}
 function alliesOf(p){return G.players.filter(o=>o!==p&&o.alive&&allied(o.idx,p.idx))}
+// there must always be someone to fight: an alliance is at most half of the living players, rounded up. Friends of friends count, so a chain of alliances cannot get round it
+function allyMax(){return Math.ceil(G.players.filter(o=>o.alive).length/2)}
+function allyGroup(p){const S=new Set([p]);for(const a of S)for(const o of alliesOf(a))S.add(o);return S}
+function canAlly(p,o){return new Set([...allyGroup(p),...allyGroup(o)]).size<=allyMax()}
 function dipStatus(p,o){if(allied(p.idx,o.idx)){const br=(G.breaking||[]).find(b=>b.key===AKEY(p.idx,o.idx));return br?'breaking':'ally'}
  const of=(G.offers||[]).find(f=>(f.from===p.idx&&f.to===o.idx)||(f.from===o.idx&&f.to===p.idx));return of?(of.from===p.idx?'offered':'asked'):'enemy'}
 function dipOffer(p,o){if(G.client){netCmd('offer',{to:o.idx});return}
  if(!alliesOn()||G.finalBreak||!p.alive||!o.alive||p===o||allied(p.idx,o.idx))return;
  const ex=(G.offers||(G.offers=[])).find(f=>f.from===o.idx&&f.to===p.idx);if(ex){dipAccept(p,o);return}
  if(G.offers.some(f=>f.from===p.idx&&f.to===o.idx))return;
+ if(!canAlly(p,o)){msgP(p,`No alliance with ${o.name}: it would be too big. Someone has to be left to fight`);return}
  G.offers.push({from:p.idx,to:o.idx,t:30});msgP(p,`You offered ${o.name} an alliance`);
  if(isBot(o))o.dipT=rnd(2,5);else msgP(o,`${p.name} offers you an alliance. Press ${kn('diplo')} to answer`,true)}
 function dipAccept(p,o){if(G.client){netCmd('accept',{to:o.idx});return}// p accepts o's offer
  const i=(G.offers||[]).findIndex(f=>f.from===o.idx&&f.to===p.idx);if(i<0||G.finalBreak)return;G.offers.splice(i,1);
+ if(!canAlly(p,o)){for(const x of [p,o])msgP(x,`No alliance with ${(x===p?o:p).name}: it would be too big. Someone has to be left to fight`);return}
  (G.alli||(G.alli=new Set())).add(AKEY(p.idx,o.idx));
  for(const x of [p,o])msgP(x,`You are now allied with ${(x===p?o:p).name}`,true);
  if(!p.human&&!o.human)pushMsg(`${p.name} and ${o.name} are now allies`);
@@ -2687,7 +2808,7 @@ function hurtBy(b,a,within){const t=b.hitBy&&b.hitBy[a];return t!==undefined&&G.
 function noteHit(victim,team){if(team>=0&&victim&&victim.idx!==team)(victim.hitBy||(victim.hitBy={}))[team]=G.time}
 // once a second: offers run out, broken alliances end, bots think about friends and traitors
 function tickAlliances(dt){if(!G.alli)G.alli=new Set();const O=G.offers||(G.offers=[]),B=G.breaking||(G.breaking=[]);
- for(const f of O)f.t-=dt;G.offers=O.filter(f=>f.t>0&&G.players[f.from].alive&&G.players[f.to].alive&&!allied(f.from,f.to));
+ for(const f of O)f.t-=dt;G.offers=O.filter(f=>f.t>0&&G.players[f.from].alive&&G.players[f.to].alive&&!allied(f.from,f.to)&&canAlly(G.players[f.from],G.players[f.to]));
  for(const b of B)b.t-=dt;
  for(const b of B.filter(b=>b.t<=0)){G.alli.delete(b.key);const a=G.players[b.a],c=G.players[b.b];for(const x of [a,c])msgP(x,`The alliance between ${a.name} and ${c.name} is over. You are enemies now`,true);if(!a.human&&!c.human&&!a.remote&&!c.remote)pushMsg(`${a.name} and ${c.name} are enemies again`)}
  G.breaking=B.filter(b=>b.t>0);
@@ -2710,22 +2831,22 @@ function botDiplo(p){const alive=G.players.filter(x=>x.alive&&x!==p);if(alive.le
   if((me>power(o)*1.5||G.players.filter(x=>x.alive).length<=3)&&Math.random()<pBetray){dipBreak(p,o);return}}
  // look for a friend when weak, or against a runaway leader
  if(alliesOf(p).length>=2||G.finalBreak)return;const avg=[p,...alive].reduce((a,x)=>a+power(x),0)/(alive.length+1);
- if(me<avg*.9||(lead!==p&&power(lead)>me*1.5)){const cand=alive.filter(o=>o!==lead&&!allied(p.idx,o.idx)&&!hurtBy(p,o.idx,90)&&dipStatus(p,o)==='enemy');
+ if(me<avg*.9||(lead!==p&&power(lead)>me*1.5)){const cand=alive.filter(o=>o!==lead&&!allied(p.idx,o.idx)&&!hurtBy(p,o.idx,90)&&dipStatus(p,o)==='enemy'&&canAlly(p,o));
   if(cand.length&&Math.random()<.5)dipOffer(p,cand[Math.floor(Math.random()*cand.length)])}}
 /* --- the diplomacy panel --- */
 const dipEl=$('diplo');let dipSig='';
 function openDiplo(){dipEl.hidden=false;dipSig='';renderDiplo()}
 function renderDiplo(){if(dipEl.hidden||!G||G.attract)return;const me=human();
  const rows=G.players.filter(o=>o!==me).map(o=>({o,st:o.alive?dipStatus(me,o):'out'}));
- const sig=JSON.stringify([rows.map(r=>r.st),alliesOn(),!!G.finalBreak,Math.ceil(((me.giftT||0)-G.time)/5),(G.breaking||[]).map(b=>Math.ceil(b.t))]);if(sig===dipSig)return;dipSig=sig;
+ const sig=JSON.stringify([rows.map(r=>r.st+(r.o.alive&&canAlly(me,r.o))),allyMax(),alliesOn(),!!G.finalBreak,Math.ceil(((me.giftT||0)-G.time)/5),(G.breaking||[]).map(b=>Math.ceil(b.t))]);if(sig===dipSig)return;dipSig=sig;
  const ST={enemy:'Enemy',ally:'Ally',breaking:'Ally · breaking',offered:'Offer sent',asked:'Offers you an alliance',out:'Out'};
  const btn=(a,id,txt,dis)=>`<button class="buy" data-d="${a}" data-o="${id}" ${dis?'disabled':''}>${txt}</button>`;
  dipEl.innerHTML=`<button class="x" data-d="close" aria-label="Close diplomacy">✕</button><h2>Diplomacy</h2>
   ${cfg.teams?'<p class="muted">Teams are fixed in team games. Alliances are only in free for all.</p>':!alliesOn()?'<p class="muted">Alliances are off in this match.</p>':
-  `<p class="muted">${cfg.ally==='last'?'Last one standing: when only allies are left, all alliances end and you fight it out.':'Allied victory: allies who are left at the end win together.'}${G.finalBreak?' No new alliances now.':''}</p>
+  `<p class="muted">${cfg.ally==='last'?'Last one standing: when only allies are left, all alliances end and you fight it out.':'Allied victory: allies who are left at the end win together.'}${G.finalBreak?' No new alliances now.':allyMax()<2?' Only two players are left, so there are no new alliances.':` An alliance can have at most ${allyMax()} players right now, so there is always someone to fight.`}</p>
   ${rows.map(({o,st})=>{const br=(G.breaking||[]).find(b=>b.key===AKEY(me.idx,o.idx));
    return `<div class="it dip"><div><span style="color:${o.color};font-weight:700">◆ ${esc(o.name)}</span> <small>${esc(FOLK[o.shipType].n)} · ${ST[st]}${br?` (${Math.ceil(br.t)} s)`:''}</small></div><div class="dipb">
-    ${st==='enemy'?btn('offer',o.idx,'Offer alliance',G.finalBreak):''}${st==='asked'?btn('accept',o.idx,'Accept')+btn('decline',o.idx,'Decline'):''}
+    ${st==='enemy'?canAlly(me,o)?btn('offer',o.idx,'Offer alliance',G.finalBreak):'<small class="muted">Alliance would be too big</small>':''}${st==='asked'?btn('accept',o.idx,'Accept',!canAlly(me,o))+btn('decline',o.idx,'Decline'):''}
     ${st==='ally'?btn('gift',o.idx,'Send 100 gold',(me.giftT||0)>G.time||me.base.bank<100)+btn('break',o.idx,'Break'):''}</div></div>`}).join('')}`}`}
 dipEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset.d;if(d==='close'){dipEl.hidden=true;return}
  const me=human(),o=G.players[+b.dataset.o];if(!o)return;
@@ -2786,7 +2907,7 @@ const AIM_SP=new Set(['javelin','firearrows','ballast','rain','snipe','firepot',
 function own(s){return s&&s.alive&&s.p&&s.p===human()}
 function mySel(){if(!G.sel)G.sel=new Set();for(const s of G.sel)if(!own(s))G.sel.delete(s);return [...G.sel]}
 function aggroR(s){return s.kind==='captain'?Math.max(330,SHIPS[s.p.shipType].w==='ram'?330:stats(s.p).range*1.05):Math.max(300,(s.ht.rng||0)*(folkOf(s.p)===4?1.15:1)*1.05)}
-function engageAny(s,T,dt){if(s.kind==='captain')combat(s,T,dt);else engageShip(s,T)}
+function engageAny(s,T,dt){if(T.tower){if(s.kind==='captain')captainBase(s,T.base);else engageBase(s,T.base)}else if(s.kind==='captain')combat(s,T,dt);else engageShip(s,T)}
 function captainBase(s,R){if(dist(s,R)<R.r+750)s.engT=G.time;const p=s.p,w=SHIPS[p.shipType].w,stt=stats(p);
  const tw=R.towers.filter(t=>t.hp>0).sort((x,y)=>dist(x,s)-dist(y,s))[0],tgt=tw||R,d=dist(s,tgt);
  const want=w==='ram'?R.r+70:Math.min(stt.range*.8,R.r+260),ang=Math.atan2(s.y-R.y,s.x-R.x);
@@ -2812,10 +2933,13 @@ function cmdThink(s,dt){
  if(k==='supply'){// repair the most damaged own ship close by
   let w=null,wr=1;for(const x of G.ships)if(x.alive&&x.p===s.p&&x!==s&&dist(x,s)<220&&x.hp/x.maxHp<wr){wr=x.hp/x.maxHp;w=x}
   if(w){w.hp=Math.min(w.maxHp,w.hp+7*dt);if(Math.random()<dt*4)particle(w.x,w.y,{vy:-30,max:.8,r:3,col:'#7cf29a'})}}
+ // a new order in the middle of a fight is obeyed first: for 8 s the ship does not turn back, so you can pull it out
+ if(o!==s.ordSeen){s.ordSeen=o;s.fightBack=null;if(isPlayer(s.p)&&G.time-(s.hurtT??-9)<5&&/^(move|attack|base|follow|sell)$/.test(o.t)){s.calm=G.time+8;if(o.sq)o.sq.calm=s.calm}}
  if(o.sq){squadThink(s,o.sq,dt);return}
- if(s.fightBack){if(s.fightBack.alive&&dist(s,s.fightBack)<750&&(o.t==='move'||o.t==='plunder')&&!nc){engageAny(s,s.fightBack,dt);return}s.fightBack=null}
+ if(s.fightBack){const T=s.fightBack;if(T.alive&&!ally(T.team,s.team)&&dist(s,T)<FBR(T)&&Math.hypot(s.x-s.fbX,s.y-s.fbY)<900&&mayFight(s,o,T)){engageAny(s,T,dt);return}s.fightBack=null}
  switch(o.t){
-  case 'move':{const d=dist(s,o);if(d<24+s.len*.3){toIdle(s);break}steerTo(s,o.x,o.y);s.wantT=d>150?1:.55;return}
+  case 'move':{const d=dist(s,o);if(d<24+s.len*.3||s.avS===0){s.avS=1;toIdle(s);break}steerTo(s,o.x,o.y);s.wantT=closeIn(s,d,150,.55);
+   if(d<s.len+70&&G.time-(s.nav?.bt??G.time)>7){toIdle(s);break}return}// close enough: a long ship cannot turn onto the very spot
   case 'attack':if(o.target.alive&&see(o.target)&&!ally(s.team,o.target.team)){if(nc){steerTo(s,o.target.x,o.target.y);s.wantT=1;return}engageAny(s,o.target,dt);return}toIdle(s);break;
   case 'base':if(o.base.alive&&!ally(s.team,o.base.owner.idx)){if(cap)captainBase(s,o.base);else engageBase(s,o.base);return}toIdle(s);break;
   case 'board':{const T=o.target;if(!cap||!T.alive||s.boarding){toIdle(s);break}
@@ -2824,6 +2948,10 @@ function cmdThink(s,dt){
    const E=nearestShip(T,x=>hostile(s,x)&&x.kind!=='trader'&&see(x),aggroR(s));if(E&&!nc){engageAny(s,E,dt);return}
    const d=dist(s,T);steerTo(s,T.x-Math.cos(T.a)*80,T.y-Math.sin(T.a)*80);s.wantT=d>220?1:d>110?.6:0;return}
   case 'plunder':if(!cap){plunderThink(s,dt);return}toIdle(s);break;
+  case 'sell':{const b=s.p.base;if(cap||!b.alive){toIdle(s);break}
+   // nobody buys a ship in the middle of a fight
+   if(dist(s,b)<b.r+150&&!s.boarding&&!(G.time-(s.lastHitT??-9)<5)){sellShip(s);return}
+   const d=dockSpot(b);steerTo(s,d.x,d.y);s.wantT=1;return}
   case 'trade':if(isTrader(s)){tradeThink(s,dt,o.port);return}toIdle(s);break;
   case 'defend':{const b=s.p.base;if(!b.alive){toIdle(s);break}
    const E=nearestShip(b,x=>hostile(s,x)&&x.kind!=='trader',b.r+520);if(E&&!nc){engageAny(s,E,dt);return}
@@ -2878,6 +3006,25 @@ function cmdTrade(){if(G.client){netCmd('trade');return}const sel=mySel().filter
 function cmdSprint(){if(G.client){netCmd('sprint');return}const sel=mySel().filter(s=>s.rowed!==false);if(!sel.length){msg('Select ships with oars');return}
  const fresh=sel.filter(s=>!s.tired);for(const s of fresh)s.sprintT=G.time+10;
  msg(fresh.length?`Full speed: ${fresh.length} ship${fresh.length>1?'s':''} row as hard as they can for 10 s`:'The rowers are exhausted and need rest first')}
+/* ---------- selling ships: they sail home first, and the harbor pays half the price, less when damaged ---------- */
+function sellValue(s){return Math.max(1,Math.round(shipCost(s.p,s.ht)*.5*clamp(s.hp/s.maxHp,0,1)))}
+function sellPick(){return mySel().filter(s=>s.kind==='helper')}
+function cmdSell(){const sel=sellPick();if(!sel.length)return;
+ if(G.client){netCmd('sell');return}
+ if(!human().base.alive){msg('You need your base to sell ships');return}
+ for(const s of sel){s.fightBack=null;s.order={t:'sell'}}
+ msg(sel.length>1?`${sel.length} ships are sailing home to be sold`:`${sel[0].ht.n} is sailing home to be sold`)}
+// the button asks once more before it sells
+function sellClick(){const sel=sellPick(),key=sel.map(s=>s.id).join();if(!sel.length)return;
+ if(sel.every(s=>s.order?.t==='sell')){G.sellAsk=null;cmdStop();return}
+ if(G.sellAsk&&G.sellAsk.key===key&&performance.now()<G.sellAsk.till){G.sellAsk=null;cmdSell()}else G.sellAsk={key,till:performance.now()+4000}}
+function sellBtn(sel){const H=sel.filter(s=>s.kind==='helper');if(!H.length)return '';
+ const on=H.every(s=>s.order?.t==='sell'),ask=G.sellAsk&&G.sellAsk.key===H.map(s=>s.id).join()&&performance.now()<G.sellAsk.till,g=H.reduce((a,s)=>a+sellValue(s),0);
+ return `<button data-c="sell" class="${on||ask?'on':''}" title="The ship sails home and is sold for half its price, less if it is damaged">${on?'Cancel sale':ask?`Click again to sell for ${g} g`:`Sell · ${g} g`}</button>`}
+function sellShip(s){const p=s.p,b=p.base,g=sellValue(s),c=Math.floor(s.cargo||0);s.alive=false;s.cargo=0;b.bank+=g+c;
+ p.helpers=p.helpers.filter(h=>h!==s);p.helpers.forEach((h,i)=>h.slot=i);if(G.sel)G.sel.delete(s);
+ if(p.human)ftext(s.x,s.y-20,'+'+(g+c),'#ffd36b',18);if(vis0(s))burst(s.x,s.y,10,'#ffd36b',60,3);
+ msgP(p,`${s.ht.n} sold for ${g} gold`)}
 function cmdDefend(){if(G.client){netCmd('defend');return}const sel=mySel();if(!sel.length)return;setOrder(sel,{t:'defend'},'Defend the base')}
 function cmdBoard(){if(G.client){const m=screenToWorld(mouse.x,mouse.y);netCmd('board',{x:r1(m.x),y:r1(m.y)});return}const h=human(),s=h.ship;if(!s){msg('Your flagship is sunk');return}
  const m=G.actor?.remote?G.actor.aim||s:screenToWorld(mouse.x,mouse.y);const T=shipAt(m.x,m.y,x=>hostile(s,x)&&visibleFor(h,x))||nearestShip(s,x=>hostile(s,x)&&visibleFor(h,x)&&!x.boarding,320);
@@ -2897,7 +3044,11 @@ function findBase(){const p=human(),b=p.base;if(!b.alive){msg('Your base has fal
 function findFlag(){const s=human().ship;if(!s){msg('Your flagship is sunk. Build a new one in the harbor');return}G.sel=new Set([s]);G.selB=null;G.cam.x=s.x;G.cam.y=s.y}
 $('findFlag').onclick=e=>{e.currentTarget.blur();findFlag()};$('findBase').onclick=e=>{e.currentTarget.blur();findBase()};
 $('find').addEventListener('mousedown',e=>e.stopPropagation());
-function findUi(){const e=$('find'),p=human(),on=p.alive&&!G.attract;if(e.hidden===on)e.hidden=!on;if(!on)return;const F=$('findFlag'),B=$('findBase');F.classList.toggle('gone',!p.ship);F.classList.toggle('hit',!!p.ship&&p.ship.hp<p.ship.maxHp*.35);B.classList.toggle('hit',p.base.attackedT>0);
+// shows whether the sound is on, off or waiting for the first click
+function soundUi(){const b=$('findSnd'),s=!SND.on?'Sound off':SND.live?'Sound on':'Click for sound',k=s+kn('mute');if(b.dataset.k===k)return;b.dataset.k=k;b.children[1].textContent=s;b.children[2].textContent=kn('mute');b.classList.toggle('off',s!=='Sound on');b.classList.toggle('hit',s!=='Sound on')}
+$('findSnd').onclick=e=>{e.currentTarget.blur();if(SND.on&&SND.woke)return;if(!vol0()){SND.set('all',.8);SND.set('mute',false)}else SND.toggle()};
+const vol0=()=>SND.vol.all>0;
+function findUi(){const e=$('find'),p=human(),on=p.alive&&!G.attract;if(e.hidden===on)e.hidden=!on;if(!on)return;const F=$('findFlag'),B=$('findBase');soundUi();F.classList.toggle('gone',!p.ship);F.classList.toggle('hit',!!p.ship&&p.ship.hp<p.ship.maxHp*.35);B.classList.toggle('hit',p.base.attackedT>0);
  F.children[1].textContent=p.ship?'Flagship':'Sunk';F.children[2].textContent=kn('flag');B.children[2].textContent=kn('home')}
 function selectAll(){G.sel=new Set(G.ships.filter(own))}
 // control groups
@@ -2927,7 +3078,7 @@ function drawSelection(){const sel=mySel();
 
 // placing buildings: a ghost follows the mouse, snapped to the grid
 function startPlace(type){const p=human(),why=placeOk(p,type);if(why){msg(why);return}
- G.place={type};G.selB=null;shopEl.hidden=true;msg(`Click to build: ${BLD[type].n}. Keep going until you right click`)}
+ G.place={type};G.rallyAim=null;G.selB=null;shopEl.hidden=true;msg(`Click to build: ${BLD[type].n}. Keep going until you right click`)}
 function ghostAt(){const m=screenToWorld(mouse.x,mouse.y);return {x:snap(m.x),y:snap(m.y)}}
 function placeClick(){const p=human(),T=G.place.type,g=ghostAt();
  if(G.client){const why=placeOk(p,T)||whyNot(p,T,g.x,g.y);if(why){msg(why);return}netCmd('place',{type:T,x:g.x,y:g.y});p.base.bank-=BLD[T].cost;// shown at once, the host's answer follows
@@ -2984,7 +3135,7 @@ function drawStructure(p,t){const B=BLD[t.type],x=t.x,y=t.y,s=B.size,lv=t.lvl,co
  else if(t.hp<t.max)bar(x,y-(t.type==='chain'?14:B.size*.5+9),30,t.hp/t.max,'#e8c35a');
  if(t.upFx&&G.time-t.upFx<1){const k=G.time-t.upFx;ctx.strokeStyle=`rgba(255,220,140,${1-k})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,B.size*(.5+k*.6),0,TAU);ctx.stroke()}
  if(lv>1&&t.prog>=1&&t.type!=='chain'&&t.type!=='stakes'){ctx.fillStyle='#e0b45c';for(let i=0;i<lv;i++){ctx.beginPath();ctx.arc(x-5+i*5-(lv-2)*2.5,y+B.size*.5+5,1.8,0,TAU);ctx.fill()}}}
-function drawPlacement(){const p=human();
+function drawPlacement(){const p=human();drawRally();
  if(G.selB){const t=G.selB,B=BLD[t.type];ctx.strokeStyle='rgba(140,255,170,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y,t.type==='chain'?B.size*.55:B.size*.62,0,TAU);ctx.stroke();
   if(B.def){ctx.strokeStyle='rgba(255,255,255,.18)';ctx.setLineDash([8,8]);ctx.beginPath();ctx.arc(t.x,t.y,B.rng*(1+.1*(t.lvl-1)),0,TAU);ctx.stroke();ctx.setLineDash([])}}
  if(!G.place)return;const T=G.place.type,B=BLD[T],g=ghostAt(),why=whyNot(p,T,g.x,g.y)||placeOk(p,T),ok=!why;
@@ -3003,25 +3154,83 @@ function drawStorm(b){if(!b.storm)return;const k=Math.min(1,b.storm.t/1.5);
 // squads: ships given the same order together act as one group
 function sqMembers(sq){return G.ships.filter(s=>s.alive&&s.order&&s.order.sq===sq)}
 function sqCenter(m){return {x:m.reduce((a,s)=>a+s.x,0)/m.length,y:m.reduce((a,s)=>a+s.y,0)/m.length}}
+// the formation is an arrow. sq.ax, sq.ay is its tip and sq.head the way it points; a slot is [ahead of the tip, to the side]
 function slotPos(sq,s){const o=sq.slots.get(s)||[0,0],c=Math.cos(sq.head),n=Math.sin(sq.head);return {x:sq.ax+o[0]*c-o[1]*n,y:sq.ay+o[0]*n+o[1]*c}}
-function makeSquad(kind,sel,x,y){const sq={id:++uid,kind,slots:new Map(),fight:null,prey:null,home:false};
- const c=sqCenter(sel);sq.ax=c.x;sq.ay=c.y;sq.dx=x??c.x;sq.dy=y??c.y;sq.head=Math.atan2(sq.dy-c.y,sq.dx-c.x);
- // the flagship and warships in front, support ships at the back
- const n=sel.length,cols=Math.ceil(Math.sqrt(n)),gap=80;
- const order=[...sel].sort((a,b)=>rankOf(a)-rankOf(b));
- order.forEach((s,i)=>{const row=Math.floor(i/cols),col=i%cols-(Math.min(cols,n-row*cols)-1)/2;sq.slots.set(s,[-row*gap,col*gap])});
+// where a ship is compared with its slot: e = how far it is behind (minus: ahead), l = how far to the side
+function slotErr(sq,s){const p=slotPos(sq,s),c=Math.cos(sq.head),n=Math.sin(sq.head),x=p.x-s.x,y=p.y-s.y;return {e:x*c+y*n,l:-x*n+y*c}}
+// 0 = goes in front and along the edges (rams and boarders), 1 = inside behind them (shooters, fire ships), 2 = at the back (support and trade)
+function roleOf(s){if(s.kind==='captain')return SHIPS[s.p.shipType].w==='ram'?0:1;if(nonCombat(s))return 2;return s.ht.ai==='ram'||s.ht.ai==='board'?0:1}
+function arrowRows(m){const by=r=>m.filter(s=>roleOf(s)===r).sort((a,b)=>b.maxHp-a.maxHp),F=by(0),S=by(1),U=by(2),rows=[];
+ for(let r=0,n=m.length;n>0;r++){const k=Math.min(n,r+1),row=[];n-=k;
+  for(let i=0;i<k;i++)row.push((i<2?F.shift()||S.shift():S.shift()||F.shift())||U.shift());
+  rows.push(row.sort((a,b)=>roleOf(a)-roleOf(b)))}// from the edge and inwards
+ return rows}
+function layArrow(sq,m){sq.n=m.length;sq.slots=new Map();const c=Math.cos(sq.head),n=Math.sin(sq.head),side=s=>-s.x*n+s.y*c;
+ let back=0,prev=0,half=0;sq.wide=0;
+ arrowRows(m).forEach((row,r)=>{const L=Math.max(...row.map(s=>s.len)),k=row.length;
+  if(r)back+=(prev+L)*.5+24;prev=L;half=r?Math.max(half+42,r*Math.max(56,L*.95+16)/2):0;sq.wide=Math.max(sq.wide,half);
+  // pairs from the edge and inwards; a single one left over sails in the middle, like the shaft of the arrow
+  for(let i=0;i<k;i+=2){const w=r?half*(1-i/r):0;
+   if(i+1<k){const [a,b]=side(row[i])<side(row[i+1])?[row[i],row[i+1]]:[row[i+1],row[i]];sq.slots.set(a,[-back,-w]);sq.slots.set(b,[-back,w])}
+   else sq.slots.set(row[i],[-back,0])}});
+ sq.deep=back;
+ const R0=m.reduce((a,s)=>a+s.x*c+s.y*n-sq.slots.get(s)[0],0)/m.length,M0=m.reduce((a,s)=>a+side(s),0)/m.length;
+ // the tip starts where the fleet as a whole has the shortest way: those ahead ease off, those behind catch up
+ sq.ax=R0*c-M0*n;sq.ay=R0*n+M0*c;swapSlots(sq,m,8)}
+// ships that are much alike, or in the same row and level with each other, swap places when that saves them from crossing each other
+function swapSlots(sq,m,gain){const c=Math.cos(sq.head),n=Math.sin(sq.head),P=m.map(s=>{const x=s.x-sq.ax,y=s.y-sq.ay;return [x*c+y*n,-x*n+y*c]});
+ for(let t=0,ch=true;ch&&t<6;t++){ch=false;for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){const a=m[i],b=m[j],A=sq.slots.get(a),B=sq.slots.get(b);
+  const row=Math.abs(A[0]-B[0])<=1,same=roleOf(a)===roleOf(b);if(!row&&(!same||Math.min(a.maxHp,b.maxHp)<Math.max(a.maxHp,b.maxHp)*.8||Math.abs(a.len-b.len)>14))continue;
+  const D=(p,o)=>Math.hypot(p[0]-o[0],p[1]-o[1]);
+  if(D(P[i],B)+D(P[j],A)<D(P[i],A)+D(P[j],B)-(same?gain:Math.max(gain,80))){sq.slots.set(a,B);sq.slots.set(b,A);ch=true}}}}
+function makeSquad(kind,sel,x,y){const sq={id:++uid,kind,slots:new Map(),fight:null,prey:null,home:false,ax:0,ay:0,head:0,left:1e9};
+ const c=sqCenter(sel);sq.dx=x??c.x;sq.dy=y??c.y;
+ const v={x:c.x,y:c.y,len:60};if(Math.hypot(sq.dx-c.x,sq.dy-c.y)>1)steerTo(v,sq.dx,sq.dy);sq.head=v.wantA??sel[0].a;
+ layArrow(sq,sel);
+ // a short trip is no room to form up in: the ships keep the places they have
+ if(kind==='move'&&Math.hypot(sq.dx-c.x,sq.dy-c.y)<sq.deep*.5+220){sq.head=Math.atan2(sq.dy-c.y,sq.dx-c.x);const k=Math.cos(sq.head),n=Math.sin(sq.head);
+  sq.keep=true;sq.deep=0;sq.ax=c.x;sq.ay=c.y;for(const s of sel)sq.slots.set(s,[(s.x-c.x)*k+(s.y-c.y)*n,-(s.x-c.x)*n+(s.y-c.y)*k])}
  (G.squads||(G.squads=[])).push(sq);return sq}
+// a place in open water: slots that fall on land or a reef are moved out from it
+function wetSpot(p,len){let {x,y}=p;for(const o of [...G.islands,...G.reefs]){const m=o.r+len*.5+30,d=Math.hypot(x-o.x,y-o.y)||1;if(d<m){x=o.x+(x-o.x)/d*m;y=o.y+(y-o.y)/d*m}}
+ return {x:clamp(x,80,WORLD-80),y:clamp(y,80,WORLD-80)}}
+// the tip sails towards the goal, around land, at a speed the slowest can hold
+function sqSail(sq,m,dt){
+ if(m.length!==sq.n&&!sq.keep||sq.fought){sq.fought=false;sq.keep=false;const c=sqCenter(m);sq.head=Math.atan2(sq.dy-c.y,sq.dx-c.x);layArrow(sq,m)}
+ if(!sq.keep&&(sq.swT=(sq.swT||0)+dt)>1.5){sq.swT=0;swapSlots(sq,m,40)}
+ const tx=sq.dx+Math.cos(sq.head)*sq.deep*.5,ty=sq.dy+Math.sin(sq.head)*sq.deep*.5,left=Math.hypot(tx-sq.ax,ty-sq.ay),E=m.map(s=>slotErr(sq,s));sq.left=left;
+ const base=Math.min(...m.map(s=>maxSpd(s)*cruiseOf(s)))*.92,late=Math.max(0,...E.map(q=>q.e)),out=E.reduce((a,q)=>a+Math.abs(q.l),0)/m.length;
+ if(left<(sq.best??1e9)-10){sq.best=left;sq.slow=0}else sq.slow=(sq.slow||0)+dt;
+ // the arrow cannot get on: everyone sails the rest on their own
+ if(sq.slow>15&&left>60){for(const s of m){const p=wetSpot({x:sq.dx+s.x-sq.ax,y:sq.dy+s.y-sq.ay},s.len);s.order={t:'move',x:p.x,y:p.y}}return false}
+ if(left<6||sq.slow>15){sq.v=0;sq.wait=(sq.wait||0)+dt;
+  if(sq.wait>12||E.every(q=>q.e<30&&(Math.abs(q.l)<30||sq.wait>5))){
+   // nobody turns back for the last bit: a ship that is a little ahead stays where it is
+   m.forEach((s,i)=>{const p=E[i].e<40&&Math.abs(E[i].l)<60?{x:s.x,y:s.y}:wetSpot(slotPos(sq,s),s.len);s.order={t:'idle',x:p.x,y:p.y}});return false}
+  return true}
+ // calm while the arrow forms, then full cruise. Eases off at the end
+ const want=base*clamp(1.15-late/260-out/500,.3,1)*clamp(left/90,.35,1);
+ sq.v=(sq.v||0)+clamp(want-(sq.v||0),-45*dt,22*dt);
+ const v={x:sq.ax,y:sq.ay,len:G.map==='strait'?50:Math.min(200,sq.wide*1.2+40)};steerTo(v,tx,ty);
+ const go=Math.min(sq.v*dt,left);sq.ax+=Math.cos(v.wantA)*go;sq.ay+=Math.sin(v.wantA)*go;
+ // the arrow turns no faster than the ships on its outer edge can follow
+ if(left>120){const w=Math.max(12,sq.v)/(sq.wide+170)*dt;sq.head+=clamp(angDiff(sq.head,v.wantA),-w,w)}
+ return true}
+// a ship in the arrow always sails the way the arrow points. It slides sideways into line and uses its speed to get level with its slot, so it never has to turn round
+function sqFollow(s,sq){const {e,l}=slotErr(sq,s),c=Math.cos(sq.head),n=Math.sin(sq.head),ms=maxSpd(s)||1;
+ const L=Math.max(130,Math.abs(l)*.75,e>300?e*.6:0);
+ steerTo(s,s.x+c*L-n*l,s.y+n*L+c*l);const p=slotPos(sq,s);s.gx=p.x;s.gy=p.y;
+ let v=(sq.v||0)+e*.45;
+ if(sq.left>40&&Math.abs(l)>25)v=Math.max(v,Math.min(ms*.45,Math.abs(l)*.5));// needs some way on to slide sideways
+ else if(sq.left<=40&&Math.abs(l)>30)v=Math.max(v,18);
+ if(sq.left>40&&Math.abs(angDiff(s.a,sq.head))>.9)v=Math.max(v,ms*.3);// turning
+ s.wantT=clamp(v/ms,0,1)}
 function rankOf(s){return s.kind==='captain'?0:nonCombat(s)?3:s.ht.ai==='ram'||s.ht.ai==='board'?1:2}
 // once per frame: move the formation's anchor, pick prey, drop finished squads
 function squadTick(dt){if(!G.squads)return;
  G.squads=G.squads.filter(sq=>{const m=sqMembers(sq);if(!m.length)return false;const c=sqCenter(m);
-  if(sq.fight&&(!sq.fight.alive||dist(sq.fight,c)>850))sq.fight=null;
-  if(sq.kind==='move'){if(sq.fight)return true;
-   const spd=Math.min(...m.map(s=>maxSpd(s)*cruiseOf(s)))*.95,lag=m.reduce((a,s)=>a+dist(s,slotPos(sq,s)),0)/m.length;
-   const left=Math.hypot(sq.dx-sq.ax,sq.dy-sq.ay);
-   if(left<6){if(lag<60){for(const s of m){const p=slotPos(sq,s);s.order={t:'idle',x:p.x,y:p.y}}return false}return true}
-   // the anchor waits for ships that fall behind
-   const go=spd*dt*clamp(1.6-lag/100,0,1);sq.ax+=(sq.dx-sq.ax)/left*Math.min(go,left);sq.ay+=(sq.dy-sq.ay)/left*Math.min(go,left);sq.spd=spd;return true}
+  if(sq.fight&&(!sq.fight.alive||ally(sq.fight.team,m[0].team)||dist(sq.fight,c)>(sq.fight.tower?1050:850)))sq.fight=null;
+  if(sq.kind==='move'){if(sq.fight){sq.fought=true;return true}return sqSail(sq,m,dt)}
   if(sq.kind==='plunder'){const carry=m.filter(s=>s.cargoCap>0),cap=carry.reduce((a,s)=>a+s.cargoCap,0),got=carry.reduce((a,s)=>a+s.cargo,0);
    if(sq.home){if(got<=0)sq.home=false}else if(cap>0&&(got>=cap*.7||carry.some(s=>s.cargo>=s.cargoCap*.95)))sq.home=true;
    if(!sq.home&&(!sq.prey||!sq.prey.alive))sq.prey=nearestShip(c,x=>x.kind==='trader'&&(!x.big||m.length>=3),3200);
@@ -3031,19 +3240,34 @@ function squadTick(dt){if(!G.squads)return;
 function squadThink(s,sq,dt){const o=s.order,nc=s.kind!=='captain'&&nonCombat(s),m=sqMembers(sq);
  // someone in the squad was attacked: everyone turns on the attacker
  if(sq.fight&&sq.fight.alive){if(nc){const c=sqCenter(m);steerTo(s,c.x,c.y);s.wantT=dist(s,c)>120?1:.3}else engageAny(s,sq.fight,dt);return}
- if(o.t==='move'){const p=slotPos(sq,s),d=dist(s,p);steerTo(s,p.x,p.y);
-  s.wantT=d>70?1:d>25?clamp((sq.spd||60)/maxSpd(s)+.15,.3,1):clamp((sq.spd||60)/maxSpd(s),.2,1);return}
+ if(o.t==='move'){sqFollow(s,sq);return}
  if(o.t==='plunder'){const b=s.p.base;
   if(sq.home){const d=dockSpot(b);steerTo(s,d.x,d.y);s.wantT=1;return}
   if(s.cargoCap>s.cargo){let ch=null,cd=380;for(const c of G.chests){const dd=dist(s,c);if(dd<cd){cd=dd;ch=c}}if(ch){steerTo(s,ch.x,ch.y);s.wantT=1;return}}
   if(sq.prey&&sq.prey.alive){if(nc){steerTo(s,sq.prey.x,sq.prey.y);s.wantT=dist(s,sq.prey)>200?1:.4}else engageShip(s,sq.prey);return}
   const c=sq.c||sqCenter(m),w=sq.wp||c,sl=sq.slots.get(s)||[0,0];steerTo(s,w.x+sl[1]*.6,w.y+sl[0]*.6);s.wantT=.75;return}}
-// a ship of yours was hit by another ship: its squad (or the ship itself) fights back
-function noteAttack(s,team){if(G.attract||!s.p||!(isPlayer(s.p)||s.order?.sq)||team<0||ally(team,s.team))return;
- const a=nearestShip(s,x=>x.team===team&&x.kind!=='trader'&&x.alive,650);if(!a)return;
- if(s.order?.sq)s.order.sq.fight=s.order.sq.fight&&s.order.sq.fight.alive?s.order.sq.fight:a;else s.fightBack=a}
+// a ship of yours was hit: it (or its whole squad) turns on whoever did it, be it a ship, a merchant or a tower
+function towerFoe(b,t){return {tower:t,base:b,x:t.x,y:t.y,a:0,v:0,len:70,team:b.owner.idx,get alive(){return b.alive&&t.hp>0&&b.towers.includes(t)}}}
+function foeOf(s,team,src){
+ if(src&&src.kind&&src.alive)return src;
+ const b=team>=0?G.players[team].base:null;
+ if(src&&src.type&&b&&b.towers.includes(src))return towerFoe(b,src);
+ if(!b)return null;
+ // fire, stakes or a storm: the nearest ship or tower of the one behind it
+ const a=nearestShip(s,x=>x.team===team,650);if(a)return a;
+ const t=b.alive&&b.towers.filter(isDef).sort((p,q)=>dist(p,s)-dist(q,s))[0];return t&&dist(t,s)<800?towerFoe(b,t):null}
+const FBR=T=>T.tower?1000:750;
+function noteAttack(s,team,src){const sq=s.order?.sq,mine=s.p&&isPlayer(s.p);if(G.attract||!s.p||!(mine||sq)||(team<0&&!src)||ally(team,s.team))return;
+ s.hurtT=G.time;if(s.calm>G.time||(sq&&sq.calm>G.time))return;
+ const cur=sq?sq.fight:s.fightBack;if(cur&&cur.alive&&dist(cur,s)<FBR(cur))return;
+ const T=foeOf(s,team,src);if(!T||ally(T.team,s.team)||(!mine&&(T.tower||T.kind==='trader')))return;
+ if(sq)sq.fight=T;else if(!nonCombatShip(s)){s.fightBack=T;s.fbX=s.x;s.fbY=s.y}}
+function nonCombatShip(s){return s.kind!=='captain'&&nonCombat(s)}
+// may this order wait while the ship fights back? A target you chose yourself comes first once the ship is close to it
+function mayFight(s,o,T){return o.t==='attack'?!o.target.alive||dist(s,o.target)>450:o.t==='base'?!(T.tower&&T.base===o.base):o.t!=='board'}
+
 // the selection panel: stats for one ship, counts per type for several
-const ORDER_TXT={trade:'Trading',idle:'Waiting',move:'Sailing',attack:'Attacking',base:'Attacking a base',board:'Boarding',follow:'Following',plunder:'Plundering',defend:'Defending the base'};
+const ORDER_TXT={sell:'Sailing home to be sold',trade:'Trading',idle:'Waiting',move:'Sailing',attack:'Attacking',base:'Attacking a base',board:'Boarding',follow:'Following',plunder:'Plundering',defend:'Defending the base'};
 const AI_TXT={trade:'Trade',ram:'Ram',archer:'Archers',siege:'Catapult',mirror:'Burning mirror',board:'Boarding',fire:'Fire ship',supply:'Repairs',hauler:'Cargo ship'};
 function typeKey(s){return s.kind==='captain'?'captain':s.ht.k}
 function typeName(s){return s.kind==='captain'?'Flagship':s.ht.n}
@@ -3065,7 +3289,7 @@ function shipStats(s){const p=s.p,cap=s.kind==='captain';
  rows.push(['Speed',Math.round(maxSpd(s))],['Soldiers',`${s.crew} / ${s.maxCrew}`]);
  if(s.cargoCap>0)rows.push(['Cargo',`${Math.floor(s.cargo)} / ${s.cargoCap}`]);
  if(!cap&&s.ht.ai==='trade'){const q=s.trPort||nearestPort(p.base);if(q)rows.push(['Route',`${q.name} · ${tradeValue(p,q,s)} gold per trip · ${{out:'sailing out',load:'loading',home:'sailing home'}[s.tr?.ph||'out']}`])}
- {const u=p.up,x=[];if(!cap){for(const k of ['hull','oars','weapon','crew'])if(u[k])x.push(shipsFx(p,k,u[k]).slice(0,1).map(q=>`${q[0].replace(' on each ship','').toLowerCase()} ${q[1]}`)[0])}else for(const k of ['hull','oars','weapon','crew','cargo'])if(u[k]){const A=flagFx(p,k,0)[0],B=flagFx(p,k,u[k])[0];x.push(`${A[0].toLowerCase()} ${pct(A[1],B[1])}`)}
+ {const u=p.up,x=[];if(!cap){for(const k of ['hull','oars','weapon','crew','cargo'])if(u[k]&&(k!=='cargo'||s.cargoCap>0))x.push(shipsFx(p,k,u[k]).slice(0,1).map(q=>`${q[0].replace(' on each ship','').toLowerCase()} ${q[1]}`)[0])}else for(const k of ['hull','oars','weapon','crew','cargo'])if(u[k]){const A=flagFx(p,k,0)[0],B=flagFx(p,k,u[k])[0];x.push(`${A[0].toLowerCase()} ${pct(A[1],B[1])}`)}
   rows.push(['Upgrades',x.length?x.join(' · '):`none yet (${kn('harbour')} → Upgrade ships)`])}
  rows.push(['Order',orderTxt(s)]);
  return `<div class="selinfo"><img class="spic sel" src="${shipPic(cap?'flag'+p.shipType:s.ht.k)}" alt=""><div class="sh"><b>${cap?SHIPS[p.shipType].n:s.ht.n}</b>${cap?' <small>flagship</small>':''}</div>
@@ -3084,6 +3308,10 @@ const playing=()=>G&&!G.attract&&!G.over&&!G.paused&&human().alive;
 cv.addEventListener('mousedown',e=>{
  if(!playing())return;
  const x=e.clientX,y=e.clientY;
+ // with the harbor window open and no ships selected, a right click sets the gather point
+ const gp=e.button===2&&!G.place&&G.spAim==null&&!shopEl.hidden&&!mySel().length;
+ if(G.rallyAim){if(e.button===0){const w=onMinimap(x,y)?mmWorld(x,y):screenToWorld(x,y);rallyAt(w.x,w.y)}else rallyEnd();return}
+ if(gp){const w=onMinimap(x,y)?mmWorld(x,y):screenToWorld(x,y);rallyAt(w.x,w.y);return}
  if(onMinimap(x,y)){const w=mmWorld(x,y);if(e.button===0){G.cam.x=w.x;G.cam.y=w.y;drag={mm:true}}else if(e.button===2)commandAt(w.x,w.y);return}
  const m=screenToWorld(x,y);
  if(G.place){if(e.button===0)placeClick();else{G.place=null;msg('Building stopped')}return}
@@ -3106,7 +3334,7 @@ addEventListener('keyup',e=>held.delete(e.key.toLowerCase()));
 addEventListener('keydown',e=>{
  if(!G||G.attract||G.over)return;
  if(e.key==='Escape'){e.preventDefault();
-  if(G.place){G.place=null;msg('Building cancelled')}else if(G.spAim!=null)G.spAim=null;else if(G.selB&&pauseEl.hidden&&shopEl.hidden)G.selB=null;else if(!pauseEl.hidden)closePause();else if(!shopEl.hidden)shopEl.hidden=true;else if(outEl.hidden)openPause();
+  if(G.rallyAim)rallyEnd();else if(G.place){G.place=null;msg('Building cancelled')}else if(G.spAim!=null)G.spAim=null;else if(G.selB&&pauseEl.hidden&&shopEl.hidden)G.selB=null;else if(!pauseEl.hidden)closePause();else if(!shopEl.hidden)shopEl.hidden=true;else if(outEl.hidden)openPause();
   return}
  if(G.paused||!pauseEl.hidden)return;
  const p=human(),k=e.key.toLowerCase();
@@ -3129,6 +3357,7 @@ addEventListener('keydown',e=>{
  else if(act==='plunder')cmdPlunder();
  else if(act==='defend')cmdDefend();
  else if(act==='trade')cmdTrade();
+ else if(act==='rally')rallyStart();
  else if(act==='sprint')cmdSprint();
  else if(act==='diplo'){if(dipEl.hidden)openDiplo();else dipEl.hidden=true}
 });
@@ -3136,7 +3365,7 @@ let mouseOnCanvas=true;
 cv.addEventListener('mouseenter',()=>mouseOnCanvas=true);cv.addEventListener('mouseleave',()=>mouseOnCanvas=false);
 bottom.addEventListener('mousedown',e=>{const pk=e.target.closest('button[data-pick]');if(pk){e.preventDefault();e.stopPropagation();pickType(pk.dataset.pick,e.shiftKey);return}
  const b=e.target.closest('button[data-c],button[data-sp]');if(!b)return;e.preventDefault();e.stopPropagation();
- if(b.dataset.sp)useSpecial(+b.dataset.sp);else if(/^(bup|brep|bdel|storm)$/.test(b.dataset.c))cmdBuilding(b.dataset.c);else({stop:cmdStop,plunder:cmdPlunder,defend:cmdDefend,trade:cmdTrade,sprint:cmdSprint,diplo:()=>dipEl.hidden?openDiplo():(dipEl.hidden=true),board:cmdBoard,harbour:()=>shopEl.hidden?openShop():(shopEl.hidden=true),flag:selectFlagship,all:selectAll})[b.dataset.c]()});
+ if(b.dataset.sp)useSpecial(+b.dataset.sp);else if(/^(bup|brep|bdel|storm)$/.test(b.dataset.c))cmdBuilding(b.dataset.c);else({stop:cmdStop,plunder:cmdPlunder,defend:cmdDefend,trade:cmdTrade,rally:rallyStart,sprint:cmdSprint,sell:sellClick,diplo:()=>dipEl.hidden?openDiplo():(dipEl.hidden=true),board:cmdBoard,harbour:()=>shopEl.hidden?openShop():(shopEl.hidden=true),flag:selectFlagship,all:selectAll})[b.dataset.c]()});
 
 /* ---------- lobby ---------- */
 const eras=$('eras'),shipsEl=$('ships');
@@ -3147,7 +3376,7 @@ function show(id){for(const s of['st-menu','st-era','st-setup','st-ship','st-mp'
 // ---------- settings: one window for the menu, the lobby and a match ----------
 const KEYGROUPS=[// left column, then right column
  [['Camera',['camU','camL','camD','camR']],['Find and select',['flag','home','all']],['Windows and sound',['harbour','diplo','mute']]],
- [['Flagship',['sp0','sp1','sp2','board','sprint']],['Fleet orders',['stop','defend','plunder','trade']]]];
+ [['Flagship',['sp0','sp1','sp2','board','sprint']],['Fleet orders',['stop','defend','plunder','trade','rally']]]];
 let binding=null,setTab='sound',setFrom=null,setBack=null,resetT=0;
 const setEl=$('setScr');
 function helpHTML(){const k=id=>`<kbd>${kn(id)}</kbd>`,row=(a,b)=>`<div class="hrow"><div>${a}</div><div>${b}</div></div>`;
@@ -3155,6 +3384,10 @@ function helpHTML(){const k=id=>`<kbd>${kn(id)}</kbd>`,row=(a,b)=>`<div class="h
  ${row('<kbd>Left click</kbd>','Select a ship. Hold Shift to add more')}${row('<kbd>Drag</kbd>','Select several ships at once')}${row('<kbd>Double click</kbd>','Select all ships of that type')}${row('<kbd>Ctrl</kbd><kbd>1</kbd>–<kbd>9</kbd>','Save the selected ships as a group. Press the number alone to select the group again')}
  <h3 class="setg">Give orders</h3>
  ${row('<kbd>Right click</kbd>','Sail there, attack an enemy or a base, or follow one of your own ships. On a neutral port it sends trade ships to trade there')}${row(k('sp0')+k('sp1')+k('sp2'),'Flagship specials. Some are aimed with a left click')}${row(k('board'),'The flagship boards the enemy at the mouse')}${row(k('sprint'),'Full speed for 10 seconds. The rowers get tired and rest at cruising speed')}
+ ${row('<b>Formation</b>','Two or more ships sent together form an arrow on the way: the strongest in front, rams and boarders along the edges, shooters inside and support ships at the back. They sail at the speed of the slowest')}
+ ${row('<b>Under attack</b>','Your ships fight back by themselves, against ships, merchants and towers, and then go on with their order. Give a new order to pull them out. Trade ships cannot fight')}
+ ${row(k('rally'),'Gather point: where new ships sail by themselves. Click the sea, a neutral port or your flagship. With the harbor window open and no ships selected, a right click does the same')}
+ ${row('<b>Sell</b>','Button for the selected ships. They sail home and are sold for half the price, less if they are damaged. The flagship cannot be sold')}
  <h3 class="setg">Look around</h3>
  ${row(k('camU')+k('camL')+k('camD')+k('camR'),'Move the camera. You can also move the mouse to the edge of the screen or click the small map')}${row('<kbd>Scroll</kbd>','Zoom in and out')}${row(k('home'),'Find your base')}${row(k('flag'),'Select the flagship. Press twice to find it')}
  <h3 class="setg">Windows</h3>
@@ -3163,8 +3396,14 @@ function keysHTML(flash,note){const d0=id=>KEYDEF.find(d=>d.id===id),used=KEYGRO
  return `<div class="kmsg${w?' wait':''}" role="status">${w?`Press the new key for “${w.n}”. Esc cancels.`:note||'Click a key, then press the new one.'}</div><div class="kcols">${[KEYGROUPS[0],[...KEYGROUPS[1],...(rest.length?[['Other',rest]]:[])]].map(col=>`<div class="setcol">${col.map(([n,ids])=>`<h3 class="setg">${n}</h3>${ids.map(id=>{const d=d0(id);return `<div class="krow${flash&&flash.includes(id)?' flash':''}"><span>${d.n}</span><button data-id="${id}" class="${binding===id?'wait':''}" aria-label="Change key for ${d.n}, now ${kn(id)}">${binding===id?'…':kn(id)}</button></div>`}).join('')}`).join('')}</div>`).join('')}</div>`}
 function renderSettings(flash,note){const b=$('setBody'),top=b.scrollTop;
  for(const t of $('setTabs').children){const on=t.dataset.tab===setTab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1}
- b.innerHTML=setTab==='sound'?SND.html():setTab==='keys'?keysHTML(flash,note):helpHTML();b.scrollTop=top;
- const r=$('setReset');clearTimeout(resetT);r.style.visibility=setTab==='help'?'hidden':'';r.dataset.sure='';r.textContent=setTab==='keys'?'Reset keys':'Reset sound'}
+ b.innerHTML=setTab==='sound'?SND.html():setTab==='display'?displayHTML():setTab==='keys'?keysHTML(flash,note):helpHTML();b.scrollTop=top;
+ const r=$('setReset');clearTimeout(resetT);r.style.visibility=setTab==='help'||setTab==='display'?'hidden':'';r.dataset.sure='';r.textContent=setTab==='keys'?'Reset keys':'Reset sound'}
+function displayHTML(){return `<label class="srow main"><span><b>Show speed and delay</b><small>A small box in the match. Frames per second show how fast this computer draws. The time in ms shows how long a message takes to the host and back</small></span><input type="checkbox" role="switch" class="sw" id="setMeter" ${NM.on?'checked':''}></label>
+ <h3 class="setg">If a match is not smooth</h3>
+ <div class="hrow"><div><b>Low frames</b></div><div>The computer is slow at drawing. Close other programs and tabs</div></div>
+ <div class="hrow"><div><b>High ms or lost</b></div><div>The connection is slow or unstable. A cable helps, most of all for the host</div></div>
+ <div class="hrow"><div><b>Everyone lags</b></div><div>Let the player with the best connection be the host, with the game in front on the screen</div></div>`}
+$('setBody').addEventListener('change',e=>{if(e.target.id!=='setMeter')return;NM.on=e.target.checked;try{localStorage.setItem('armada.meter',NM.on?'1':'0')}catch(x){}});
 function pickTab(t){setTab=t;binding=null;$('setBody').scrollTop=0;renderSettings();$('setTabs').querySelector('[aria-selected=true]').focus()}
 function openSettings(from){setFrom=from;setBack=document.activeElement;binding=null;setEl.hidden=false;pickTab(setTab)}
 function closeSettings(){if(setEl.hidden)return;setEl.hidden=true;binding=null;const b=setBack;setBack=null;if(b&&b.isConnected&&b.offsetParent)b.focus()}
@@ -3174,7 +3413,7 @@ $('menuKeys').onclick=$('gear').onclick=()=>openSettings('lobby');
 $('setX').onclick=$('setDone').onclick=closeSettings;
 setEl.addEventListener('mousedown',e=>{if(e.target===setEl)closeSettings()});
 $('setTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickTab(b.dataset.tab)});
-$('setTabs').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const T=['sound','keys','help'];pickTab(T[(T.indexOf(setTab)+d+3)%3])});
+$('setTabs').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const T=['sound','display','keys','help'];pickTab(T[(T.indexOf(setTab)+d+4)%4])});
 $('setReset').onclick=e=>{const r=e.currentTarget;if(!r.dataset.sure){r.dataset.sure='1';r.textContent='Click again to reset';clearTimeout(resetT);resetT=setTimeout(()=>renderSettings(),3000);return}
  if(setTab==='keys'){for(const d of KEYDEF)KB[d.id]=d.k;saveKeys();binding=null;renderSettings(null,'All keys are back to the defaults.')}else{SND.reset();renderSettings()}};
 $('setBody').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;binding=binding===b.dataset.id?null:b.dataset.id;renderSettings()});
@@ -3296,17 +3535,22 @@ const NET={name:'Internet',
   // the service only passes on messages shaped like the ones from its own client
   const sig=(type,dst,{cid,...rest})=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify({type,dst,payload:{...rest,type:"data",connectionId:cid,...(type==="OFFER"?{label:cid,serialization:"raw",reliable:true}:{})}}))};
   const drop=(l,tell)=>{if(links.get(l.id)!==l)return;links.delete(l.id);clearTimeout(l.t);try{l.pc.close()}catch(e){}if(tell&&l.up&&!shut)onMsg(l.id,{t:MP.host?'leave':'closed'})};
-  const link=(to,dial)=>{const pc=new RTCPeerConnection({iceServers:ice}),l={id:to,pc,dial,cid:"dc_"+rid(),dc:null,up:false,early:[],parts:[],size:0,rx:Promise.resolve(),bytes:0,way:''};links.set(to,l);
+  // the quick line: pictures of the match and the delay check go here. A lost packet is skipped, so nothing waits for it.
+  // Orders, messages and the lobby stay on the safe line. Each side says it knows the quick line before the other uses it
+  const quick=l=>{try{const q=l.pc.createDataChannel('quick',{negotiated:true,id:100,ordered:false,maxRetransmits:0});l.fast=q;q.binaryType='arraybuffer';q.onopen=()=>hello(l);
+    q.onmessage=e=>{const one={id:l.id,parts:[],size:0};l.rxf=(l.rxf||Promise.resolve()).then(()=>take(one,e.data)).catch(()=>{})}}catch(e){l.fast=null}};
+  const hello=l=>{if(!l.said&&l.fast&&l.fast.readyState==='open'&&l.dc&&l.dc.readyState==='open'){l.said=true;l.dc.send('{"_x":"quick"}')}};
+  const link=(to,dial)=>{const pc=new RTCPeerConnection({iceServers:ice}),l={id:to,pc,dial,cid:"dc_"+rid(),dc:null,up:false,early:[],parts:[],size:0,rx:Promise.resolve(),bytes:0,way:''};links.set(to,l);quick(l);
    pc.onicecandidate=e=>{if(e.candidate)sig('CANDIDATE',to,{cid:l.cid,candidate:e.candidate.toJSON()})};
    const again=()=>{if(!shut&&dial&&links.get(to)===l&&pc.connectionState!=='connected'&&pc.connectionState!=='closed')offer(l,true)};
    pc.onconnectionstatechange=()=>{if(pc.connectionState==='disconnected')setTimeout(again,1500);else if(pc.connectionState==='failed'&&l.up)again();else if(pc.connectionState==='failed'&&!l.up){if(waitHost&&to===hostPeer)waitHost.no(new Error('Your network does not allow a direct connection to the host. Try another network, or ask the host to turn on the backup connection'));drop(l)}};
-   const chan=dc=>{l.dc=dc;dc.binaryType='arraybuffer';dc.onopen=()=>{l.up=true;clearTimeout(l.t);if(host&&MP.host)dc.send(JSON.stringify({_x:'peers',ids:[...links.values()].filter(o=>o.up&&o!==l).map(o=>o.id)}));if(waitHost&&to===hostPeer)waitHost.ok()};dc.onclose=()=>drop(l,true);
+   const chan=dc=>{l.dc=dc;dc.binaryType='arraybuffer';dc.onopen=()=>{l.up=true;clearTimeout(l.t);if(host&&MP.host)dc.send(JSON.stringify({_x:'peers',ids:[...links.values()].filter(o=>o.up&&o!==l).map(o=>o.id)}));hello(l);if(waitHost&&to===hostPeer)waitHost.ok()};dc.onclose=()=>drop(l,true);
     dc.onmessage=e=>{l.rx=l.rx.then(()=>take(l,e.data)).catch(()=>{l.parts=[];l.size=0})}};
    if(dial)chan(pc.createDataChannel('armada'));else pc.ondatachannel=e=>chan(e.channel);
    l.t=setTimeout(()=>{if(!l.up)drop(l)},25000);return l};
   const offer=async(l,restart)=>{try{await l.pc.setLocalDescription(await l.pc.createOffer({iceRestart:!!restart}));sig('OFFER',l.id,{cid:l.cid,sdp:l.pc.localDescription})}catch(e){}};
   const take=async(l,d)=>{let s;if(typeof d==='string')s=d;else{const b=new Uint8Array(d);l.parts.push(b.subarray(1));l.size+=b.length;if(l.size>4e6){l.parts=[];l.size=0;return}if(!(b[0]&1))return;let a=new Uint8Array(l.size),n=0;for(const p of l.parts){a.set(p,n);n+=p.length}a=a.subarray(0,n);l.parts=[];l.size=0;if(b[0]&2)a=await netPipe(a,new DecompressionStream('deflate-raw'));s=new TextDecoder().decode(a)}
-   if(shut)return;const m=JSON.parse(s);if(m&&m._x==='peers'){if(l.id===hostPeer&&Array.isArray(m.ids))for(const o of m.ids.slice(0,6))if(typeof o==='string'&&o!==id&&!links.has(o))offer(link(o,true));return}onMsg(l.id,m)};
+   if(shut)return;const m=JSON.parse(s);if(m&&m._x==='quick'){l.fastOk=true;return}if(m&&m._x==='peers'){if(l.id===hostPeer&&Array.isArray(m.ids))for(const o of m.ids.slice(0,6))if(typeof o==='string'&&o!==id&&!links.has(o))offer(link(o,true));return}onMsg(l.id,m)};
   const onSig=async d=>{const {type,src,payload:p}=d;if(type==='EXPIRE'){if(waitHost&&src===hostPeer)waitHost.no(new Error('No game found with the code '+code));return}
    if(typeof src!=='string'||!src.startsWith('armada-')||!p)return;let l=links.get(src);
    if(type==='OFFER'){if(l&&l.cid!==p.connectionId){drop(l,true);l=null}if(!l){if(links.size>=8)return;l=link(src,false);l.cid=p.connectionId}await l.pc.setRemoteDescription(p.sdp);for(const c of l.early.splice(0))await l.pc.addIceCandidate(c).catch(()=>{});await l.pc.setLocalDescription(await l.pc.createAnswer());sig('ANSWER',src,{cid:l.cid,sdp:l.pc.localDescription})}
@@ -3321,10 +3565,11 @@ const NET={name:'Internet',
   // which way does each link go, and how much has gone through the relay? Metered counts data both in and out
   const meter=setInterval(async()=>{for(const l of[...links.values()]){if(!l.up)continue;try{const R=await l.pc.getStats();let P=null;R.forEach(r=>{if(r.type==='transport'&&r.selectedCandidatePairId)P=R.get(r.selectedCandidatePairId)});if(!P)R.forEach(r=>{if(r.type==='candidate-pair'&&r.nominated&&r.state==='succeeded')P=r});if(!P)continue;
     const mine=R.get(P.localCandidateId),b=P.bytesSent+P.bytesReceived,was=l.way;l.way=mine&&mine.candidateType==='relay'?'relay':'direct';l.total=b;if(l.pair===P.id&&l.way==='relay')RELAY.used(Math.max(0,b-l.bytes)*2);else if(l.way==='relay')RELAY.used(b*2);l.pair=P.id;l.bytes=b;if(was!==l.way)renderMpLobby()}catch(e){}}},3000);
-  const push=(L,m)=>{const s=JSON.stringify(m),go=fr=>{for(const l of L){if(!l.dc||l.dc.readyState!=='open')continue;if(m.t==='snap'&&l.dc.bufferedAmount>40000)continue;try{for(const f of fr)l.dc.send(f)}catch(e){}}};// a slow line skips a picture of the match instead of falling behind
+  const push=(L,m)=>{const s=JSON.stringify(m),fast=m.t==='snap'||m.t==='ping'||m.t==='pong',go=fr=>{for(const l of L){if(!l.dc||l.dc.readyState!=='open')continue;const Q=fast&&fr.length===1&&l.fastOk&&l.fast&&l.fast.readyState==='open'?l.fast:null;
+    try{if(Q){if(Q.bufferedAmount<16000)Q.send(fr[0]);if(!m.keep)continue}if(m.t==='snap'&&l.dc.bufferedAmount>(Q?6000:40000))continue;for(const f of fr)l.dc.send(f)}catch(e){}}};// a slow line skips a picture of the match instead of falling behind
    if(s.length<700&&!busy)return go([s]);busy++;tx=tx.then(()=>s.length<700?[s]:netEncode(s)).then(go).catch(()=>{}).then(()=>{busy--})};
   try{await meet();if(!host)await new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('Could not connect to the host. Try again, or ask the host to turn on the backup connection')),22000);waitHost={ok:()=>{clearTimeout(t);waitHost=null;ok()},no:e=>{clearTimeout(t);waitHost=null;no(e)}};offer(link(hostPeer,true))})}catch(e){stop();throw e}
-  return{id,relayErr,relay:relay.length>0,way:o=>links.get(o)?.way||'',stats:()=>[...links.values()].map(l=>({id:l.id,up:l.up,way:l.way,bytes:l.total||0})),send:(to,m)=>{const l=links.get(to);if(l)push([l],m)},all:m=>push([...links.values()],m),
+  return{id,relayErr,relay:relay.length>0,way:o=>links.get(o)?.way||'',stats:()=>[...links.values()].map(l=>({id:l.id,up:l.up,way:l.way,quick:!!(l.fastOk&&l.fast&&l.fast.readyState==='open'),bytes:l.total||0})),send:(to,m)=>{const l=links.get(to);if(l)push([l],m)},all:m=>push([...links.values()],m),
    close:()=>{if(shut)return;const now=[...links.values()];tx.then(()=>setTimeout(stop,250));shut=true;clearInterval(beat);for(const l of now)l.up=false}}}};
 const TRANSPORTS={net:NET,
  local:{name:'Test connection: windows in this browser on this computer',
@@ -3337,12 +3582,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function mpName(){try{return localStorage.getItem('armada.name')||''}catch(e){return ''}}
 function cleanName(s){return String(s||'').replace(/[<>]/g,'').trim().slice(0,16)||'Captain'}
 function mpCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ';return Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join('')}
-async function mpOpen(code,host){mpClose(true);const q=++MP.seq;MP.code=code;MP.host=host;MP.seen={};
+async function mpOpen(code,host){mpClose(true);const q=++MP.seq;MP.code=code;MP.host=host;MP.seen={};MP.sn=0;MP.got=0;MP.net={};MP.ping=null;
  const c=await TRANSPORTS[MP.tr].open(code,mpOnMsg,host);if(q!==MP.seq){c.close();throw Object.assign(new Error(''),{old:true})}MP.conn=c;MP.hb=setInterval(mpBeat,1000)}
 function mpClose(quiet){MP.seq++;if(MP.conn){try{MP.conn.all(MP.host?{t:'closed'}:{t:'leave'})}catch(e){}try{MP.conn.close()}catch(e){}}
  clearInterval(MP.hb);clearTimeout(MP.joinT);MP.conn=null;MP.lobby=null;MP.host=false;MP.hostId=null;MP.code=null;if(!quiet)MP.status=''}
 // everyone says hello once a second; the host drops players it has not heard from for 5 s, players notice a silent host
-function mpBeat(){if(!MP.conn)return;MP.conn.all({t:'beat'});const now=Date.now(),L=MP.lobby;
+function mpBeat(){if(!MP.conn)return;MP.conn.all({t:'beat'});if(!MP.host&&MP.hostId&&G&&G.client)MP.conn.send(MP.hostId,{t:'ping',c:Math.round(performance.now()),r:MP.ping===null?-1:Math.round(MP.ping),l:lostPct()});const now=Date.now(),L=MP.lobby;
  if(MP.host&&L&&!L.started){const gone=L.players.filter(p=>p.id!==MP.conn.id&&now-(MP.seen[p.id]||now)>5000);if(gone.length){for(const p of gone)mpDrop(p.id);}}
  if(MP.host&&L&&L.started)L.players.forEach((p,i)=>{if(i&&!p.left&&now-(MP.seen[p.id]||now)>8000)mpSeatLeft(i)});
  if(!MP.host&&MP.hostId&&now-(MP.seen[MP.hostId]||now)>7000){if(MP.lobby&&MP.lobby.started&&G&&G.client)mpElect();else mpLost('Lost the connection to the host')}}
@@ -3352,7 +3597,7 @@ function mpBeat(){if(!MP.conn)return;MP.conn.all({t:'beat'});const now=Date.now(
 function mpElect(){const L=MP.lobby;if(!L)return;const old=L.players.findIndex(p=>p.id===MP.hostId),oldName=old>=0?L.players[old].name:'The host';
  if(old>=0)L.players[old].left=true;
  const next=L.players.findIndex(p=>!p.left);if(next<0){mpLost('Everyone else has left the match');return}
- MP.hostId=L.players[next].id;MP.seen[MP.hostId]=Date.now();
+ MP.hostId=L.players[next].id;MP.seen[MP.hostId]=Date.now();clkOff=null;MP.ping=null;LOST.length=0;
  if(MP.hostId===MP.conn.id)mpBecomeHost(old,next,oldName);else pushMsg(`${oldName} left. ${L.players[next].name} is now the host`,true)}
 // this screen takes over: its copy of the match becomes the real one, and it starts sending snapshots
 function mpBecomeHost(old,me,oldName){const L=MP.lobby;MP.host=true;MP.hostId=MP.conn.id;const now=Date.now();for(const p of L.players)MP.seen[p.id]=now;
@@ -3364,15 +3609,17 @@ function mpBecomeHost(old,me,oldName){const L=MP.lobby;MP.host=true;MP.hostId=MP
   if(s.kind==='trader'){s.wp=freeSpot(0);s.flee=0;s.aggro={}}
   if(s.kind==='helper'&&s.ht){const hs=helperStats(s.p,s.ht);s.spd=hs.spd;s.turn=hs.turn;s.dmg=hs.dmg;s.mode='follow';s.target=null}
   s.order=isPlayer(s.p)?{t:'idle',x:s.x,y:s.y}:null}
- snapT=0;pushMsg(`${oldName} left. You are now the host`,true);if($('pauseInfo'))closePause()}
-function mpLost(why){mpClose(true);MP.status=why;if($('lobby').hidden){hideGameUI();newGame(true);$('lobby').hidden=false}show('st-mp');renderMp()}
+ snapT=0;MP.sn=(MP.got||0)+1000;MP.net={};pushMsg(`${oldName} left. You are now the host`,true);if($('pauseInfo'))closePause()}
+function mpLost(why){mpClose(true);invClear();MP.status=why;if($('lobby').hidden){hideGameUI();newGame(true);$('lobby').hidden=false}show('st-mp');renderMp()}
 // a player left during the match: a bot takes over their fleet and base
 function mpSeatLeft(i){const L=MP.lobby,s=L&&L.players[i];if(!s||s.left)return;s.left=true;const gp=G&&G.mp&&G.players[i];
  if(gp&&gp.remote){gp.remote=false;gp.ai=null;pushMsg(`${gp.name} left the match. A bot takes over`,true)}}
 function mpOnMsg(from,m){if(!m||typeof m!=='object')return;MP.seen[from]=Date.now();
+ if(m.t==='ping'){(MP.net||(MP.net={}))[from]={ms:Math.round(+m.r)||0,lost:Math.round(+m.l)||0,at:Date.now()};if(MP.conn)MP.conn.send(from,{t:'pong',c:+m.c||0});return}
+ if(m.t==='pong'){if(from===MP.hostId){const d=clamp(performance.now()-m.c,0,9999);MP.ping=MP.ping===null?d:MP.ping+(d-MP.ping)*.4;MP.pingAt=Date.now()}return}
  if(MP.host)mpHostMsg(from,m);else mpClientMsg(from,m)}
 /* --- the host keeps the lobby and tells everyone about every change --- */
-function lobbyNew(){return {code:MP.code,players:[{id:MP.conn.id,name:cleanName(mpName()),civ:-1,side:0}],set:{map:cfg.map,size:cfg.size,fog:cfg.fog,diff:cfg.diff,mode:cfg.mode,teams:0,bots:2,ally:'win'},sides:null,started:false}}
+function lobbyNew(){return {code:MP.code,players:[{id:MP.conn.id,name:cleanName(mpName()),civ:-1,side:0,v:BUILD}],set:{map:cfg.map,size:cfg.size,fog:cfg.fog,diff:cfg.diff,mode:cfg.mode,teams:0,bots:2,ally:'win'},sides:null,started:false}}
 function lobbySlots(L){return L.players.length+L.set.bots}
 function lobbyFix(L){L.set.bots=clamp(L.set.bots,0,6-L.players.length);const n=lobbySlots(L);
  if(L.set.teams>n)L.set.teams=0;
@@ -3384,7 +3631,7 @@ function mpHostMsg(from,m){const L=MP.lobby;if(!L)return;
  if(m.t==='join'){if(L.players.some(p=>p.id===from)){mpSendLobby();return}
   if(L.started){MP.conn.send(from,{t:'reject',why:'That match has already started'});return}
   if(L.players.length>=6){MP.conn.send(from,{t:'reject',why:'The game is full (6 players)'});return}
-  L.players.push({id:from,name:cleanName(m.name),civ:-1,side:0});L.sides=null;if(lobbySlots(L)>6)L.set.bots=6-L.players.length;mpSendLobby();return}
+  L.players.push({id:from,name:cleanName(m.name),civ:-1,side:0,v:String(m.v||'').slice(0,12)});L.sides=null;if(lobbySlots(L)>6)L.set.bots=6-L.players.length;mpSendLobby();return}
  const p=L.players.find(x=>x.id===from);if(!p)return;
  if(m.t==='needWorld'){if(G.mp)MP.conn.send(from,{t:'world',w:worldMsg()});return}
  if(L.started){const i=L.players.indexOf(p);if(m.t==='leave')mpSeatLeft(i);else if(m.t==='cmd'&&G&&G.mp&&!p.left){const gp=G.players[i];if(gp&&gp.remote)mpRunCmd(gp,m)}return}
@@ -3395,9 +3642,10 @@ function mpClientMsg(from,m){
  if(m.t==='lobby'){if(MP.hostId&&from!==MP.hostId)return;clearTimeout(MP.joinT);MP.hostId=from;MP.seen[from]=Date.now();MP.lobby=m.L;if(!m.L.started)MP.status='';if($('st-mplobby').hidden)show('st-mplobby');renderMpLobby()}
  else if(m.t==='reject'){mpLost(m.why)}
  else if(m.t==='closed'&&from===MP.hostId){if(MP.lobby&&MP.lobby.started&&G&&G.client)mpElect();else mpLost('The host closed the game')}
- else if(m.t==='start'&&from===MP.hostId){MP.lobby=m.L;MP.status='started';renderMpLobby()}
+ else if(m.t==='start'&&from===MP.hostId){MP.lobby=m.L;MP.askT=Date.now();MP.status='started';renderMpLobby()}
  else if(m.t==='world'&&from===MP.hostId){if(MP.lobby)clientBuild(m.w)}
- else if(m.t==='snap'&&from===MP.hostId){if(G&&G.client)applySnap(m.s);else if(MP.lobby&&MP.lobby.started&&Date.now()-(MP.askT||0)>1000){MP.askT=Date.now();MP.conn.send(MP.hostId,{t:'needWorld'})}}
+ else if(m.t==='snap'&&from===MP.hostId){if(m.n<=MP.got)return;// an older picture that came late, or one already seen
+  if(G&&G.client){if(m.k<G.mn)return;if(m.n){if(MP.got&&m.n>MP.got&&m.n-MP.got<900)for(let i=MP.got+1;i<m.n;i++)LOST.push(1);LOST.push(0);while(LOST.length>100)LOST.shift();MP.got=m.n}applySnap(m.s,m)}else if(MP.lobby&&MP.lobby.started&&Date.now()-(MP.askT||0)>1000){MP.askT=Date.now();MP.conn.send(MP.hostId,{t:'needWorld'})}}
  else if(m.t==='msgs'&&from===MP.hostId&&G&&G.client){for(const [t,imp] of m.m)pushMsg(t,imp)}}
 async function mpCreate(){if(MP.busy)return;MP.busy=true;MP.status='Opening the game …';renderMp();
  try{for(let i=0;;i++){try{await mpOpen(mpCode(),true);break}catch(e){if(!e.taken||i>4)throw e}}}catch(e){MP.busy=false;if(!e.old){mpClose(true);MP.status=e.message;renderMp()}return}
@@ -3405,8 +3653,8 @@ async function mpCreate(){if(MP.busy)return;MP.busy=true;MP.status='Opening the 
  MP.hostId=MP.conn.id;MP.lobby=lobbyNew();show('st-mplobby');mpSendLobby()}
 async function mpJoin(code){code=String(code||'').toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4){MP.status='A game code has 4 letters';renderMp();return}
  if(MP.busy)return;MP.busy=true;MP.status='Looking for game '+code+' …';renderMp();
- try{await mpOpen(code,false)}catch(e){MP.busy=false;if(!e.old){mpClose(true);MP.status=e.message;renderMp()}return}
- MP.busy=false;MP.conn.all({t:'join',name:cleanName(mpName())});
+ try{await mpOpen(code,false)}catch(e){MP.busy=false;if(!e.old){mpClose(true);invClear();MP.status=e.message;renderMp()}return}
+ MP.busy=false;MP.conn.all({t:'join',name:cleanName(mpName()),v:BUILD});
  MP.joinT=setTimeout(()=>{if(!MP.lobby)mpLost('No game found with the code '+code)},MP.tr==='net'?9000:3500)}
 function mpPick(c){const L=MP.lobby;if(!L||L.started)return;if(MP.host){const me=L.players[0];if(L.players.some(x=>x!==me&&x.civ===c))return;me.civ=me.civ===c?-1:c;mpSendLobby()}
  else{const me=L.players.find(p=>p.id===MP.conn.id);MP.conn.send(MP.hostId,{t:'pick',civ:me&&me.civ===c?-1:c})}}
@@ -3417,7 +3665,7 @@ function mpStart(){const L=MP.lobby;if(!MP.host||!L||L.started)return;lobbyFix(L
   ship:L.players[0].civ,pre:[],ctrl:[],names:[],picks:[]});
  L.players.forEach((p,i)=>{cfg.names[i]=p.name;if(i){cfg.ctrl[i]='remote';cfg.picks[i]=p.civ}});
  L.started=true;MP.conn.all({t:'start',L});
- $('lobby').hidden=true;newGame(false);G.mp=true;hud.hidden=false;shopEl.hidden=true;throttleLvl=.5;MP.conn.all({t:'world',w:worldMsg()});
+ $('lobby').hidden=true;newGame(false);G.mp=true;G.mn=Date.now();hud.hidden=false;shopEl.hidden=true;throttleLvl=.5;MP.conn.all({t:'world',w:worldMsg()});
  msg(`Multiplayer match with ${L.players.length-1} other player${L.players.length>2?'s':''}. Code ${L.code}`,true)}
 /* --- the two screens --- */
 function renderMp(){const n=mpName();
@@ -3444,12 +3692,22 @@ function relayUi(){const d=document.querySelector('.mpkey');if(!d)return;MP.own=
  if($('mkDel'))$('mkDel').onclick=()=>{RELAY.set(null);MP.keyMsg='The key is removed from this browser';renderMp()}}
 // a link that opens the game with the code filled in; only when the game is on its own website
 function inviteUrl(){return MP.tr==='net'&&/^https?:$/.test(location.protocol)&&!/claude|localhost/.test(location.hostname)&&MP.code?location.href.split('#')[0]+'#join='+MP.code:''}
+// players with different versions of the game miss things such as sound: say so before the match starts
+function verNote(L,H){const v=L.players[0].v;if(H){const old=L.players.filter(p=>p.v!==BUILD).map(p=>esc(p.name));return old.length?`<p class="upd"><span><b>${old.join(', ')}</b> ${old.length>1?'have':'has'} another version of the game, so sound and other new things can be missing. Ask them to press Ctrl + F5 and join again. If that does not help, press Ctrl + F5 yourself.</span></p>`:''}
+ return v!==BUILD?`<p class="upd"><span>You and the host have different versions of the game. Update, then press Join again.</span><button class="go" data-upd>Update</button></p>`:''}
+let newer=false;
+async function verCheck(){if(newer||!/^https?:$/.test(location.protocol)||/claude/.test(location.hostname)||!$('lobby')||$('lobby').hidden)return;
+ try{const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'}),t=Date.parse(r.headers.get('last-modified')),mine=Date.parse(document.lastModified);if(r.ok&&t-mine>60000){newer=true;$('updBar').hidden=false}}catch(e){}}
+async function verUpdate(b){b.disabled=true;b.textContent='Updating …';const code=MP.lobby&&!MP.host&&MP.code;if(code){mpClose(true);history.replaceState(null,'',location.pathname+location.search+'#join='+code)}
+ try{await fetch(location.pathname+location.search,{cache:'reload'})}catch(e){}location.reload()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-upd]');if(b)verUpdate(b)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});setTimeout(verCheck,1500);setInterval(verCheck,300000);
 function renderMpLobby(){const L=MP.lobby;if(!L||$('st-mplobby').hidden)return;const H=MP.host,myId=MP.conn&&MP.conn.id,me=L.players.find(p=>p.id===myId),S=L.set,n=lobbySlots(L);
  const pills=(key,opts,cur)=>opts.map(([v,label])=>`<button class="pill ${cur===v?'sel':''}" data-set="${key}" data-v="${v}" ${H?'':'disabled'}>${label}</button>`).join('');
  const sideOf2=i=>L.sides?L.sides[i]:-1;
  const rows=[...L.players.map((p,i)=>({p,i,bot:false})),...Array.from({length:S.bots},(_,k)=>({p:{name:BOTN[L.players.length+k-1]||'Bot',civ:-1},i:L.players.length+k,bot:true}))];
  $('mpLobbyBody').innerHTML=`<div class="mpcode">Game code <b>${esc(L.code)}</b><small>${H?'Give this code to your friends':'Waiting for the host to start'}</small>${H&&inviteUrl()?'<button class="ghost" id="mpInvite">Copy invite link</button>':''}</div>${H&&MP.tr==='net'&&relayOwn()?`<p class="mpnote">${MP.conn&&MP.conn.relayErr?esc(MP.conn.relayErr)+'. Only direct connections work now':MP.conn&&MP.conn.relay?'Backup connection through Metered is ready':'Direct connections only. If a friend cannot join, add a Metered key under Multiplayer'}</p>`:''}
-  ${MP.status==='started'?'<p class="mpstatus">The match is starting …</p>':''}
+  ${verNote(L,H)}${MP.status==='started'?'<p class="mpstatus">The match is starting …</p>':''}
   <h4 class="mph">Players (${n} of 6)</h4><div class="mpplayers">${rows.map(({p,i,bot})=>`<div class="mprow ${p.id===myId?'me':''}">
    <span class="nm">${esc(p.name)}${i===0?' <small>host</small>':''}${p.id===myId?' <small>you</small>':''}${bot?' <small>bot</small>':''}${!bot&&p.id!==myId&&MP.conn&&MP.conn.way&&MP.conn.way(p.id)?` <small>· ${MP.conn.way(p.id)==='relay'?(relayOwn()?'via Metered':'backup'):'direct'}</small>`:''}</span>
    <span class="cv">${p.civ>=0?esc(FOLK[p.civ].n):bot?'picks at start':'choosing…'}</span>
@@ -3466,7 +3724,7 @@ function renderMpLobby(){const L=MP.lobby;if(!L||$('st-mplobby').hidden)return;c
   <div class="nav"><button class="ghost" id="mpLeaveB">${H?'Close the game':'Leave'}</button>
    ${H?`<button class="go" id="mpStartB" ${L.players.length<2||L.players.some(p=>p.civ<0)||L.started?'disabled':''}>Start match</button>`:''}</div>
   ${H&&!L.started?`<p class="mpnote">${L.players.length<2?'Waiting for at least one more player to join':L.players.some(p=>p.civ<0)?'Everyone must choose a civilization':'Ready to start'}</p>`:''}`;
- $('mpLeaveB').onclick=()=>{mpClose();show('st-mp');renderMp()};if($('mpInvite'))$('mpInvite').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(inviteUrl());b.textContent='Link copied'}catch(x){prompt('Copy this link',inviteUrl())}};
+ $('mpLeaveB').onclick=()=>{mpClose();invClear();show('st-menu')};if($('mpInvite'))$('mpInvite').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(inviteUrl());b.textContent='Link copied'}catch(x){prompt('Copy this link',inviteUrl())}};
  if($('mpStartB'))$('mpStartB').onclick=mpStart}
 // clicks in the lobby: civilization picks for everyone, settings and teams for the host
 $('mpLobbyBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const L=MP.lobby;if(!L)return;
@@ -3478,31 +3736,41 @@ $('mpLobbyBody').addEventListener('click',e=>{const b=e.target.closest('button')
 $('toMp').onclick=()=>{show('st-mp');renderMp();if(MP.tr==='net'&&!MP.warm){MP.warm=true;setTimeout(()=>{try{new RTCPeerConnection().close()}catch(e){}},120)}};
 // leaving multiplayer for the normal game clears the remote seats again
 $('toSkirmish').addEventListener('click',()=>{cfg.ctrl=null;cfg.names=null;cfg.picks=null});
-$('mpBack').onclick=()=>{MP.busy=false;mpClose();show('st-menu')};
+$('mpBack').onclick=()=>{MP.busy=false;mpClose();show('st-menu');invShow()};
 addEventListener('beforeunload',()=>mpClose(true));
 {const b=$('toMp');b.disabled=false;b.classList.remove('soon');b.querySelector('.badge').remove();b.querySelector('small').textContent='Sea battles with friends over the internet, 2–6 players'}
-// an invite link opens the join screen with the code filled in
-{const m=location.hash.match(/join=([A-Za-z]{4})/);if(m){MP.typed=m[1].toUpperCase();$('toMp').click()}}
+// an invite link opens the front page like any other visit, with the invitation at the top
+function invClear(){if(/join=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);$('invBar').hidden=true}
+function invShow(){const m=location.hash.match(/join=([A-Za-z]{4})(?![A-Za-z])/),el=$('invBar');if(!m||MP.conn){el.hidden=true;return}
+ const code=m[1].toUpperCase();MP.typed=code;el.hidden=false;
+ el.innerHTML=`<span><b>You are invited to game ${code}.</b> Join it, or play anything else below.</span><label>Your name <input id="invName" maxlength="16" value="${esc(mpName())}" placeholder="Captain"></label><button class="go" id="invJoin">Join game</button><button class="ghost" id="invNo">No thanks</button>`;
+ $('invName').oninput=e=>{try{localStorage.setItem('armada.name',cleanName(e.target.value))}catch(x){}};
+ $('invName').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')$('invJoin').click()};
+ $('invJoin').onclick=()=>{el.hidden=true;$('toMp').click();mpJoin(code)};$('invNo').onclick=()=>{MP.typed='';invClear()}}
+invShow();
+// the link was opened while the game was already open here
+addEventListener('hashchange',()=>{if(!/join=/.test(location.hash)||MP.conn||$('lobby').hidden)return;show('st-menu');invShow()});
+
 /* ---------- multiplayer: the host sends the match out, the players' screens show it ---------- */
 // The host runs the whole match. At the start it sends the world once (islands, shallows, ports, players), then a
 // snapshot of everything that moves ten times a second. A player's screen does not simulate: it shows the snapshots,
 // moving ships smoothly in between, and draws its own fog, HUD and effects.
 const r1=v=>Math.round(v),r2=v=>Math.round(v*100)/100;
 const PK=['arrow','stone','fire'];
-function worldMsg(){return {W:WORLD,map:G.map,fog:G.fog,cfg:{diff:cfg.diff,mode:cfg.mode,teams:cfg.teams,size:cfg.size,ally:cfg.ally},
+function worldMsg(){return {mn:G.mn,W:WORLD,map:G.map,fog:G.fog,cfg:{diff:cfg.diff,mode:cfg.mode,teams:cfg.teams,size:cfg.size,ally:cfg.ally},
  isl:G.islands.map(o=>({x:o.x,y:o.y,r:o.r,pts:o.pts.map(r2),pts2:o.pts2.map(r2),trees:o.trees.map(t=>({x:r1(t.x),y:r1(t.y),r:r1(t.r),t:t.t})),base:!!o.base,rocky:!!o.rocky,land:!!o.land,seed:o.seed,kind:o.kind,port:!!o.port})),
  sh:G.shallows.map(s=>({x:r1(s.x),y:r1(s.y),r:r1(s.r),ring:s.ring||0,seed:s.seed||0})),reefs:G.reefs.map(r=>({x:r1(r.x),y:r1(r.y),r:r1(r.r)})),
  ports:(G.ports||[]).map(q=>({x:q.x,y:q.y,r:q.r,name:q.name,a:q.a,isl:G.islands.indexOf(q.isl)})),
  pl:G.players.map(p=>({idx:p.idx,name:p.name,color:p.color,side:p.side,shipType:p.shipType,remote:!!p.remote,isl:G.islands.indexOf(p.base.isl),bx:p.base.x,by:p.base.y,r:p.base.r}))}}
 const bldOut=t=>[t.type,r1(t.x),r1(t.y),t.lvl,r1(t.hp),r1(t.max),r2(t.prog),r2(t.a),t.id,r2(t.aim||0),r2(t.shotT||0),r2(t.upFx||0)];
 // what an order points at, so a friend's screen can draw the line and the ring: ship id, base, or a place
-function ordOut(s){const o=s.order;if(!o)return 0;const q=o.sq,F=q&&q.fight&&q.fight.alive?q.fight:s.fightBack&&s.fightBack.alive?s.fightBack:null;if(F)return ['f',F.id];
+function ordOut(s){const o=s.order;if(!o)return 0;const q=o.sq,F=q&&q.fight&&q.fight.alive?q.fight:s.fightBack&&s.fightBack.alive?s.fightBack:null;if(F)return F.tower?['w',r1(F.x),r1(F.y)]:['f',F.id];
  if(o.t==='move')return q?['m',r1(q.dx),r1(q.dy)]:['m',r1(o.x),r1(o.y)];if(o.t==='base')return ['b',o.base.owner.idx];
  if((o.t==='attack'||o.t==='board'||o.t==='follow')&&o.target)return ['t',o.target.id];if(o.t==='plunder'){const y=q?q.prey:s.prey;if(y&&y.alive)return ['p',y.id]}return 0}
-function ordIn(o,d){if(!o||!d)return;const T=d[0]==='m'||d[0]==='b'?null:G.byId[d[1]];if(d[0]==='m'){o.x=d[1];o.y=d[2]}else if(d[0]==='b')o.base=G.players[d[1]]?.base;else if(T&&T.alive){if(d[0]==='f')o.sq={fight:T,dx:T.x,dy:T.y};else if(d[0]==='p')o.sq={prey:T};else o.target=T}}
+function ordIn(o,d){if(!o||!d)return;if(d[0]==='w'){o.sq={fight:{x:d[1],y:d[2],alive:true,len:70},dx:d[1],dy:d[2]};return}const T=d[0]==='m'||d[0]==='b'?null:G.byId[d[1]];if(d[0]==='m'){o.x=d[1];o.y=d[2]}else if(d[0]==='b')o.base=G.players[d[1]]?.base;else if(T&&T.alive){if(d[0]==='f')o.sq={fight:T,dx:T.x,dy:T.y};else if(d[0]==='p')o.sq={prey:T};else o.target=T}}
 function snapMsg(){const over=G.over?{side:G.winSide??null,w:G.winIdx??-1,win:G.winIdxs||null}:null;
  return {t:r2(G.time),paused:!!G.paused,over,alli:G.alli?[...G.alli]:[],offers:(G.offers||[]).map(f=>[f.from,f.to,r1(f.t)]),breaking:(G.breaking||[]).map(b=>[b.key,b.a,b.b,r1(b.t)]),finalBreak:!!G.finalBreak,gone:MP.lobby?MP.lobby.players.map((p,i)=>p.left?i:-1).filter(i=>i>=0):[],
-  pl:G.players.map(p=>{const b=p.base;return {alive:p.alive,ship:p.ship?p.ship.id:0,tier:p.tier,tierUp:p.tierUp&&{t:r1(p.tierUp.t),T:p.tierUp.T},dock:p.dock||0,up:p.up,rally:p.rally,
+  pl:G.players.map(p=>{const b=p.base;return {alive:p.alive,ship:p.ship?p.ship.id:0,tier:p.tier,tierUp:p.tierUp&&{t:r1(p.tierUp.t),T:p.tierUp.T},dock:p.dock||0,up:p.up,rally:p.rally,rp:p.rp?[r1(p.rp.x),r1(p.rp.y),p.rp.port,p.rp.flag]:0,
    research:p.research&&{k:p.research.k,t:r1(p.research.t),T:p.research.T},queue:(p.queue||[]).map(q=>({kind:q.kind,i:q.i,t:r1(q.t),T:q.T,cost:q.cost})),kills:p.kills,giftT:r1(p.giftT||0),looted:r1(p.looted),flagDeaths:p.flagDeaths||0,surrendered:!!p.surrendered,
    b:{hp:r1(b.hp),maxHp:b.maxHp,bank:r1(b.bank),alive:b.alive,at:b.attackedT>0?1:0,tierFx:r2(b.tierFx||0),shield:r1(b.shield),plunder:Object.fromEntries(Object.entries(b.plunder).filter(([,v])=>v>0).map(([k,v])=>[k,r2(v)])),
     storm:b.storm?{t:r2(b.storm.t),r:r1(b.storm.r)}:0,stormCd:r1(b.stormCd||0),towers:b.towers.map(bldOut),water:(b.water||[]).map(bldOut)}}}),
@@ -3518,14 +3786,19 @@ let snapT=0;
 function mpHostTick(dt){if(!MP.conn||!MP.lobby)return;snapT-=dt;
  const out=G.netOut;if(out&&out.length){const by={};for(const m of out)(by[m.to]||(by[m.to]=[])).push([m.t,m.imp]);G.netOut=[];
   for(const k in by){const seat=MP.lobby.players[k];if(seat)MP.conn.send(seat.id,{t:'msgs',m:by[k]})}}
- if(snapT>0)return;snapT=.1;MP.conn.all({t:'snap',s:snapMsg()})}
+ if(snapT>0)return;snapT=.1;const n=MP.sn=(MP.sn||0)+1,st=G.paused+'|'+G.over;
+ // numbered and stamped with the host's clock; once a second, and when the match stops or goes on, a copy takes the safe line too
+ MP.conn.all({t:'snap',n,k:G.mn,w:Math.round(performance.now()),bg:document.hidden?1:0,keep:n%10===0||st!==snapSt?1:0,s:snapMsg()});snapSt=st}
+let snapSt='';
 /* --- a player's screen --- */
-let snapAt=0;
+let snapAt=0,clkOff=null,snapW=0,gotAt=0;
+const LOST=[];// the last 100 pictures of the match: 1 = never came
+function lostPct(){return LOST.length<20?0:Math.round(100*LOST.reduce((a,b)=>a+b,0)/LOST.length)}
 function clientBuild(w){const L=MP.lobby,me=L.players.findIndex(p=>p.id===MP.conn.id);
  WORLD=w.W;MID=WORLD/2;ZU=ZUt=1;zoomAnchor=null;Object.assign(cfg,w.cfg,{fog:w.fog,map:w.map});
  const area=(WORLD/6000)**2;
  G={players:[],ships:[],projs:[],parts:[],chests:[],fires:[],islands:[],boards:[],msgs:[],time:0,over:false,attract:false,cam:{x:MID,y:MID},wakeT:0,wrecks:[],texts:[],
-  shallows:[],reefs:[],map:w.map,fog:w.fog,client:true,me,byId:{},ports:[],
+  shallows:[],reefs:[],map:w.map,fog:w.fog,client:true,mn:w.mn,me,byId:{},ports:[],
   clouds:Array.from({length:Math.round(16*area)},()=>({x:rnd(0,WORLD),y:rnd(0,WORLD),s:rnd(1,2.3),vx:rnd(6,14),vy:rnd(-3,3)}))};
  G.islands=w.isl.map(d=>{const o={...d,spr:null};decorate(o);o.trees=d.trees.map(t=>({...t}));return o});
  G.shallows=w.sh.map(s=>({...s,spr:null}));G.reefs=w.reefs;
@@ -3538,15 +3811,18 @@ function clientBuild(w){const L=MP.lobby,me=L.players.findIndex(p=>p.id===MP.con
  $('lobby').hidden=true;hideGameUI();hud.hidden=false;shopEl.hidden=true;
  msg(`You are in ${esc(G.players[0].name)}'s match. Code ${L.code}`,true)}
 const bldIn=a=>({type:a[0],x:a[1],y:a[2],lvl:a[3],hp:a[4],max:a[5],prog:a[6],a:a[7],id:a[8],aim:a[9],shotT:a[10],upFx:a[11]});
-function applySnap(m){if(!G||!G.client)return;const now=performance.now();snapAt=now;G.time=m.t;G.paused=m.paused;const me=G.me;
+function applySnap(m,e){if(!G||!G.client)return;const now=gotAt=performance.now();let age=0,gap=0;
+ // how old is this picture? The quickest trip so far shows how the two clocks differ; anything slower is delay on the way
+ if(e&&e.w){const d=now-e.w;clkOff=clkOff===null||d<clkOff||d-clkOff>1500?d:clkOff+Math.min(.6,(d-clkOff)*.02);age=clamp(d-clkOff,0,500);gap=(e.w-snapW)/1000;snapW=e.w;MP.hostBg=!!e.bg}
+ snapAt=now-age;G.time=m.t+(m.paused?0:age/1000);G.paused=m.paused;const me=G.me;
  if(m.gone&&MP.lobby)for(const i of m.gone){const s=MP.lobby.players[i];if(s)s.left=true;if(G.players[i])G.players[i].remote=false}
- m.pl.forEach((d,i)=>{const p=G.players[i];if(!p)return;Object.assign(p,{alive:d.alive,tier:d.tier,tierUp:d.tierUp,dock:d.dock,up:d.up,rally:d.rally,research:d.research,queue:d.queue,kills:d.kills,giftT:d.giftT,looted:d.looted,flagDeaths:d.flagDeaths,surrendered:d.surrendered});
+ m.pl.forEach((d,i)=>{const p=G.players[i];if(!p)return;Object.assign(p,{alive:d.alive,tier:d.tier,tierUp:d.tierUp,dock:d.dock,up:d.up,rally:d.rally,rp:d.rp?{x:d.rp[0],y:d.rp[1],port:d.rp[2],flag:d.rp[3]}:null,research:d.research,queue:d.queue,kills:d.kills,giftT:d.giftT,looted:d.looted,flagDeaths:d.flagDeaths,surrendered:d.surrendered});
   const b=p.base,B=d.b;if(b.alive&&!B.alive&&vis0(b))baseFallFx(b);Object.assign(b,{hp:B.hp,maxHp:B.maxHp,bank:B.bank,alive:B.alive,attackedT:B.at?4:0,tierFx:B.tierFx,shield:B.shield,plunder:B.plunder,storm:B.storm||null,stormCd:B.stormCd});
   b.towers=B.towers.map(bldIn);b.water=B.water.map(bldIn);p.shipId=d.ship});
  const seen=new Set();
  for(const a of m.ships){const id=a[0];seen.add(id);let s=G.byId[id];const fresh=!s;
   if(fresh){s=newShip({id,kind:['captain','helper','trader'][a[1]],x:a[3],y:a[4],a:a[5]});G.byId[id]=s;G.ships.push(s)}
-  const hp0=s.hp;
+  const hp0=s.hp;s.tr=!fresh&&s.na!==undefined&&gap>.04&&gap<.6?clamp(angDiff(s.na,a[5])/gap,-1.5,1.5):0;
   Object.assign(s,{team:a[2],nx:a[3],ny:a[4],na:a[5],v:a[6],hp:a[7],maxHp:a[8],len:a[9],big:!!a[11],cargo:a[12],cargoCap:a[13],crew:a[14],maxCrew:a[15],sta:a[16],
    tired:!!(a[17]&1),boarding:a[17]&2?{}:null,rowed:!!(a[17]&256),sprintT:a[17]&128?G.time+1:0,ot:a[19]});
   if(a[21]){s.cd.sp0=a[21][0];s.cd.sp1=a[21][1];s.cd.sp2=a[21][2]}
@@ -3558,7 +3834,7 @@ function applySnap(m){if(!G||!G.client)return;const now=performance.now();snapAt
  G.ships=G.ships.filter(s=>s.alive);for(const s of G.ships)if(s.od)ordIn(s.order,s.od);
  for(const p of G.players){p.ship=G.byId[p.shipId]||null;p.helpers=G.ships.filter(s=>s.kind==='helper'&&s.team===p.idx)}
  {const left=new Set(m.projs.map(q=>q[2]+'|'+q[3]+'|'+q[4]));for(const q of G.projs)if(!left.has(q.vx+'|'+q.vy+'|'+PK.indexOf(q.kind))&&vis0(q))impactFx(q)}
- G.projs=m.projs.map(q=>({x:q[0],y:q[1],vx:q[2],vy:q[3],kind:PK[q[4]],life:q[5],life0:q[6],big:q[7],burn:q[8]}));
+ const ago=m.paused?0:age/1000;G.projs=m.projs.map(q=>({x:q[0]+q[2]*ago,y:q[1]+q[3]*ago,vx:q[2],vy:q[3],kind:PK[q[4]],life:q[5],life0:q[6],big:q[7],burn:q[8]}));
  G.fires=m.fires.map(f=>({x:f[0],y:f[1],r:f[2],t:f[3]}));G.chests=m.chests.map(c=>({x:c[0],y:c[1],gold:c[2],life:9}));
  G.wrecks=m.wrecks.map(w=>({x:w[0],y:w[1],a:w[2],len:w[3],trader:!!w[4],hc:w[5],col:w[6],t:w[7],spin:w[8],sk:w[9]}));
  G.boards=m.boards.map(b=>({a:G.byId[b[0]],b:G.byId[b[1]],t:0})).filter(b=>b.a&&b.b);
@@ -3568,10 +3844,10 @@ function applySnap(m){if(!G||!G.client)return;const now=performance.now();snapAt
  if(m.over&&m.over.win&&!G.over){G.alliedWin=m.over.win.map(i=>G.players[i].name);endGame(m.over.win.includes(me),G.players[m.over.w]||null)}
  if(m.over&&!G.over){const w=G.players[m.over.w]||null;endGame(m.over.side!=null&&m.over.side===G.players[me].side,w)}}
 // between snapshots: ships glide on and ease onto where the host says they are; effects run here on the screen
-function clientTick(dt){if(G.paused){freeCam(dt);return}G.time+=dt;const lag=(performance.now()-snapAt)/1000,k=Math.min(1,dt*8);
- for(const s of G.ships){if(s.nx===undefined)continue;const c=Math.cos(s.na),n=Math.sin(s.na),tx=s.nx+c*s.v*lag,ty=s.ny+n*s.v*lag;
+function clientTick(dt){if(G.paused){freeCam(dt);return}G.time+=dt;const lag=Math.min(.7,(performance.now()-snapAt)/1000),tl=Math.min(.3,lag),k=Math.min(1,dt*8);
+ for(const s of G.ships){if(s.nx===undefined)continue;const na=s.na+(s.tr||0)*tl,c=Math.cos(s.na+(s.tr||0)*tl/2),n=Math.sin(s.na+(s.tr||0)*tl/2),tx=s.nx+c*s.v*lag,ty=s.ny+n*s.v*lag;
   s.x+=Math.cos(s.a)*s.v*dt;s.y+=Math.sin(s.a)*s.v*dt;s.x+=(tx-s.x)*k;s.y+=(ty-s.y)*k;if(Math.hypot(tx-s.x,ty-s.y)>300){s.x=tx;s.y=ty}
-  s.a+=angDiff(s.a,s.na)*Math.min(1,dt*10);
+  s.a+=angDiff(s.a,na)*Math.min(1,dt*10);
   const T=s.trail||(s.trail=[]);
   if(s.v>10){const l=T[T.length-1];if(l&&Math.hypot(l.x-s.x,l.y-s.y)>s.len*1.6)T.length=0;if(!T.length||G.time-T[T.length-1].t>.06)T.push({x:s.x-Math.cos(s.a)*s.len*.45,y:s.y-Math.sin(s.a)*s.len*.45,a:s.a,t:G.time})}
   while(T.length&&G.time-T[0].t>1.4)T.shift();
@@ -3591,12 +3867,16 @@ function clientTick(dt){if(G.paused){freeCam(dt);return}G.time+=dt;const lag=(pe
 // browsers stop drawing a window in the background; when no frame has come for a while the host keeps the match running from a timer
 let bgLast=0;
 let rafAt=0;
-setInterval(()=>{if(performance.now()-rafAt<400||!G||!G.mp||!MP.host||G.paused){bgLast=0;return}const now=performance.now(),el=bgLast?Math.min(2,(now-bgLast)/1000):0;bgLast=now;
- try{if(!G.over)for(let t=0;t<el;t+=.05)update(.05);mpHostTick(el)}catch(err){console.error(err)}},250);
+let bgOwe=0;
+function bgTick(){if(performance.now()-rafAt<400||!G||!G.mp||!MP.host){bgLast=bgOwe=0;return}const now=performance.now(),el=bgLast?Math.min(2,(now-bgLast)/1000):0;bgLast=now;
+ try{if(!G.over&&!G.paused)for(bgOwe+=el;bgOwe>=.05&&!G.paused;bgOwe-=.05)update(.05);mpHostTick(el)}catch(err){console.error(err)}}
+setInterval(bgTick,250);
+// browsers slow down the timers of a hidden page to one a second, but not those of a worker
+try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),50)'],{type:'text/javascript'})));w.onmessage=bgTick;w.onerror=e=>e.preventDefault()}catch(e){}
 // a player's screen sends each order to the host, with the ships the player has selected
 function netCmd(op,a){if(!MP.conn||!MP.hostId)return;MP.conn.send(MP.hostId,{t:'cmd',op,a:a||{},sel:mySel().map(s=>s.id)})}
 // the host carries out a player's order as that player, with only that player's own ships
-const CMD_OPS=new Set(['offer','accept','decline','break','gift','move','stop','plunder','trade','defend','sprint','board','sp','buy','place','bld','surrender','startVote','vote']);
+const CMD_OPS=new Set(['offer','accept','decline','break','gift','move','stop','sell','plunder','trade','defend','sprint','board','sp','buy','rally','place','bld','surrender','startVote','vote']);
 const BUY_OK=new Set(['up','crew','help','flag','dock','cancel','cancelR','tier','cancelT','rally','repairAll']);
 function mpRunCmd(p,m){const op=m.op,a=m.a||{};if(!CMD_OPS.has(op)||G.over)return;
  if(!p.alive&&op!=='vote')return;
@@ -3604,11 +3884,12 @@ function mpRunCmd(p,m){const op=m.op,a=m.a||{};if(!CMD_OPS.has(op)||G.over)retur
   const num=v=>Number.isFinite(+v)?+v:0;
   switch(op){
    case 'move':commandAt(clamp(num(a.x),0,WORLD),clamp(num(a.y),0,WORLD),a.t===undefined?undefined:num(a.t)|0);break;
-   case 'stop':cmdStop();break;case 'plunder':cmdPlunder();break;case 'trade':cmdTrade();break;case 'defend':cmdDefend();break;case 'sprint':cmdSprint();break;
+   case 'stop':cmdStop();break;case 'sell':cmdSell();break;case 'plunder':cmdPlunder();break;case 'trade':cmdTrade();break;case 'defend':cmdDefend();break;case 'sprint':cmdSprint();break;
    case 'board':p.aim={x:num(a.x),y:num(a.y)};cmdBoard();break;
    case 'sp':{const i=num(a.i)|0,s=p.ship;if(!s||i<0||i>2)break;const sp=SHIPS[p.shipType].sp[i];
     if(s.cd['sp'+i]>0){msg(`${sp.n} is ready in ${Math.ceil(s.cd['sp'+i])} s`);break}ability(s,num(a.x),num(a.y),i);break}
    case 'buy':if(BUY_OK.has(a.w))buy(p,a.w,a.w==='help'||a.w==='cancel'?num(a.a)|0:String(a.a));break;
+   case 'rally':setRally(p,clamp(num(a.x),0,WORLD),clamp(num(a.y),0,WORLD));break;
    case 'place':if(BLD[a.type])placeBuilding(p,a.type,snap(num(a.x)),snap(num(a.y)));break;
    case 'bld':{const t=bAll(p.base).find(x=>x.id===a.id);if(t){G.selB=t;cmdBuilding(String(a.c))}break}
    case 'surrender':if(teamOf(p).length>1){if(!G.vote&&!((G.voteCd||0)>G.time))startVote(p)}else surrender(p);break;
@@ -3679,7 +3960,7 @@ function hideGameUI(){for(const el of[$('endScr'),$('find'),outEl,pauseEl,voteEl
 function restartMatch(){hideGameUI();newGame(false);hud.hidden=false;throttleLvl=.5;
  if(MP.conn&&MP.lobby&&MP.lobby.started){G.mp=true;MP.lobby.players.forEach((s,i)=>{if(i&&s.left&&G.players[i])G.players[i].remote=false});MP.conn.all({t:'world',w:worldMsg()});for(const o of G.players)msgP(o,'The host restarted the match',true)}
  else msg('The match has restarted',true)}
-function toMenu(){if(MP.conn)mpClose();hideGameUI();newGame(true);$('lobby').hidden=false;show('st-menu')}
+function toMenu(){if(MP.conn)mpClose();invClear();hideGameUI();newGame(true);$('lobby').hidden=false;show('st-menu')}
 function specTarget(){const alive=G.players.filter(p=>p.alive);if(!alive.length)return null;const p=alive[(G.specIdx||0)%alive.length];return p}
 
 /* ---------- loop ---------- */
@@ -3844,8 +4125,9 @@ const SND=(()=>{
  function apply(){if(!N)return;const t=N.x.currentTime,q=v=>v*v;N.all.gain.setTargetAtTime(vol.mute?0:q(vol.all)*1.5,t,.05);N.sfx.gain.setTargetAtTime(q(vol.sfx)*1.5,t,.05);N.note.gain.setTargetAtTime(q(vol.note)*1.7,t,.05);N.mus.gain.setTargetAtTime(q(vol.mus)*2,t,.05);power()}
  function power(){if(!c)return;if(!document.hidden)c.resume().catch(()=>{});else setTimeout(()=>{if(document.hidden)c.suspend().catch(()=>{})},250)}
  // browsers only allow sound after the first click or key press
- function wake(){if(c){power();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{c=new A({latencyHint:'interactive'});N=graph(c);apply();prepare();setInterval(()=>{try{N.duck.gain.setTargetAtTime(G&&G.paused?.45:1,c.currentTime,.3);musicStep()}catch(e){console.error(e)}},110)}catch(e){c=N=null}}
- for(const e of ['pointerdown','keydown'])addEventListener(e,wake,true);
+ let woke=-9e9;function wake(){if(c&&c.state==='running')return;wakeUp();woke=performance.now()}
+ function wakeUp(){if(c){if(c.state!=='running')power();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{c=new A({latencyHint:'interactive'});N=graph(c);apply();prepare();setInterval(()=>{try{N.duck.gain.setTargetAtTime(G&&G.paused?.45:1,c.currentTime,.3);musicStep()}catch(e){console.error(e)}},110)}catch(e){c=N=null}}
+ for(const e of ['pointerdown','mousedown','pointerup','touchend','click','keydown'])addEventListener(e,wake,true);// browsers differ in what they accept as a real click
  document.addEventListener('visibilitychange',power);
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled)play('click',.6,0,1,.03)},true);
  const set=(k,v)=>{vol[k]=v;if(k!=='mute'&&v>0&&vol.mute)vol.mute=false;save();apply()};
@@ -3863,7 +4145,7 @@ const SND=(()=>{
  <h3 class="setg">Listen to the battle sounds</h3><div class="chips">${TRY.map(([k,n])=>`<button class="ghost" data-try="${k}">${n}</button>`).join('')}</div></div>`;
  document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.snd;if(!k)return;const box=e.target.closest('.snd');if(k==='mute')set('mute',!e.target.checked);else{set(k,e.target.value/100);e.target.style.setProperty('--v',e.target.value+'%');e.target.nextElementSibling.textContent=e.target.value+'%';box.querySelector('[data-snd=mute]').checked=!vol.mute}box.classList.toggle('off',vol.mute)});
  document.addEventListener('change',e=>{if(e.target.dataset&&(e.target.dataset.snd==='sfx'||e.target.dataset.snd==='all'||e.target.dataset.snd==='note'))play(e.target.dataset.snd==='note'?'contact':e.target.dataset.snd==='sfx'?'arrowhit':'ready',.9)});
- return {at,play,watch,html,set,vol,reset(){for(const [k,v] of [['all',.8],['sfx',.8],['note',.8],['mus',.6]])set(k,v);set('mute',false)},near,toggle(){set('mute',!vol.mute);pushMsg(vol.mute?'Sound off':'Sound on')},
+ return {at,play,watch,html,set,vol,get on(){return !vol.mute&&vol.all>0},get live(){return !!c&&c.state==='running'},get woke(){return performance.now()-woke<900},reset(){for(const [k,v] of [['all',.8],['sfx',.8],['note',.8],['mus',.6]])set(k,v);set('mute',false)},near,toggle(){set('mute',!vol.mute);pushMsg(vol.mute?'Sound off':'Sound on')},
   get info(){return {state:c?c.state:'none',track,bar,voices,left:todo.length,made:Object.keys(B),loops:Object.fromEntries(Object.entries(loops).map(([k,v])=>[k,+v.v.toFixed(2)]))}},
   lab:{B,SPS,unpack,tryOut,pick,TRACKS,lyre,hz,makeAll(){while(work(1e9));},use(x){const old=[N,bus];N=graph(x);N.all.gain.value=vol.all**2*1.5;N.sfx.gain.value=vol.sfx**2*1.5;N.mus.gain.value=vol.mus**2*2;return ()=>{[N,bus]=old}},graph:()=>N,ending}}
 })();
@@ -3885,18 +4167,30 @@ function alertTick(dt){if(!G||G.attract||G.paused||G.over)return;const p=human()
 function drawPings(x0,y0,k){const t=performance.now()/1000;for(const a of G.pings||[]){const X=x0+a.x*k,Y=y0+a.y*k,c=a.own?'255,70,45':'255,176,60',f=Math.min(1,(7-(t-a.t))/1.5);if(f<=0)continue;
   for(const o of [0,.5]){const u=((t-a.t0)*1.1+o)%1;ctx.strokeStyle=`rgba(${c},${(1-u)*f})`;ctx.lineWidth=2.6-u*1.4;ctx.beginPath();ctx.arc(X,Y,4+u*17,0,TAU);ctx.stroke()}
   if(((t-a.t0)*3|0)%2===0){ctx.fillStyle=`rgba(${c},${.95*f})`;ctx.strokeStyle=`rgba(255,240,215,${f})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(X,Y,3.6,0,TAU);ctx.fill();ctx.stroke()}}}
+// the meter under the find buttons: frames per second here, and how long a message takes to the host and back
+const NM={on:true,f:0,t:0,fps:0};try{NM.on=localStorage.getItem('armada.meter')!=='0'}catch(e){}
+function netTick(now){NM.f++;const d=now-NM.t;if(d<500)return;const long=d>2000;if(!long)NM.fps=Math.round(NM.f*1000/d);NM.f=0;NM.t=now;const el=$('net');
+ if(!NM.on||!G||G.attract||long){el.hidden=true;return}
+ const row=(c,n,v)=>`<div><i class="${c}"></i><span>${n}</span><b>${v}</b></div>`,col=(v,a,b)=>v<=a?'':v<=b?'m':'b',link=(n,ms,lost,old)=>row(old?'b':col(Math.max(ms,lost*12),110,220),n,old?'no answer':ms+' ms'),T=Date.now();
+ let h=row(NM.fps>=50?'':NM.fps>=30?'m':'b','Frames',NM.fps+'/s'),why=(NM.low=NM.fps<30?(NM.low||0)+1:0)>5?'This computer draws slowly':'';
+ if(G.client&&MP.conn){const ms=MP.ping===null?null:Math.round(MP.ping),lost=lostPct();if(ms!==null)h+=link('Host',ms,lost,T-MP.pingAt>5000);if(lost>2)h+=row(col(lost,8,18),'Lost',lost+'%');
+  const relay=MP.conn.way&&MP.conn.way(MP.hostId)==='relay';
+  if(MP.hostBg)why='The host has the game in the background';else if(performance.now()-gotAt>1500)why='Waiting for the host …';else if(!why&&lost>8)why='Unstable connection. A cable helps more than Wi-Fi';else if(!why&&ms>220)why=relay?'Slow: the backup connection takes a longer way':'Slow connection to the host'}
+ else if(G.mp&&MP.host&&MP.lobby)MP.lobby.players.forEach((p,i)=>{const o=MP.net&&MP.net[p.id];if(i&&!p.left&&o&&o.ms>=0&&p.id!==MP.conn?.id)h+=link(esc(p.name),o.ms,o.lost,T-o.at>5000)});
+ h+=why?`<p>${why}</p>`:'';if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}el.hidden=false}
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);fxTune(now-last);last=now;rafAt=performance.now();
  try{if(G.client)clientTick(dt);else if(!G.paused)update(dt);if(G.mp&&MP.host)mpHostTick(dt)}catch(err){console.error(err)}
  try{render()}catch(err){console.error(err)}
  try{if(!G.attract&&!G.over){updateHud(dt);tickShop()}else if(!G.attract)bottom.innerHTML=''}catch(err){console.error(err)}
  settingsTick();
+ try{netTick(now)}catch(err){console.error(err)}
  try{alertTick(dt)}catch(err){console.error(err)}
  try{SND.watch(dt)}catch(err){console.error(err)}
  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__armada={get G(){return G},SND,cfg,MP,RELAY,mp:{mpCreate,mpJoin,mpPick,mpStart,mpClose,snapMsg,worldMsg,netCmd},ctl:{isPlayer,isBot,asPlayer,msgP,visibleFor},dip:{dipOffer,dipAccept,dipDecline,dipBreak,dipGift,dipStatus,power,openDiplo,renderDiplo},isl:{makeIsland,decorate,islandSprite,islSpr,paint:o=>seeded(o.seed||1,()=>islandSprite(o))},shipPic,pic:{PIC,PICQ,picJob},perf:{render,updateHud,tickShop,renderShop,low(){FXQ=.3;FINE=false},state:()=>({FXQ,FINE,fxMs,DPR,islands:!!islW,islBusy:islBusy.size})},newGame,spawnHelper,HELP,ability,useSpecial,visibleTo,viewers,bld:{BLD,placeBuilding,whyNot,startPlace,placeClick,buildingAt,selBuilding,cmdBuilding,castStorm,bAll,liveDef,botSpot},cmd:{selectAt,selectBox,commandAt,cmdSprint,cmdStop,cmdPlunder,cmdDefend,cmdBoard,fireAim,groupKey,selectFlagship,selectAll,mySel},step(n,dt){for(let i=0;i<n&&!G.over;i++)update(dt||1/30)}};
+window.__armada={get G(){return G},SND,cfg,MP,RELAY,mp:{mpCreate,mpJoin,mpPick,mpStart,mpClose,snapMsg,worldMsg,netCmd},ctl:{isPlayer,isBot,asPlayer,msgP,visibleFor},dip:{dipOffer,dipAccept,dipDecline,dipBreak,dipGift,dipStatus,power,openDiplo,renderDiplo},isl:{makeIsland,decorate,islandSprite,islSpr,paint:o=>seeded(o.seed||1,()=>islandSprite(o))},shipPic,pic:{PIC,PICQ,picJob},perf:{render,updateHud,tickShop,renderShop,low(){FXQ=.3;FINE=false},state:()=>({FXQ,FINE,fxMs,DPR,islands:!!islW,islBusy:islBusy.size})},newGame,spawnHelper,HELP,ability,useSpecial,visibleTo,viewers,bld:{BLD,placeBuilding,whyNot,startPlace,placeClick,buildingAt,selBuilding,cmdBuilding,castStorm,bAll,liveDef,botSpot},rally:{setRally,toRally,rallyStart},cmd:{selectAt,selectBox,commandAt,cmdSprint,cmdStop,cmdPlunder,cmdDefend,cmdBoard,fireAim,groupKey,selectFlagship,selectAll,mySel},step(n,dt){for(let i=0;i<n&&!G.over;i++)update(dt||1/30)}};
 }
 </script>
 </body>
